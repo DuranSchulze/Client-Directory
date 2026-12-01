@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { CalendarClock, Download, FileSpreadsheet, FileX2, Plus, SearchX, ShieldCheck, SlidersHorizontal, TriangleAlert, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { LastUpdatedNote } from "@/components/shared/last-updated-note";
 import { PageHeader } from "@/components/shared/page-header";
 import { PageShell } from "@/components/shared/page-shell";
@@ -103,7 +104,22 @@ export function ClientsView() {
         <div className="min-w-0">
           <span className="font-semibold">{c.name}</span>
           {c.probity && <Pill tone="info" className="ml-1.5 px-2 py-px align-[2px] text-[11px]">Probity</Pill>}
-          {c.gmail.needsCheck.length > 0 && <TriangleAlert aria-label="Needs check" className="ml-1 inline size-3.5 align-[-2px] text-warning" />}
+          {c.gmail.needsCheck.length > 0 && (
+            <Tooltip>
+              <TooltipTrigger render={<span tabIndex={0} aria-label={`Needs check: ${checkReasons(c.gmail.needsCheck).map(([r, n]) => (n > 1 ? `${r} (${n}×)` : r)).join("; ")}`} className="ml-1 inline-flex cursor-help rounded-sm align-[-2px] outline-none focus-visible:ring-2 focus-visible:ring-ring" />}>
+                <TriangleAlert aria-hidden className="size-3.5 text-warning" />
+              </TooltipTrigger>
+              <TooltipContent side="right" className="block max-w-72">
+                <span className="mb-1 block font-semibold">Needs check</span>
+                <ul className="flex flex-col gap-1">
+                  {checkReasons(c.gmail.needsCheck).slice(0, 3).map(([r, n]) => (
+                    <li key={r}>{r}{n > 1 && <span className="opacity-70"> · {n} threads</span>}</li>
+                  ))}
+                </ul>
+                {checkReasons(c.gmail.needsCheck).length > 3 && <span className="mt-1 block opacity-70">+{checkReasons(c.gmail.needsCheck).length - 3} more</span>}
+              </TooltipContent>
+            </Tooltip>
+          )}
           <span className="block truncate text-xs text-muted-foreground">
             {[c.alias, main ? `${main.name ?? main.emails[0] ?? ""}${extra > 0 ? ` +${extra}` : ""}` : "No contact"].filter(Boolean).join(" · ")}
           </span>
@@ -226,4 +242,11 @@ function FilterSelect({ label, value, onChange, options }: { label: string; valu
       </select>
     </label>
   );
+}
+
+// Scraper reasons repeat per thread with a date; group by the text without it.
+function checkReasons(list: string[]): [string, number][] {
+  const m = new Map<string, number>();
+  for (const r of list) { const k = r.replace(/\s*\(\d{4}-\d{2}-\d{2}\)| on \d{4}-\d{2}-\d{2}/g, ""); m.set(k, (m.get(k) ?? 0) + 1); }
+  return [...m];
 }

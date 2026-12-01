@@ -190,17 +190,19 @@ function ClientPicker({ value, onChange, disabled, label }: {
       <PopoverContent align="end" className="w-[min(22rem,calc(100vw-2rem))] p-0">
         <Command label="Clients" className="flex flex-col"
           filter={(v, search) => (v.toLowerCase().includes(search.toLowerCase()) ? 1 : 0)}>
-          <Command.Input autoFocus placeholder="Search clients" className="h-10 w-full bg-transparent px-3 text-sm outline-none placeholder:text-muted-foreground" />
+          <Command.Input autoFocus placeholder="Search clients" className="h-10 w-full border-b border-edge bg-transparent px-3 text-sm outline-none placeholder:text-muted-foreground" />
           <Command.List className="max-h-72 overflow-y-auto p-1">
             {list.isPending ? <div role="status" aria-label="Loading clients" className="flex flex-col gap-1 p-1">{[0, 1, 2, 3, 4].map((i) => <div key={i} aria-hidden className="skeleton-sweep h-8 rounded-md" />)}</div>
               : list.error ? <div role="alert" className="flex flex-col items-center gap-2 px-3 py-5 text-center text-sm text-destructive">{errorMessage(list.error)}<Button size="sm" variant="secondary" onClick={() => list.refetch()}>Try again</Button></div>
               : <Command.Empty className="px-3 py-6 text-center text-sm text-muted-foreground">No client with that name.</Command.Empty>}
             {companies.map((c) => (
               <Command.Item key={c.id} value={`${c.name} ${c.alias ?? ""} #${c.id}`} onSelect={() => { onChange({ id: c.id, name: c.name }); setOpen(false); }}
-                className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm data-[selected=true]:bg-accent">
+                className="flex cursor-pointer items-center gap-2 rounded-md border-b border-edge/50 px-2 py-2 text-sm last:border-b-0 data-[selected=true]:bg-accent">
                 <Check aria-hidden className={cn("size-4 shrink-0", c.id === value?.id ? "text-primary-text" : "opacity-0")} />
-                <span className="truncate">{c.name}</span>
-                {c.alias && <span className="truncate text-xs text-muted-foreground">{c.alias}</span>}
+                <span className="flex min-w-0 flex-col">
+                  <span className="truncate font-medium">{c.name}</span>
+                  {c.alias && <span className="truncate text-xs text-muted-foreground">{c.alias}</span>}
+                </span>
               </Command.Item>
             ))}
           </Command.List>

@@ -85,7 +85,7 @@ export function ClientSheet({ id, onClose }: { id: number | null; onClose: () =>
 /** Tonal section block used across the sheet tabs. */
 export function Section({ title, action, children, className }: { title: string; action?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={cn("mb-3 rounded-2xl bg-card p-4 sm:p-5", className)}>
+    <section className={cn("mb-3 rounded-2xl border border-edge bg-card p-4 sm:p-5", className)}>
       <div className="mb-3 flex items-center justify-between gap-2">
         <h3 className="text-[13px] font-semibold text-muted-foreground">{title}</h3>
         {action}
