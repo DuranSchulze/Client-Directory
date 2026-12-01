@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Inbox, Lock } from "lucide-react";
+import { Inbox, Lock, TriangleAlert } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Pill, STAGE_LABEL, type PillTone } from "@/components/shared/pills";
 import type { Activity } from "@/lib/api-types";
 import type { PaymentBasis } from "@/lib/candidate-types";
 import { DASH, day, money } from "@/lib/format";
 import { cn } from "@/lib/utils";
-import { currencyTotals, isConfirmedPayment, paymentTotals } from "@/lib/ui-helpers";
+import { currencyTotals, groupChecks, isConfirmedPayment, paymentTotals } from "@/lib/ui-helpers";
 import { Section } from "./client-sheet";
 import { Conversations, EVENT } from "@/components/shared/conversations";
 
@@ -39,6 +40,7 @@ export function ActivityTab({ activity: a }: { activity: Activity }) {
   const hasUnconfirmed = a.payments.some((p) => !isConfirmedPayment(p));
   return (
     <div>
+      <NeedsCheck list={a.needsCheck} />
       <div role="tablist" aria-label="Activity views" className="mb-4 flex gap-1 rounded-full bg-card p-1">
         {VIEWS.map((v) => (
           <button key={v.id} role="tab" type="button" aria-selected={view === v.id} onClick={() => setView(v.id)}
@@ -142,6 +144,35 @@ export function ActivityTab({ activity: a }: { activity: Activity }) {
       {view === "stages" && <StageTally items={a.timeline.items} current={a.stage} />}
       <p className="mt-3 mb-0 flex items-center gap-2 px-1 text-xs text-muted-foreground"><Lock aria-hidden className="size-3.5 shrink-0" />Read-only. Includes conversations not yet reviewed in the Scraper.</p>
     </div>
+  );
+}
+
+function NeedsCheck({ list }: { list: string[] }) {
+  const [all, setAll] = useState(false);
+  if (list.length === 0) return null;
+  const groups = groupChecks(list);
+  const shown = all ? groups : groups.slice(0, 4);
+  return (
+    <Section title="Needs check" action={<span className="text-xs font-semibold text-warning tabular-nums">{list.length} {list.length === 1 ? "item" : "items"}</span>}>
+      <ul className="flex flex-col gap-1.5">
+        {shown.map((g) => (
+          <li key={g.reason} className="flex items-start gap-3 rounded-xl bg-[color-mix(in_srgb,var(--warning)_10%,var(--sunk))] px-3.5 py-2.5 text-sm">
+            <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-warning" />
+            <span className="min-w-0 flex-1">
+              <span className="block">{g.reason}</span>
+              <span className="mt-0.5 block text-xs text-muted-foreground tabular-nums">
+                <b className="font-semibold text-foreground">{g.count}×</b>{g.latest && <> · latest {day(g.latest)}</>}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      {groups.length > 4 && (
+        <Button variant="link" size="sm" className="mt-2 px-1" aria-expanded={all} onClick={() => setAll(!all)}>
+          {all ? "Show fewer" : `Show all ${groups.length} reasons`}
+        </Button>
+      )}
+    </Section>
   );
 }
 

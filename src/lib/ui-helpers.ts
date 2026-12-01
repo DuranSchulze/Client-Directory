@@ -23,3 +23,17 @@ export const rowKeyActivates = (e: { key: string; target: unknown; currentTarget
 
 /** Seconds left on a reveal, from an absolute expiry, so a suspended or throttled tab still masks on time. */
 export const revealSecondsLeft = (expiresAt: number, now = Date.now()) => Math.max(0, Math.ceil((expiresAt - now) / 1000));
+
+/** Scraper repeats a needs-check reason per thread with its date; group by the text without the date. */
+export function groupChecks(list: string[]): { reason: string; count: number; latest: string | null }[] {
+  const m = new Map<string, { reason: string; count: number; latest: string | null }>();
+  for (const r of list) {
+    const reason = r.replace(/\s*\(\d{4}-\d{2}-\d{2}\)| on \d{4}-\d{2}-\d{2}/g, "");
+    const date = r.match(/\d{4}-\d{2}-\d{2}/)?.[0] ?? null;
+    const g = m.get(reason) ?? { reason, count: 0, latest: null };
+    g.count += 1;
+    if (date && (!g.latest || date > g.latest)) g.latest = date;
+    m.set(reason, g);
+  }
+  return [...m.values()].sort((a, b) => b.count - a.count);
+}
