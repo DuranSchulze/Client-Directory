@@ -1,7 +1,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import type {
   AccountsResponse, AuthResponse, CompaniesPage, CompaniesResponse, DeptEmailsPage, ProbityPage, SuppliersPage, RolesResponse, CompanyDetailResponse, CountsResponse, DeptEmailsResponse, InquiriesPage, InquiryTimeline,
-  MasterUploadResponse, NeedsCompanyResponse, ProbityResponse, ScrapeStatus, SuppliersResponse,
+  MasterUploadResponse, NeedsCompanyResponse, ProbityResponse, RawItemBody, ScrapeStatus, SuppliersResponse,
 } from "@/lib/api-types";
 import { request } from "./http";
 
@@ -48,6 +48,12 @@ export const inquiriesPageQuery = pagedQuery<InquiriesPage>(keys.inquiries, "/ap
 export const inquiryTimelineQuery = (id: number) => queryOptions({
   queryKey: [...keys.inquiries, "timeline", id] as const,
   queryFn: () => request<{ item: InquiryTimeline }>(`/api/inquiries/${id}/timeline`).then((r) => r.item),
+});
+// Full email body; timeline snippets stop at the Scraper's 200 characters.
+export const rawItemBodyQuery = (id: number) => queryOptions({
+  queryKey: ["raw-item", id] as const,
+  queryFn: () => request<{ item: RawItemBody }>(`/api/raw-items/${id}`).then((r) => r.item.body),
+  staleTime: Infinity,
 });
 export const masterUploadQuery = queryOptions({ queryKey: keys.masterUpload, queryFn: () => request<MasterUploadResponse>("/api/import/xlsx").then((r) => r.item.lastMasterUpload) });
 export const usersQuery = queryOptions({ queryKey: keys.users, queryFn: () => request<AccountsResponse>("/api/users").then((r) => r.items) });

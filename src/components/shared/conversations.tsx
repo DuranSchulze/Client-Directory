@@ -1,6 +1,8 @@
 "use client";
 
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { rawItemBodyQuery } from "@/lib/api/queries";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Pill, type PillTone } from "@/components/shared/pills";
@@ -38,6 +40,8 @@ function ConversationDetail({ t }: { t: TimelineItem }) {
   const ev = EVENT[t.stage] ?? { label: t.stage, tone: "neutral" as PillTone };
   const when = stamp(t.date);
   const boxes = mailboxesOf(t);
+  const full = useQuery({ ...rawItemBodyQuery(t.raw_item_id), enabled: (t.snippet?.length ?? 0) >= SNIPPET_CAP });
+  const text = full.data?.trim() || body;
   return (
     <div className="flex min-w-0 flex-col gap-4">
       <DialogHeader>
@@ -48,8 +52,9 @@ function ConversationDetail({ t }: { t: TimelineItem }) {
         <Pill tone={ev.tone}>{ev.label}</Pill>
         {t.amounts.map((m, j) => <span key={j} className="font-semibold tabular-nums">{money(m)}</span>)}
       </div>
-      <p className="rounded-xl bg-sunk p-4 text-sm leading-relaxed whitespace-pre-wrap break-words">{body || DASH}</p>
-      {(t.snippet?.length ?? 0) >= SNIPPET_CAP && <p className="text-xs text-muted-foreground">Preview only. The Scraper stores the first {SNIPPET_CAP} characters of each message.</p>}
+      <p className="rounded-xl bg-sunk p-4 text-sm leading-relaxed whitespace-pre-wrap break-words">{text || DASH}</p>
+      {full.isPending && full.fetchStatus !== "idle" && <p className="text-xs text-muted-foreground">Loading the full message…</p>}
+      {full.isError && <p className="text-xs text-muted-foreground">Couldn’t load the full message. Showing the first {SNIPPET_CAP} characters.</p>}
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
         <dt className="text-muted-foreground">Department</dt><dd className="min-w-0 break-words">{t.department || DASH}</dd>
         <dt className="text-muted-foreground">{boxes.length > 1 ? "Mailboxes" : "Mailbox"}</dt>
