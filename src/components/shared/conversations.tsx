@@ -32,6 +32,19 @@ export const split = (t: Pick<TimelineItem, "snippet">) => {
   if (cut <= 0 && /\s—$/.test(s)) return { subject: s.slice(0, -1).trim(), body: "" };
   return { subject: cut > 0 ? s.slice(0, cut).trim() : "", body: (cut > 0 ? s.slice(cut + 3) : s).trimEnd() };
 };
+// Stored email text keeps CRLF, trailing spaces and long blank runs from signatures; tidy for reading.
+export const tidy = (s: string) => s.replace(/\r\n?/g, "\n").replace(/[ \t ]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+// Quoted history or a legal footer starts at one of these lines; everything from there folds away.
+const QUOTE = /^(?:From: .+|On .+wrote:|-{2,} ?Original Message ?-{2,}|_{8,}|This (?:e-?mail|message)\b.{0,120}\b(?:confidential|intended)\b.*|CONFIDENTIAL\w*\b.*)$/im;
+const Paragraphs = ({ text, className }: { text: string; className?: string }) => (
+  <div className={cn("max-w-[68ch] space-y-3 leading-[1.6] whitespace-pre-line [overflow-wrap:anywhere]", className)}>
+    {text.split("\n\n").map((p, i) => <p key={i}>{p}</p>)}
+  </div>
+);
+export const splitQuoted = (s: string) => {
+  const at = s.search(QUOTE);
+  return at > 0 ? { reply: s.slice(0, at).trim(), earlier: s.slice(at).trim() } : { reply: s, earlier: "" };
+};
 const mailboxesOf = (t: TimelineItem) => (t.mailboxes ?? [t.mailbox]).filter(Boolean);
 const month = (d: string | null) => (d && Number.isFinite(Date.parse(d)) ? new Date(d).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "Asia/Manila" }) : "Undated");
 
@@ -41,26 +54,37 @@ function ConversationDetail({ t }: { t: TimelineItem }) {
   const when = stamp(t.date);
   const boxes = mailboxesOf(t);
   const full = useQuery({ ...rawItemBodyQuery(t.raw_item_id), enabled: (t.snippet?.length ?? 0) >= SNIPPET_CAP });
-  const text = full.data?.trim() || body;
+  const { reply, earlier } = splitQuoted(tidy(full.data?.trim() || body));
   return (
-    <div className="flex min-w-0 flex-col gap-4">
-      <DialogHeader>
-        <DialogTitle className="break-words pr-6">{subject || "No subject"}</DialogTitle>
-        <DialogDescription className="tabular-nums">{when}</DialogDescription>
+    <>
+      <DialogHeader className="gap-1.5 px-5 pt-5 pb-4">
+        <DialogTitle className="pr-8 text-[15px] leading-snug font-semibold break-words">{subject || "No subject"}</DialogTitle>
+        <DialogDescription className="flex flex-wrap items-center gap-x-2 gap-y-1.5 tabular-nums">
+          <span>{when}</span>
+          <Pill tone={ev.tone}>{ev.label}</Pill>
+          {t.amounts.map((m, j) => <span key={j} className="font-semibold text-foreground">{money(m)}</span>)}
+        </DialogDescription>
+        <dl className="mt-1.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-xs">
+          <dt className="text-muted-foreground">{boxes.length > 1 ? "Mailboxes" : "Mailbox"}</dt>
+          <dd className="min-w-0 break-words">{boxes.length ? boxes.join(", ") : DASH}</dd>
+          {t.department && <><dt className="text-muted-foreground">Department</dt><dd className="min-w-0 break-words">{t.department}</dd></>}
+        </dl>
+        {full.isPending && full.fetchStatus !== "idle" && <p className="text-xs text-muted-foreground">Loading the full message…</p>}
+        {full.isError && <p className="text-xs text-muted-foreground">Couldn’t load the full message. Showing the first {SNIPPET_CAP} characters.</p>}
       </DialogHeader>
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <Pill tone={ev.tone}>{ev.label}</Pill>
-        {t.amounts.map((m, j) => <span key={j} className="font-semibold tabular-nums">{money(m)}</span>)}
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-sunk px-5 py-4">
+        <Paragraphs text={reply || DASH} className="text-[13.5px]" />
+        {earlier && (
+          <details className="group mt-4">
+            <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md px-2 py-1 -mx-2 text-xs font-semibold text-muted-foreground outline-none hover:bg-lift hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+              <svg aria-hidden viewBox="0 0 24 24" className="size-3.5 transition-transform group-open:rotate-90 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m9 6 6 6-6 6" /></svg>
+              <span className="group-open:hidden">Show quoted text</span><span className="hidden group-open:inline">Hide quoted text</span>
+            </summary>
+            <Paragraphs text={earlier} className="mt-2 text-[13px] text-muted-foreground" />
+          </details>
+        )}
       </div>
-      <p className="rounded-xl bg-sunk p-4 text-sm leading-relaxed whitespace-pre-wrap break-words">{text || DASH}</p>
-      {full.isPending && full.fetchStatus !== "idle" && <p className="text-xs text-muted-foreground">Loading the full message…</p>}
-      {full.isError && <p className="text-xs text-muted-foreground">Couldn’t load the full message. Showing the first {SNIPPET_CAP} characters.</p>}
-      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-        <dt className="text-muted-foreground">Department</dt><dd className="min-w-0 break-words">{t.department || DASH}</dd>
-        <dt className="text-muted-foreground">{boxes.length > 1 ? "Mailboxes" : "Mailbox"}</dt>
-        <dd className="min-w-0">{boxes.length ? <ul>{boxes.map((b) => <li key={b} className="break-words">{b}</li>)}</ul> : DASH}</dd>
-      </dl>
-    </div>
+    </>
   );
 }
 
@@ -112,7 +136,7 @@ export function Conversations({ items, truncated, title = "Recent conversations"
       ))}
       {shown < items.length && <Button variant="secondary" size="sm" onClick={() => setShown((n) => n + PAGE)}>Show older ({items.length - shown})</Button>}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="max-h-[calc(100dvh-2rem)] overflow-y-auto sm:max-w-lg">
+        <DialogContent className="flex max-h-[min(calc(100dvh-2rem),46rem)] flex-col gap-0 overflow-hidden p-0 sm:max-w-xl">
           {open && <ConversationDetail t={open} />}
         </DialogContent>
       </Dialog>
