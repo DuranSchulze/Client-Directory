@@ -27,6 +27,7 @@ export type Inquiry = {
   client: { companyId: number; name: string } | null;
 };
 export type InquiryTimeline = { items: TimelineItem[]; truncated: boolean };
+export type RawItemBody = { id: number; body: string };
 export type Activity = {
   candidates: CandidateItem[]; stage: Stage | null; stageDates: Partial<Record<Stage, string>>;
   summary: {
