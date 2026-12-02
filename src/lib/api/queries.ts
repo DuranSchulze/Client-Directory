@@ -47,7 +47,7 @@ export const deptEmailsPageQuery = pagedQuery<DeptEmailsPage>(keys.deptEmails, "
 export const inquiriesPageQuery = pagedQuery<InquiriesPage>(keys.inquiries, "/api/inquiries");
 export const inquiryTimelineQuery = (id: number) => queryOptions({
   queryKey: [...keys.inquiries, "timeline", id] as const,
-  queryFn: () => request<{ item: InquiryTimeline }>(`/api/inquiries/${id}/timeline`).then((r) => r.item),
+  queryFn: () => request<{ item: InquiryTimeline }>(`/api/inquiries/${id}/timeline?meta=1`).then((r) => r.item),
 });
 // Full email body; timeline snippets stop at the Scraper's 200 characters.
 export const rawItemBodyQuery = (id: number) => queryOptions({

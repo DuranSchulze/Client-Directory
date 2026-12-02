@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { gmailRollup, mergeActivity } from "@/services/activity.service";
+import { enrichTimelineItems, gmailRollup, mergeActivity } from "@/services/activity.service";
 import type { CandidateItem } from "@/lib/api-types";
 import type { Field, TimelineItem } from "@/lib/candidate-types";
 function field<T>(value: T): Field<T> { return { value, source: "gmail", confidence: 1 }; }
@@ -73,4 +73,28 @@ it.each([
   const result = mergeActivity([{ id: 1, fields: { timeline: timeline([first, second]) } }]);
   expect(result.timeline.items.map(({ raw_item_id }) => raw_item_id)).toEqual([1, 2]);
   expect(result.summary.messages).toBe(2);
+});
+
+it("enriches timeline items with raw_item email headers and direction", () => {
+  const base = [item(10, "2026-11-04T03:42:37Z", "Invoice — Hi", "accounting@filepino.com")];
+  const enriched = enrichTimelineItems(base, new Map([
+    [10, {
+      id: 10,
+      direction: "in",
+      from: "Jackie Bando <jackie@1ststreet.com.au>",
+      to: "Akasya Virtual Office <mail@akasyavirtualoffice.com>",
+      cc: "Accounting <accounting@filepino.com>",
+      subject: "RE: Invoice",
+      threadId: "thread-1",
+    }],
+  ]));
+  expect(enriched).toEqual([{
+    ...base[0],
+    direction: "in",
+    from: "Jackie Bando <jackie@1ststreet.com.au>",
+    to: "Akasya Virtual Office <mail@akasyavirtualoffice.com>",
+    cc: "Accounting <accounting@filepino.com>",
+    subject: "RE: Invoice",
+    thread_id: "thread-1",
+  }]);
 });

@@ -2,6 +2,8 @@ import { withTransaction } from "@/db";
 import type { InquiryTimeline } from "@/lib/api-types";
 import { AppError } from "@/lib/errors";
 import { findInquiryTimeline, INQUIRY_SORT_COLUMNS, listInquiriesPage } from "@/repositories/candidates.repository";
+import { listRawItemMeta } from "@/repositories/raw-items.repository";
+import { enrichTimelineItems } from "./activity.service";
 import { id, pagingParams, validateSort } from "./validation.service";
 
 export async function getInquiriesPage(params: URLSearchParams) {
@@ -13,8 +15,12 @@ export async function getInquiriesPage(params: URLSearchParams) {
   });
 }
 
-export async function getInquiryTimeline(candidateId: string): Promise<InquiryTimeline> {
+export async function getInquiryTimeline(candidateId: string, includeMeta = false): Promise<InquiryTimeline> {
   const row = await findInquiryTimeline(id(candidateId));
   if (!row) throw new AppError(404, "Inquiry not found");
-  return { items: row.timeline?.items ?? [], truncated: row.timeline?.truncated ?? false };
+  const rawItems = row.timeline?.items ?? [];
+  const items = includeMeta && rawItems.length > 0
+    ? enrichTimelineItems(rawItems, await listRawItemMeta(rawItems.map((item) => item.raw_item_id)))
+    : rawItems;
+  return { items, truncated: row.timeline?.truncated ?? false };
 }

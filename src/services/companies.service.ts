@@ -14,7 +14,8 @@ import { insertReveal, listReveals } from "@/repositories/reveals.repository";
 import { lockEmailOwnership } from "@/repositories/ownership.repository";
 import { addContactInTransaction } from "./contacts.service";
 import { refreshProbityMatches } from "./probity.service";
-import { gmailRollup, mergeActivity } from "./activity.service";
+import { enrichTimelineItems, gmailRollup, mergeActivity } from "./activity.service";
+import { listRawItemMeta } from "@/repositories/raw-items.repository";
 import { readCompanyRollupCache, writeCompanyRollups } from "./company-rollup-cache";
 import { invalid, pagingParams, validateCompany, validateContact, validateSort } from "./validation.service";
 
@@ -142,8 +143,13 @@ export async function getCompany(id: number): Promise<CompanyDetail> {
   const company = await repo.findCompany(id);
   if (!company) throw new AppError(404, "Client not found");
   const [contacts, candidates, probity, reveals] = await Promise.all([listContacts(id), listLinkedCandidates(id), listProbity(), listReveals(id)]);
+  const activity = mergeActivity(candidates.map(({ id, fields }) => ({ id, fields })));
+  if (activity.timeline.items.length > 0) {
+    const meta = await listRawItemMeta(activity.timeline.items.map((item) => item.raw_item_id));
+    activity.timeline.items = enrichTimelineItems(activity.timeline.items, meta);
+  }
   return { company: companyDto(company), contacts: contacts.map(contactDto), probity: probity.filter((row) => row.companyId === id).map((row) => probityDto(row, company.name)),
-    activity: mergeActivity(candidates.map(({ id, fields }) => ({ id, fields }))), reveals: reveals.map((row) => ({ userEmail: row.userEmail, at: row.at.toISOString() })) };
+    activity, reveals: reveals.map((row) => ({ userEmail: row.userEmail, at: row.at.toISOString() })) };
 }
 export async function createCompany(body: unknown, createdBy: string) {
   if (!body || typeof body !== "object" || Array.isArray(body)) throw new AppError(400, "Expected an object");

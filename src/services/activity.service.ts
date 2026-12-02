@@ -1,6 +1,24 @@
 import { STAGES } from "@/lib/enums";
 import type { Activity, CandidateItem, GmailRollup } from "@/lib/api-types";
 import type { TimelineItem } from "@/lib/candidate-types";
+import type { RawItemMeta } from "@/repositories/raw-items.repository";
+
+export function enrichTimelineItems(items: TimelineItem[], meta: Map<number, RawItemMeta>): TimelineItem[] {
+  if (meta.size === 0) return items;
+  return items.map((item) => {
+    const m = meta.get(item.raw_item_id);
+    if (!m) return item;
+    return {
+      ...item,
+      direction: m.direction,
+      from: m.from,
+      to: m.to,
+      cc: m.cc,
+      subject: m.subject,
+      thread_id: m.threadId,
+    };
+  });
+}
 
 export function gmailRollup(input: CandidateItem[]): GmailRollup {
   const candidates = [...new Map(input.map((candidate) => [candidate.id, candidate])).values()];

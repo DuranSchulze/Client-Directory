@@ -4,7 +4,8 @@ import { getInquiryTimeline } from "@/services/inquiries.service";
 
 type Context = { params: Promise<{ id: string }> };
 
-export const GET = handle(async (_request: Request, { params }: Context) => {
+export const GET = handle(async (request: Request, { params }: Context) => {
   await requireRouteAccess("directory");
-  return Response.json({ item: await getInquiryTimeline((await params).id) });
+  const includeMeta = new URL(request.url).searchParams.get("meta") === "1";
+  return Response.json({ item: await getInquiryTimeline((await params).id, includeMeta) });
 });

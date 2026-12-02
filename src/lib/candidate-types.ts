@@ -10,10 +10,17 @@ export type Payment = {
   raw_item_id: number | null; kind?: "confirmed" | "claim" | "screenshot";
 };
 export type Handler = { department: string; mailbox: string; first: string | null; last: string | null; messages: number };
+export type EmailDirection = "in" | "out";
 export type TimelineItem = {
   date: string | null; stage: string; department: string; mailbox: string;
   mailboxes?: string[];
   amounts: Amount[]; raw_item_id: number; snippet: string;
+  direction?: EmailDirection | null;
+  from?: string | null;
+  to?: string | null;
+  cc?: string | null;
+  subject?: string | null;
+  thread_id?: string | null;
 };
 export type CandidateFields = Partial<{
   name: Field<string>; emails: Field<string[]>; phones: Field<string[]>; company: Field<string>;

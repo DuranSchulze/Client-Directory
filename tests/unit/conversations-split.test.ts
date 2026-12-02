@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { split, splitQuoted, tidy } from "@/components/shared/conversations";
+import { groupThreads, split, splitQuoted, tidy } from "@/components/shared/conversations";
+import type { TimelineItem } from "@/lib/candidate-types";
 
 describe("conversation snippet split", () => {
   it("splits subject and body", () => {
@@ -37,5 +38,33 @@ describe("tidy and splitQuoted", () => {
   it("keeps the whole text when there is no quote or it starts the message", () => {
     expect(splitQuoted("Just a note")).toEqual({ reply: "Just a note", earlier: "" });
     expect(splitQuoted("From: someone\nbody").earlier).toBe("");
+  });
+});
+
+describe("groupThreads", () => {
+  const msg = (overrides: Partial<TimelineItem> & { raw_item_id: number }): TimelineItem => ({
+    date: "2026-10-01T00:00:00Z",
+    stage: "inquiry",
+    department: "Sales",
+    mailbox: "sales@filepino.com",
+    amounts: [],
+    snippet: "",
+    ...overrides,
+  });
+
+  it("groups replies across mailboxes chronologically and orders newest thread first", () => {
+    const t = groupThreads([
+      msg({ raw_item_id: 1, date: "2026-09-01T08:00:00Z", direction: "out", subject: "Invoice Sept", snippet: "Invoice Sept — Please see attached" }),
+      msg({ raw_item_id: 2, date: "2026-09-02T09:00:00Z", direction: "in", subject: "RE: FW: Invoice Sept", snippet: "RE: FW: Invoice Sept — Paid!" }),
+      msg({ raw_item_id: 3, date: "2026-10-15T10:00:00Z", direction: "in", subject: "New Query", snippet: "New Query — Question" }),
+      msg({ raw_item_id: 4, date: "2026-09-05T10:00:00Z", direction: "in", snippet: "No subject line one" }),
+      msg({ raw_item_id: 5, date: "2026-09-06T10:00:00Z", direction: "out", snippet: "No subject line two" }),
+    ]);
+
+    expect(t.map((x) => x.subject)).toEqual(["New Query", "No subject", "No subject", "Invoice Sept"]);
+    const sept = t[3];
+    expect(sept.items.map((m) => m.raw_item_id)).toEqual([1, 2]);
+    expect(sept.inboundCount).toBe(1);
+    expect(sept.outboundCount).toBe(1);
   });
 });
