@@ -210,7 +210,7 @@ export function ClientsView() {
         loading={isPending} refetching={isPlaceholderData} error={error ? errorMessage(error) : null} onRetry={() => refetch()}
         paged={{ total: data?.total ?? 0, all: data?.all ?? 0, settled: !!data && !isPlaceholderData }}
         onRowClick={(c) => set({ id: c.id })} rowLabel={(c) => `Open ${c.name}`}
-        rowClassName={(c) => (c.id === openId ? "[&>td]:bg-[color-mix(in_srgb,var(--primary)_10%,var(--card))]" : undefined)}
+        rowClassName={(c) => (c.id === openId ? "[&>td]:bg-[color-mix(in_srgb,var(--primary)_10%,var(--card))] [&>td:first-child]:shadow-[inset_2px_0_0_var(--primary)]" : undefined)}
         sort={sort} onSortChange={(s) => set({ sort: s ? `${s.key}:${s.dir}` : null, page: null })}
         page={page} onPageChange={(p) => set({ page: p === 1 ? null : p })} size={size} onSizeChange={(s) => set({ size: s === 25 ? null : s, page: null })}
         search={<TableSearch slashFocus value={qInput} placeholder="Search name, alias, TIN, email" onChange={setQInput} />}

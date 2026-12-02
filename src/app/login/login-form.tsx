@@ -50,7 +50,7 @@ export function LoginForm() {
 
   return (
     <div className="w-full max-w-sm">
-      <h1 className="text-2xl font-bold tracking-tight">Sign in</h1>
+      <h1 className="font-heading text-2xl leading-tight">Sign in</h1>
       <p className="mt-1.5 text-sm text-muted-foreground">Use your Client Directory account.</p>
       <form onSubmit={submit} className="mt-8 flex flex-col gap-5" noValidate>
         <div className="flex flex-col gap-1.5">

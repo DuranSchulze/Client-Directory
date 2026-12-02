@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
+import domeImg from "@/assets/brand/dome.png";
+import wordmarkImg from "@/assets/brand/wordmark-white.png";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -70,13 +73,13 @@ function NavRow({ href, label, icon: Icon, active, badge, tip, onNavigate }: {
         {active && <span aria-hidden className="absolute top-1/2 left-0 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-sidebar-primary" />}
         <span className={cn(SLOT, "relative")}>
           <Icon className={ICON} />
-          {badge?.hot && <span aria-hidden className={cn("absolute top-0.5 right-2 size-2.5 rounded-full bg-primary ring-2 not-in-data-[sidebar=collapsed]:hidden max-lg:hidden", active ? "ring-sidebar-accent" : "ring-sidebar")} />}
+          {badge?.hot && <span aria-hidden className={cn("absolute top-0.5 right-2 size-2.5 rounded-full bg-(--fp-red) ring-2 not-in-data-[sidebar=collapsed]:hidden max-lg:hidden", active ? "ring-sidebar-accent" : "ring-sidebar")} />}
         </span>
         <span className="sb-label flex min-w-0 flex-1 items-center gap-2 pr-2 whitespace-nowrap">
           <span className="truncate">{label}</span>
           {badge && (
             <span className={cn("ml-auto rounded-full px-1.5 py-px text-xs tabular-nums",
-              badge.hot ? "bg-[color-mix(in_srgb,var(--primary)_18%,transparent)] font-semibold text-primary-text" : "font-semibold text-muted-foreground")}>
+              badge.hot ? "bg-(--fp-yellow) font-semibold text-sidebar-primary-foreground" : "font-semibold text-sidebar-foreground/75")}>
               <span className="sr-only">{badge.hot ? "needs attention: " : "count: "}</span>{badge.value > 9999 ? "9999+" : badge.value.toLocaleString()}
             </span>
           )}
@@ -99,11 +102,13 @@ function SidebarContent({ tip, collapsed, showCollapse, onNavigate, onLogout }: 
   const name = me?.name ?? "Account";
   return (
     <div className="flex h-full flex-col text-sidebar-foreground">
-      <div className="flex h-14 shrink-0 items-center px-2">
-        <span className={SLOT}>
-          <span className="flex size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground"><Building2 className="size-4 shrink-0" /></span>
+      {/* The dome stays in the fixed icon slot; the wordmark fades with the labels when the sidebar collapses. */}
+      <div className="flex h-16 shrink-0 items-center px-2">
+        <span className={SLOT}><Image src={domeImg} alt="" width={36} height={24} priority /></span>
+        <span className="sb-label flex min-w-0 flex-1 flex-col gap-1.5 pr-2">
+          <Image src={wordmarkImg} alt="FilePino" width={112} height={13} priority />
+          <span className="text-xs whitespace-nowrap text-sidebar-foreground/80">Client directory</span>
         </span>
-        <span className="sb-label min-w-0 flex-1 truncate pr-2 text-sm font-semibold tracking-tight whitespace-nowrap">Client Directory</span>
       </div>
       <nav aria-label="Main" className="flex flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto px-2 py-2">
         {groups.map((g) => (
@@ -266,7 +271,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-3 bg-background/85 px-4 backdrop-blur lg:hidden">
           <Button size="icon" variant="ghost" aria-label="Open navigation" onClick={() => setDrawer(true)}><Menu className="size-5" /></Button>
-          <span className="text-sm font-bold tracking-tight">Client Directory</span>
+          <Image src={domeImg} alt="" width={30} height={20} />
+          <span className="text-sm font-semibold">Client directory</span>
         </header>
         <main className="flex-1 px-4 pt-4 pb-10 lg:px-10 lg:pt-8 [contain:inline-size]"><RouteGate>{children}</RouteGate></main>
       </div>

@@ -1,13 +1,14 @@
 import { cn } from "@/lib/utils";
 import { STAGES, type Engagement, type Stage } from "@/lib/enums";
 
-// Status is tinted, never filled: 16% colour-mix background plus coloured text.
+// Status is tinted, never filled: 16% colour-mix background plus coloured text (filepino.md §9.4).
 const TONE = {
   neutral: "bg-accent text-foreground",
-  gold: "bg-[color-mix(in_srgb,var(--primary)_16%,transparent)] text-primary-text",
+  brand: "bg-[color-mix(in_srgb,var(--primary)_16%,transparent)] text-primary-text",
   info: "bg-[color-mix(in_srgb,var(--info)_16%,transparent)] text-info",
   success: "bg-[color-mix(in_srgb,var(--success)_16%,transparent)] text-success",
-  warning: "bg-[color-mix(in_srgb,var(--warning)_16%,transparent)] text-warning",
+  // Text on yellow is always dark ink (§3.4).
+  warning: "bg-[color-mix(in_srgb,var(--fp-yellow)_24%,transparent)] text-foreground",
   danger: "bg-[color-mix(in_srgb,var(--destructive)_16%,transparent)] text-destructive",
   muted: "bg-accent text-muted-foreground",
 } as const;
@@ -20,7 +21,7 @@ export function Pill({ tone = "neutral", className, children }: { tone?: PillTon
 export function EngagementPill({ engagement, isNew }: { engagement: Engagement | null; isNew?: boolean }) {
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5">
-      {engagement === "active" && <Pill tone="gold">Active</Pill>}
+      {engagement === "active" && <Pill tone="success">Active</Pill>}
       {engagement === "inactive" && <Pill tone="muted">Inactive</Pill>}
       {engagement === null && <Pill tone="warning">Not set</Pill>}
       {isNew && <Pill tone="info" className="text-[11px]">New</Pill>}

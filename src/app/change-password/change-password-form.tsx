@@ -94,7 +94,7 @@ export function ChangePasswordForm() {
 
   return (
     <div className="w-full max-w-sm">
-      <h1 className="text-2xl font-bold tracking-tight">{forced ? "Set your password" : "Change password"}</h1>
+      <h1 className="font-heading text-2xl leading-tight">{forced ? "Set your password" : "Change password"}</h1>
       <p className="mt-1.5 text-sm text-muted-foreground">
         {forced ? `Welcome, ${me.name}. Choose the password you'll use from now on.` : "Your other devices will be signed out."}
       </p>

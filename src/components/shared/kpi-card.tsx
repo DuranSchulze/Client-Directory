@@ -10,12 +10,11 @@ export function KpiCard({ label, value, sub, tone = "muted", dot = tone, pressed
 }) {
   const body = (
     <>
-      <span className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+      <span className="flex items-center gap-2 text-[13px] font-semibold text-muted-foreground">
         <span aria-hidden className={cn("size-2 rounded-full", DOT[dot])} />{label}
       </span>
       <span className={cn("mt-1.5 block text-2xl leading-tight font-bold tracking-tight tabular-nums sm:text-4xl", loading && "animate-pulse text-muted-foreground")}>{value}</span>
       <span className={cn("mt-1 hidden text-[13px] font-semibold sm:block", TONE[tone])}>{sub}</span>
-      {pressed && <span aria-hidden className="absolute inset-x-5 bottom-0 h-[3px] rounded-t-full bg-primary" />}
     </>
   );
   const cls = cn(

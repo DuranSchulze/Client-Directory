@@ -157,7 +157,7 @@ function RolesSection({ roles }: { roles: Role[] | undefined }) {
               )}
             </div>
             <div className="flex flex-wrap gap-1.5">
-              {r.routes.map((k) => <Pill key={k} tone={k === "accounts" ? "gold" : "neutral"}>{ROUTE_LABEL[k]}</Pill>)}
+              {r.routes.map((k) => <Pill key={k} tone={k === "accounts" ? "brand" : "neutral"}>{ROUTE_LABEL[k]}</Pill>)}
             </div>
           </li>
         ))}

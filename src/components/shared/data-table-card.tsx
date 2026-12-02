@@ -99,7 +99,7 @@ export function DataTableCard<T>({
                     const Icon = dir === "asc" ? ArrowUp : dir === "desc" ? ArrowDown : ArrowUpDown;
                     return (
                       <th key={c.key} scope="col" aria-sort={dir === "asc" ? "ascending" : dir === "desc" ? "descending" : c.sortValue ? "none" : undefined}
-                        className={cn("bg-head px-3 py-2.5 text-left text-xs font-bold tracking-wide whitespace-nowrap",
+                        className={cn("bg-head px-3 py-2.5 text-left text-xs font-bold tracking-wide whitespace-nowrap text-muted-foreground",
                           dir && "bg-[color-mix(in_srgb,var(--primary)_14%,var(--head))] text-primary-text",
                           c.wideOnly ? "hidden 2xl:table-cell" : c.desktopOnly && "hidden md:table-cell", c.className)}>
                         {c.sortValue ? (
@@ -126,9 +126,9 @@ export function DataTableCard<T>({
                       onClick={onRowClick ? () => onRowClick(row) : undefined}
                       onKeyDown={onRowClick ? (e) => { if (rowKeyActivates(e)) { e.preventDefault(); onRowClick(row); } } : undefined}
                       className={cn("group/row", onRowClick && "cursor-pointer outline-none focus-visible:[&>td]:bg-lift", rowClassName?.(row))}>
-                      {showRowNumbers && <td className="hidden py-3 pr-1 pl-3 text-right text-muted-foreground tabular-nums transition-colors group-hover/row:bg-lift md:table-cell">{start + i + 1}</td>}
+                      {showRowNumbers && <td className="hidden border-t border-lift py-3 pr-1 pl-3 text-right text-muted-foreground tabular-nums transition-colors group-hover/row:bg-lift md:table-cell">{start + i + 1}</td>}
                       {columns.map((c) => (
-                        <td key={c.key} className={cn("px-3 py-3 align-middle transition-colors group-hover/row:bg-lift",
+                        <td key={c.key} className={cn("border-t border-lift px-3 py-3 align-middle transition-colors group-hover/row:bg-lift",
                           c.wideOnly ? "hidden 2xl:table-cell" : c.desktopOnly && "hidden md:table-cell", c.className)}>
                           {c.render(row, start + i)}
                         </td>

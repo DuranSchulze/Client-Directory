@@ -96,17 +96,17 @@ export function CompanyTab({ detail, onDirty, onOpenContacts, onOpenActivity }: 
       <Section title="Payments" action={<Button variant="link" size="sm" onClick={onOpenActivity}>See activity</Button>}>
         {payments.length === 0 && invoicedTotals.length === 0 ? <p className="text-sm text-muted-foreground">No verified payments yet.</p> : (
           <dl className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm sm:grid-cols-3">
-            <div><dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Confirmed paid</dt>
+            <div><dt className="text-[13px] font-semibold text-muted-foreground">Confirmed paid</dt>
               <dd className="mt-1 flex flex-col font-bold text-success tabular-nums">
                 {confirmedTotals.length ? confirmedTotals.map((t) => <span key={t.currency ?? "unknown"}>{money({ amount: t.amount, currency: t.currency })}</span>) : <span className="text-foreground">{DASH}</span>}
               </dd></div>
-            <div><dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Total invoiced</dt>
+            <div><dt className="text-[13px] font-semibold text-muted-foreground">Total invoiced</dt>
               <dd className="mt-1 flex flex-col font-bold tabular-nums">
                 {invoicedTotals.length ? invoicedTotals.map((t) => <span key={t.currency ?? "unknown"}>{money({ amount: t.amount, currency: t.currency })}</span>) : DASH}
               </dd></div>
-            <div><dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Payments</dt><dd className="mt-1 font-semibold tabular-nums">{payments.length}</dd></div>
-            <div><dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Last payment</dt><dd className="mt-1 tabular-nums">{day(lastPaid)}</dd></div>
-            <div><dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Stage</dt><dd className="mt-1">{detail.activity.stage ? STAGE_LABEL[detail.activity.stage] : DASH}</dd></div>
+            <div><dt className="text-[13px] font-semibold text-muted-foreground">Payments</dt><dd className="mt-1 font-semibold tabular-nums">{payments.length}</dd></div>
+            <div><dt className="text-[13px] font-semibold text-muted-foreground">Last payment</dt><dd className="mt-1 tabular-nums">{day(lastPaid)}</dd></div>
+            <div><dt className="text-[13px] font-semibold text-muted-foreground">Stage</dt><dd className="mt-1">{detail.activity.stage ? STAGE_LABEL[detail.activity.stage] : DASH}</dd></div>
           </dl>
         )}
       </Section>
@@ -120,7 +120,7 @@ export function CompanyTab({ detail, onDirty, onOpenContacts, onOpenActivity }: 
         </Section>
       )}
       <div className="mt-4 mb-3 flex items-center justify-between px-1">
-        <h3 className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">Client details</h3>
+        <h3 className="text-[13px] font-semibold text-muted-foreground">Client details</h3>
         <Button variant="secondary" size="sm" onClick={() => { setDraftState(toDraft(c)); setEditing(true); }}><Pencil />Edit</Button>
       </div>
       {GROUPS.filter((g) => !g.showWhen || g.showWhen(c)).map((g) => (

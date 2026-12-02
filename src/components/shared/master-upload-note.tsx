@@ -7,7 +7,7 @@ export function MasterUploadNote({ upload }: { upload: LastMasterUpload | null |
   if (upload === undefined) return null;
   if (upload === null) {
     return (
-      <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[color-mix(in_srgb,var(--warning)_16%,transparent)] px-3 py-1 text-xs font-semibold text-warning">
+      <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[color-mix(in_srgb,var(--fp-yellow)_24%,transparent)] px-3 py-1 text-xs font-semibold text-foreground">
         <TriangleAlert aria-hidden className="size-3.5 shrink-0" />No master list uploaded yet
       </span>
     );

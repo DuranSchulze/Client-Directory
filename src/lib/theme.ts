@@ -3,12 +3,12 @@
 import { useSyncExternalStore } from "react";
 
 // The theme lives on <html data-theme>, set before first paint by the inline script in app/layout.tsx
-// (saved choice, else the OS preference). Keys differ from the Scraper's so the two apps keep their own choice.
+// (saved choice, else light). Keys differ from the Scraper's so the two apps keep their own choice.
 export type Theme = "dark" | "light";
 export const THEME_KEY = "directory.theme";
 const EVENT = "directory:theme";
 
-const read = (): Theme => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
+const read = (): Theme => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 const apply = (next: Theme) => { document.documentElement.dataset.theme = next; };
 
 export function toggleTheme() {
@@ -21,7 +21,7 @@ export function toggleTheme() {
 function subscribe(cb: () => void) {
   const onStorage = (e: StorageEvent) => {
     if (e.key !== THEME_KEY) return;
-    apply(e.newValue === "light" ? "light" : "dark");
+    apply(e.newValue === "dark" ? "dark" : "light");
     cb();
   };
   window.addEventListener(EVENT, cb);
@@ -29,4 +29,4 @@ function subscribe(cb: () => void) {
   return () => { window.removeEventListener(EVENT, cb); window.removeEventListener("storage", onStorage); };
 }
 
-export const useTheme = (): Theme => useSyncExternalStore(subscribe, read, () => "dark");
+export const useTheme = (): Theme => useSyncExternalStore(subscribe, read, () => "light");

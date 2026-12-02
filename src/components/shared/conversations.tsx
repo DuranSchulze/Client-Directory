@@ -160,7 +160,7 @@ function DirectionBadge({ direction, compact = false }: { direction: EmailDirect
   }
   if (direction === "out") {
     return (
-      <Pill tone="gold" className={cn("px-2 py-0.5 text-[11px]", compact && "px-1.5")}>
+      <Pill tone="brand" className={cn("px-2 py-0.5 text-[11px]", compact && "px-1.5")}>
         <ArrowUpRight aria-hidden className="size-3" />
         Outbound
       </Pill>
@@ -529,6 +529,7 @@ function SingleMessageCard({
       onClick={onOpen}
       aria-haspopup="dialog"
       className={cn(
+        cardClassName && "border border-edge",
         "block w-full rounded-2xl px-4 py-3 text-left outline-none transition-[background-color,transform] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0",
         dir === "out"
           ? "bg-[color-mix(in_srgb,var(--primary)_7%,var(--card))] hover:bg-[color-mix(in_srgb,var(--primary)_12%,var(--card))]"
@@ -587,7 +588,7 @@ function ThreadGroupCard({
     : thread.items;
 
   return (
-    <div className={cn("rounded-2xl p-3.5 sm:p-4", cardClassName ? "bg-card" : "bg-sunk dark:bg-accent/40")}>
+    <div className={cn("rounded-2xl p-3.5 sm:p-4", cardClassName ? "border border-edge bg-card" : "bg-sunk dark:bg-accent/40")}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 px-0.5">
         <h4 className="min-w-0 text-[13.5px] font-semibold leading-snug break-words text-foreground">
           {thread.subject}
@@ -744,7 +745,8 @@ export function Conversations({
     ? `${visibleThreads.length} ${visibleThreads.length === 1 ? "thread" : "threads"}`
     : `${Math.min(shown, orderedMessages.length)} of ${filteredItems.length}`;
 
-  const surfaceTone = cardClassName ? "bg-card" : "bg-sunk";
+  // In the client sheet (cardClassName set) white surfaces sit on white, so they get the thin edge outline.
+  const surfaceTone = cardClassName ? "border border-edge bg-card" : "bg-sunk";
 
   return (
     <div>
@@ -858,7 +860,7 @@ export function Conversations({
       )}
 
       {filteredItems.length === 0 ? (
-        <div className={cn("rounded-2xl p-4 text-sm text-muted-foreground", cardClassName ? "bg-card" : "bg-sunk")}>
+        <div className={cn("rounded-2xl p-4 text-sm text-muted-foreground", surfaceTone)}>
           No messages match this filter.{" "}
           <button
             type="button"
@@ -890,7 +892,7 @@ export function Conversations({
         <>
           {monthGroups.map((g) => (
             <section key={g.label} className="mb-4">
-              <h4 className="mb-1.5 px-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+              <h4 className="mb-1.5 px-1 text-[13px] font-semibold text-muted-foreground">
                 {g.label}
               </h4>
               <ol className="flex flex-col gap-2">

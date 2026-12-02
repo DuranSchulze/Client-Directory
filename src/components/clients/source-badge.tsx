@@ -4,8 +4,8 @@ import type { CompanyListItem } from "@/lib/api-types";
 
 export type SourceKey = "master" | "scraper" | "probity";
 
-export const SOURCES: { key: SourceKey; label: string; hint: string; icon: typeof Bot; tone: "gold" | "info" | "success" }[] = [
-  { key: "master", label: "Master list", hint: "Imported from the workbook or added by hand", icon: FileSpreadsheet, tone: "gold" },
+export const SOURCES: { key: SourceKey; label: string; hint: string; icon: typeof Bot; tone: "brand" | "info" | "success" }[] = [
+  { key: "master", label: "Master list", hint: "Imported from the workbook or added by hand", icon: FileSpreadsheet, tone: "brand" },
   { key: "scraper", label: "Scraper contacts", hint: "Has contacts the Scraper attached", icon: Bot, tone: "success" },
   { key: "probity", label: "Probity", hint: "Appears in the Probity list", icon: ShieldCheck, tone: "info" },
 ];

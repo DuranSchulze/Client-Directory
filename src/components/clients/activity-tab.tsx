@@ -41,7 +41,7 @@ export function ActivityTab({ activity: a }: { activity: Activity }) {
   return (
     <div>
       <NeedsCheck list={a.needsCheck} />
-      <div role="tablist" aria-label="Activity views" className="mb-4 flex gap-1 rounded-full bg-card p-1">
+      <div role="tablist" aria-label="Activity views" className="mb-4 flex gap-1 rounded-full border border-edge bg-card p-1">
         {VIEWS.map((v) => (
           <button key={v.id} role="tab" type="button" aria-selected={view === v.id} onClick={() => setView(v.id)}
             className={cn("flex-1 rounded-full px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap outline-none transition-[background-color,transform] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring",
@@ -49,30 +49,30 @@ export function ActivityTab({ activity: a }: { activity: Activity }) {
         ))}
       </div>
       {view === "conversations" && <>
-        <dl className="mb-4 grid grid-cols-2 gap-4 rounded-2xl bg-card p-4 text-sm sm:grid-cols-4 sm:p-5">
-          <div><dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Stage</dt><dd className="mt-1">{a.summary.stage ? <Pill tone="gold">{STAGE_LABEL[a.summary.stage]}</Pill> : DASH}</dd></div>
-          <div><dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Messages</dt><dd className="mt-1 font-semibold tabular-nums">{a.summary.messages.toLocaleString()}</dd></div>
-          <div><dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">First contact</dt><dd className="mt-1 tabular-nums">{day(a.summary.firstContact)}</dd></div>
-          <div><dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Last contact</dt><dd className="mt-1 tabular-nums">{day(a.summary.lastContact)}</dd></div>
+        <dl className="mb-4 grid grid-cols-2 gap-4 rounded-2xl border border-edge bg-card p-4 text-sm sm:grid-cols-4 sm:p-5">
+          <div><dt className="text-[13px] font-semibold text-muted-foreground">Stage</dt><dd className="mt-1">{a.summary.stage ? <Pill tone="brand">{STAGE_LABEL[a.summary.stage]}</Pill> : DASH}</dd></div>
+          <div><dt className="text-[13px] font-semibold text-muted-foreground">Messages</dt><dd className="mt-1 font-semibold tabular-nums">{a.summary.messages.toLocaleString()}</dd></div>
+          <div><dt className="text-[13px] font-semibold text-muted-foreground">First contact</dt><dd className="mt-1 tabular-nums">{day(a.summary.firstContact)}</dd></div>
+          <div><dt className="text-[13px] font-semibold text-muted-foreground">Last contact</dt><dd className="mt-1 tabular-nums">{day(a.summary.lastContact)}</dd></div>
         </dl>
         <Conversations items={a.timeline.items} truncated={a.timeline.truncated} cardClassName="bg-card hover:bg-lift" />
       </>}
       {view === "payments" && <>
-      <dl className="mb-4 grid grid-cols-2 gap-4 rounded-2xl bg-card p-4 text-sm sm:grid-cols-3 sm:p-5">
+      <dl className="mb-4 grid grid-cols-2 gap-4 rounded-2xl border border-edge bg-card p-4 text-sm sm:grid-cols-3 sm:p-5">
         <div>
-          <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Confirmed paid</dt>
+          <dt className="text-[13px] font-semibold text-muted-foreground">Confirmed paid</dt>
           <dd className="mt-1 flex flex-col font-bold text-success tabular-nums">
             {confirmedTotals.length ? confirmedTotals.map((t) => <span key={t.currency ?? "unknown"}>{money({ amount: t.amount, currency: t.currency })}</span>) : <span className="text-foreground">{DASH}</span>}
           </dd>
         </div>
         <div>
-          <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Total invoiced</dt>
+          <dt className="text-[13px] font-semibold text-muted-foreground">Total invoiced</dt>
           <dd className="mt-1 flex flex-col font-bold tabular-nums">
             {invoicedTotals.length ? invoicedTotals.map((t) => <span key={t.currency ?? "unknown"}>{money({ amount: t.amount, currency: t.currency })}</span>) : DASH}
           </dd>
         </div>
         <div>
-          <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">Payments</dt>
+          <dt className="text-[13px] font-semibold text-muted-foreground">Payments</dt>
           <dd className="mt-1 font-semibold tabular-nums">{a.payments.length}</dd>
         </div>
       </dl>
@@ -84,7 +84,7 @@ export function ActivityTab({ activity: a }: { activity: Activity }) {
                 const needsConfirm = !isConfirmedPayment(p);
                 return (
                   <li key={i} className={cn("flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm",
-                    needsConfirm ? "bg-[color-mix(in_srgb,var(--warning)_10%,var(--sunk))]" : "bg-sunk")}>
+                    needsConfirm ? "bg-[color-mix(in_srgb,var(--fp-yellow)_14%,var(--card))]" : "bg-sunk")}>
                     <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
                       <span className="text-muted-foreground tabular-nums whitespace-nowrap">{day(p.date)}</span>
                       <Pill tone={BASIS[p.basis].tone}>{BASIS[p.basis].label}</Pill>
@@ -156,7 +156,7 @@ function NeedsCheck({ list }: { list: string[] }) {
     <Section title="Needs check" action={<span className="text-xs font-semibold text-warning tabular-nums">{list.length} {list.length === 1 ? "item" : "items"}</span>}>
       <ul className="flex flex-col gap-1.5">
         {shown.map((g) => (
-          <li key={g.reason} className="flex items-start gap-3 rounded-xl bg-[color-mix(in_srgb,var(--warning)_10%,var(--sunk))] px-3.5 py-2.5 text-sm">
+          <li key={g.reason} className="flex items-start gap-3 rounded-xl bg-[color-mix(in_srgb,var(--fp-yellow)_14%,var(--card))] px-3.5 py-2.5 text-sm">
             <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-warning" />
             <span className="min-w-0 flex-1">
               <span className="block">{g.reason}</span>
