@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CircleAlert, Eye, EyeOff } from "lucide-react";
+import { CircleAlert, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ApiError, request } from "@/lib/api/http";
 import type { AuthResponse } from "@/lib/api-types";
@@ -49,33 +49,36 @@ export function LoginForm() {
   }
 
   return (
-    <div className="w-full max-w-sm">
-      <h1 className="font-heading text-2xl leading-tight">Sign in</h1>
-      <p className="mt-1.5 text-sm text-muted-foreground">Use your Client Directory account.</p>
-      <form onSubmit={submit} className="mt-8 flex flex-col gap-5" noValidate>
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="email" className="text-xs font-semibold text-muted-foreground">Email</label>
-          <input id="email" type="email" autoComplete="username" autoFocus required value={email} className="field-input h-10"
-            onChange={(e) => setEmail(e.target.value)} aria-invalid={!!error || undefined} />
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <label htmlFor="password" className="text-xs font-semibold text-muted-foreground">Password</label>
-          <div className="relative">
-            <input id="password" type={show ? "text" : "password"} autoComplete="current-password" required value={password}
-              className="field-input h-10 pr-11" onChange={(e) => setPassword(e.target.value)} aria-invalid={!!error || undefined} />
-            <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide password" : "Show password"} aria-pressed={show}
-              className="absolute top-1/2 right-1 flex size-9 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-lift hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
-              {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-            </button>
-          </div>
-        </div>
-        {error && (
-          <p role="alert" className="flex items-start gap-2 rounded-lg bg-destructive/10 px-3 py-2 text-sm text-destructive">
-            <CircleAlert className="mt-0.5 size-4 shrink-0" />{error}
-          </p>
-        )}
-        <Button type="submit" size="lg" className="h-10 w-full font-semibold" disabled={pending || !email || !password}>{pending ? "Signing in…" : "Sign in"}</Button>
-      </form>
-    </div>
+    <form onSubmit={submit} className="flex flex-col gap-3.5" noValidate>
+      <div className="relative">
+        <label htmlFor="email" className="sr-only">Email</label>
+        <Mail aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-(--fp-ink-subtle)" />
+        <input id="email" type="email" autoComplete="username" autoFocus required value={email} placeholder="Email"
+          className="h-11 w-full rounded-xl border border-transparent bg-black/[0.045] pr-3.5 pl-10 text-sm text-foreground transition-all outline-none placeholder:text-(--fp-ink-subtle) hover:bg-black/[0.06] focus:border-primary/40 focus:bg-white focus:ring-3 focus:ring-primary/15 aria-invalid:border-destructive/60 aria-invalid:bg-(--fp-red-50)/40 aria-invalid:ring-3 aria-invalid:ring-destructive/15 dark:bg-white/[0.07] dark:hover:bg-white/[0.09] dark:focus:bg-[#1A1919]"
+          onChange={(e) => setEmail(e.target.value)} aria-invalid={!!error || undefined} />
+      </div>
+      <div className="relative">
+        <label htmlFor="password" className="sr-only">Password</label>
+        <Lock aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-(--fp-ink-subtle)" />
+        <input id="password" type={show ? "text" : "password"} autoComplete="current-password" required value={password} placeholder="Password"
+          className="h-11 w-full rounded-xl border border-transparent bg-black/[0.045] pr-11 pl-10 text-sm text-foreground transition-all outline-none placeholder:text-(--fp-ink-subtle) hover:bg-black/[0.06] focus:border-primary/40 focus:bg-white focus:ring-3 focus:ring-primary/15 aria-invalid:border-destructive/60 aria-invalid:bg-(--fp-red-50)/40 aria-invalid:ring-3 aria-invalid:ring-destructive/15 dark:bg-white/[0.07] dark:hover:bg-white/[0.09] dark:focus:bg-[#1A1919]"
+          onChange={(e) => setPassword(e.target.value)} aria-invalid={!!error || undefined} />
+        <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide password" : "Show password"} aria-pressed={show}
+          className="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-black/[0.05] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 dark:hover:bg-white/[0.08]">
+          {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+        </button>
+      </div>
+      {error && (
+        <p role="alert" className="fp-fade-in flex items-start gap-2 rounded-xl bg-(--fp-red-50) px-3.5 py-2.5 text-xs font-medium text-destructive">
+          <CircleAlert className="mt-px size-3.5 shrink-0" />{error}
+        </p>
+      )}
+      <Button type="submit" size="lg"
+        className="mt-2 h-11 w-full rounded-xl bg-gradient-to-b from-[#2E2D2D] to-[#1F1E1E] font-medium text-white shadow-[0_6px_16px_rgba(31,30,30,0.22),inset_0_1px_0_rgba(255,255,255,0.12)] hover:from-[#3D3C3C] hover:to-[#242323] dark:from-[#5AB3E0] dark:to-[#188EC2] dark:text-[#141313] dark:hover:from-[#8CCBEB] dark:hover:to-[#5AB3E0]"
+        disabled={pending || !email || !password}>
+        {pending && <Loader2 aria-hidden className="size-4 animate-spin" />}
+        {pending ? "Signing in…" : "Sign in"}
+      </Button>
+    </form>
   );
 }

@@ -1,18 +1,11 @@
 import { Suspense } from "react";
 import Image from "next/image";
-import stackedImg from "@/assets/brand/filepino-stacked-white.png";
+import domeImg from "@/assets/brand/dome.png";
 import { redirect } from "next/navigation";
 import { requireVerifiedUser } from "@/lib/auth/guard";
-import { FileSpreadsheet, Inbox, ShieldCheck } from "lucide-react";
 import { LoginForm } from "./login-form";
 
 export const metadata = { title: "Sign in · Client Directory · FilePino" };
-
-const POINTS = [
-  { icon: FileSpreadsheet, title: "One master list", text: "The All Clients Database sheet, imported once and edited here." },
-  { icon: Inbox, title: "Gmail beside each client", text: "Approved Scraper conversations, matched by contact email." },
-  { icon: ShieldCheck, title: "Bank numbers stay masked", text: "Every reveal is logged with who and when." },
-];
 
 export default async function Page({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   // A signed-in account still on a temporary password can't sign in again until it sets one.
@@ -22,31 +15,37 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
     redirect(next ? `/change-password?next=${encodeURIComponent(next)}` : "/change-password");
   }
   return (
-    <main className="grid min-h-screen lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)]">
-      <section className="relative flex flex-col justify-between gap-10 overflow-hidden bg-sidebar p-6 text-sidebar-foreground sm:p-10 lg:p-14">
-        <div className="relative flex flex-col items-start gap-3">
-          <Image src={stackedImg} alt="FilePino. Your business. Our corporate infrastructure." width={160} height={143} priority className="h-auto w-32 sm:w-40" />
-          <span className="text-sm font-semibold text-sidebar-foreground/85">Client directory</span>
+    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#DFF0F8] p-6 dark:bg-[#141313]">
+      {/* Atmospheric Dome-Blue sky & soft cloud-like blooms */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#8CCCE8_0%,#CBE9F6_42%,#F2F8FC_78%,#FFFFFF_100%)] dark:bg-[linear-gradient(180deg,#14303D_0%,#192228_55%,#141313_100%)]" />
+      <div aria-hidden className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(24,142,194,0.28)_0%,transparent_70%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(24,142,194,0.22)_0%,transparent_70%)]" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-24 h-[420px] w-[620px] rounded-full bg-white/80 blur-3xl dark:bg-[#188EC2]/10" />
+      <div aria-hidden className="pointer-events-none absolute -right-24 -bottom-24 h-[420px] w-[620px] rounded-full bg-white/85 blur-3xl dark:bg-[#188EC2]/10" />
+
+      {/* Subtle concentric orbital arc + faceted geometry behind the card */}
+      <svg aria-hidden viewBox="0 0 800 800" fill="none" className="fp-orbit pointer-events-none absolute top-1/2 left-1/2 size-[680px] -translate-x-1/2 -translate-y-1/2 text-white/55 sm:size-[820px] dark:text-white/[0.06]">
+        <circle cx="400" cy="400" r="290" stroke="currentColor" strokeWidth="1" />
+        <circle cx="400" cy="400" r="375" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" />
+        <polygon points="400,62 414,88 386,88" fill="currentColor" opacity="0.55" />
+      </svg>
+
+      {/* Top-left brand lockup */}
+      <header className="fp-enter absolute top-6 left-6 z-10 flex items-center gap-2.5 sm:top-8 sm:left-8">
+        <span className="flex size-8 items-center justify-center rounded-lg bg-white/90 shadow-xs ring-1 ring-black/[0.06] backdrop-blur-sm dark:bg-[#242323] dark:ring-white/10">
+          <Image src={domeImg} alt="" width={22} height={15} priority />
+        </span>
+        <span className="text-sm font-semibold tracking-[-0.01em] text-(--fp-ink) dark:text-white">FilePino</span>
+      </header>
+
+      {/* Centered luminous glass card */}
+      <section className="fp-enter-delay relative z-10 w-full max-w-[410px] rounded-3xl border border-white/85 bg-gradient-to-b from-[#E7F5FB]/95 via-white/95 to-white p-7 shadow-[0_24px_64px_-16px_rgba(14,106,150,0.22),0_4px_16px_rgba(31,30,30,0.06)] backdrop-blur-xl sm:p-9 dark:border-white/10 dark:from-[#1B303B]/95 dark:via-[#242323]/95 dark:to-[#242323] dark:shadow-[0_24px_64px_-16px_rgba(0,0,0,0.6)]">
+        <div className="mb-6 flex flex-col items-center text-center">
+          <div className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-black/[0.05] bg-white shadow-[0_6px_20px_rgba(14,106,150,0.12),0_1px_3px_rgba(31,30,30,0.06)] dark:border-white/10 dark:bg-[#2E2D2D]">
+            <Image src={domeImg} alt="FilePino" width={30} height={20} priority />
+          </div>
+          <h1 className="font-heading text-[1.375rem] font-semibold tracking-[-0.02em] text-foreground">Sign in</h1>
+          <p className="mt-1 text-xs font-medium text-muted-foreground">Client Directory</p>
         </div>
-        <div className="relative max-w-xl">
-          <h2 className="font-heading text-3xl leading-[1.15] text-balance text-sidebar-accent-foreground sm:text-4xl lg:text-[2.6rem]">
-            Accounting clients, contacts and their Gmail history in one list.
-          </h2>
-          <ul className="mt-8 hidden flex-col gap-5 sm:flex">
-            {POINTS.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex items-start gap-4">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-sidebar-accent text-sidebar-accent-foreground"><Icon className="size-4" /></span>
-                <span>
-                  <span className="block text-sm font-semibold">{title}</span>
-                  <span className="block text-sm text-sidebar-foreground/80">{text}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <p className="relative hidden text-xs text-sidebar-foreground/75 lg:block">Separate sign-in from the Scraper. Admin accounts only.</p>
-      </section>
-      <section className="flex items-center justify-center p-6 sm:p-10">
         <Suspense fallback={null}><LoginForm /></Suspense>
       </section>
     </main>

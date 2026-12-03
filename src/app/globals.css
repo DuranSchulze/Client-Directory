@@ -284,6 +284,32 @@ html[data-sidebar-ready] .sb-label { transition: opacity 0.15s ease 0.05s; }
   .scrape-sweep { background-image: none; background-color: var(--primary); }
 }
 
+/* Minimal entrance animations for auth views; disabled under prefers-reduced-motion below. */
+.fp-enter {
+  animation: fp-enter 380ms var(--fp-ease) both;
+}
+.fp-enter-delay {
+  animation: fp-enter 440ms var(--fp-ease) 80ms both;
+}
+.fp-fade-in {
+  animation: fp-fade-in 180ms var(--fp-ease) both;
+}
+.fp-orbit {
+  animation: fp-orbit 900ms var(--fp-ease) both;
+}
+@keyframes fp-enter {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes fp-fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fp-orbit {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
