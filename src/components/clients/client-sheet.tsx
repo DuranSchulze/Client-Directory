@@ -68,7 +68,7 @@ export function ClientSheet({ id, onClose }: { id: number | null; onClose: () =>
         </div>
         <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="flex-1 overflow-y-auto bg-sunk px-5 pt-4 pb-8 sm:px-6">
           {error ? <ErrorState message={errorMessage(error)} onRetry={() => refetch()} />
-            : !data ? <div role="status" aria-label="Loading" className="flex flex-col gap-3">{[0, 1, 2].map((i) => <div key={i} className="skeleton-sweep h-28 rounded-2xl bg-card" />)}</div>
+            : !data ? <div role="status" aria-label="Loading" className="flex flex-col gap-3">{[0, 1, 2].map((i) => <div key={i} className="skeleton-sweep h-28 rounded-xl bg-card" />)}</div>
             : tab === "Company" ? <CompanyTab detail={data} onDirty={setDirty} onOpenContacts={() => setTab("Contacts")} onOpenActivity={() => setTab("Activity")} />
             : tab === "Contacts" ? <ContactsTab detail={data} />
             : tab === "Activity" ? <ActivityTab activity={data.activity} />
@@ -85,7 +85,7 @@ export function ClientSheet({ id, onClose }: { id: number | null; onClose: () =>
 /** Tonal section block used across the sheet tabs. */
 export function Section({ title, action, children, className }: { title: string; action?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={cn("mb-3 rounded-2xl border border-edge bg-card p-4 sm:p-5", className)}>
+    <section className={cn("mb-3 rounded-xl border border-border bg-card p-4 shadow-(--fp-shadow-1) sm:p-5", className)}>
       <div className="mb-3 flex items-center justify-between gap-2">
         <h3 className="text-[13px] font-semibold text-muted-foreground">{title}</h3>
         {action}

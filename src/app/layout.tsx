@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { Josefin_Sans, Source_Code_Pro, Source_Sans_3 } from "next/font/google";
+import { Poppins, Source_Code_Pro } from "next/font/google";
 import { Providers } from "@/components/providers";
 import "./globals.css";
 
-// FilePino type (filepino.md §4): Source Sans 3 for UI, Josefin Sans for page titles only, Source Code Pro for IDs.
-const sans = Source_Sans_3({ variable: "--font-sans", subsets: ["latin"], weight: ["400", "600", "700"] });
-const display = Josefin_Sans({ variable: "--font-display", subsets: ["latin"], weight: ["400"] });
-const code = Source_Code_Pro({ variable: "--font-code", subsets: ["latin"], weight: ["400"] });
+// Poppins for headings and UI for high legibility; Source Code Pro for IDs and codes.
+const sans = Poppins({ variable: "--font-sans", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const display = Poppins({ variable: "--font-display", subsets: ["latin"], weight: ["500", "600", "700"] });
+const code = Source_Code_Pro({ variable: "--font-code", subsets: ["latin"], weight: ["400", "500"] });
 
 export const metadata: Metadata = {
   title: "Client Directory · FilePino",

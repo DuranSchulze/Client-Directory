@@ -65,13 +65,13 @@ export function CompanyTab({ detail, onDirty, onOpenContacts, onOpenActivity }: 
   if (editing) {
     return (
       <form onSubmit={submit} noValidate className="flex flex-col gap-3">
-        <div className="rounded-2xl border border-edge bg-card p-4 sm:p-5">
+        <div className="rounded-xl border border-border bg-card p-4 shadow-(--fp-shadow-1) sm:p-5">
           <Field id="edit-name" label="Registered name" required error={errors.name}>
             <input {...fieldProps("edit-name", errors.name)} value={draft.name ?? ""} onChange={(e) => setDraft({ name: e.target.value })} className="field-input" />
           </Field>
         </div>
-        <CompanyGroups groups={GROUPS} draft={draft} setDraft={setDraft} errors={errors} idPrefix="edit" groupClassName="rounded-2xl border border-edge bg-card p-4 sm:p-5 dark:bg-card" />
-        <div className="rounded-2xl border border-edge bg-card p-4 sm:p-5">
+        <CompanyGroups groups={GROUPS} draft={draft} setDraft={setDraft} errors={errors} idPrefix="edit" groupClassName="rounded-xl border border-border bg-card p-4 shadow-(--fp-shadow-1) sm:p-5 dark:bg-card" />
+        <div className="rounded-xl border border-border bg-card p-4 shadow-(--fp-shadow-1) sm:p-5">
           <Field id="edit-accountNo" label="Bank account number" error={errors.accountNo}
             hint={c.accountNoLast4 ? `Stored encrypted as •••• ${c.accountNoLast4}. Leave blank to keep it.` : "Stored encrypted; shown masked everywhere."}>
             <input {...fieldProps("edit-accountNo", errors.accountNo)} value={accountNo} autoComplete="off" inputMode="numeric"

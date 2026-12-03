@@ -13,7 +13,7 @@ import { PageShell } from "@/components/shared/page-shell";
 import { KpiCard } from "@/components/shared/kpi-card";
 import { DataTableCard, TableSearch, type Column, type Sort } from "@/components/shared/data-table-card";
 import { EmptyState } from "@/components/shared/empty-state";
-import { EngagementPill, EntityTag, Pill, StageSteps, STAGE_LABEL } from "@/components/shared/pills";
+import { EngagementPill, EntityTag, StageSteps, STAGE_LABEL, Tag } from "@/components/shared/pills";
 import { companiesPageQuery, meQuery, type PageParams } from "@/lib/api/queries";
 import { usePagedList } from "@/lib/api/use-paged-list";
 import { errorMessage } from "@/lib/api/http";
@@ -104,7 +104,7 @@ export function ClientsView() {
       return (
         <div className="min-w-0">
           <span className="font-semibold">{c.name}</span>
-          {c.probity && <Pill tone="info" className="ml-1.5 px-2 py-px align-[2px] text-[11px]">Probity</Pill>}
+          {c.probity && <Tag className="ml-1.5 px-1.5 py-px align-[1px] text-[11px]">Probity</Tag>}
           {c.gmail.needsCheck.length > 0 && (
             <Tooltip>
               <TooltipTrigger render={<span tabIndex={0} aria-label={`Needs check: ${groupChecks(c.gmail.needsCheck).map((g) => (g.count > 1 ? `${g.reason} (${g.count}×)` : g.reason)).join("; ")}`} className="ml-1 inline-flex cursor-help rounded-sm align-[-2px] outline-none focus-visible:ring-2 focus-visible:ring-ring" />}>
@@ -135,8 +135,8 @@ export function ClientsView() {
     { key: "added", header: "Date added", desktopOnly: true, sortValue: (c) => c.createdAt, className: "whitespace-nowrap text-muted-foreground tabular-nums", render: (c) => day(c.createdAt) },
     { key: "checked", header: "Last checked", desktopOnly: true, wideOnly: true, sortValue: (c) => c.lastCheckedBilling, className: "whitespace-nowrap", render: (c) => {
       const d = daysSince(c.lastCheckedBilling);
-      const stale = d === null || d >= 90;
-      return <span className={cn("tabular-nums", stale ? "font-semibold text-warning" : "text-muted-foreground")}>{d === null ? "Never" : ago(c.lastCheckedBilling)}</span>;
+      const stale = d !== null && d >= 90;
+      return <span className={cn("tabular-nums", stale ? "font-semibold text-warning" : d === null ? "text-muted-foreground" : "text-foreground")}>{d === null ? "Never" : ago(c.lastCheckedBilling)}</span>;
     } },
     { key: "last", header: "Last contact", desktopOnly: true, wideOnly: true, sortValue: (c) => c.gmail.lastContact, className: "whitespace-nowrap text-muted-foreground tabular-nums", render: (c) => ago(c.gmail.lastContact) },
   ];
@@ -151,17 +151,17 @@ export function ClientsView() {
         </>} />
 
       <div className="grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-4">
-        <KpiCard label="Active" value={kpi.active.toLocaleString()} sub={pct(kpi.active)} tone="good" loading={isPending} pressed={status === "active"} onClick={() => toggleStatus("active")} />
-        <KpiCard label="Inactive" value={kpi.inactive.toLocaleString()} sub={pct(kpi.inactive)} tone="muted" loading={isPending} pressed={status === "inactive"} onClick={() => toggleStatus("inactive")} />
-        <KpiCard label="New" value={kpi.isNew.toLocaleString()} sub={`${kpi.newActive} already active`} tone="muted" dot="good" loading={isPending} pressed={status === "new"} onClick={() => toggleStatus("new")} />
-        <KpiCard label="Not set" value={kpi.unset.toLocaleString()} sub={kpi.unset ? "Status blank; backfill" : "All set"} tone={kpi.unset ? "warn" : "good"} loading={isPending} pressed={status === "unset"} onClick={() => toggleStatus("unset")} />
+        <KpiCard label="Active" value={kpi.active.toLocaleString()} sub={pct(kpi.active)} dot="good" tone="muted" loading={isPending} pressed={status === "active"} onClick={() => toggleStatus("active")} />
+        <KpiCard label="Inactive" value={kpi.inactive.toLocaleString()} sub={pct(kpi.inactive)} dot="muted" tone="muted" loading={isPending} pressed={status === "inactive"} onClick={() => toggleStatus("inactive")} />
+        <KpiCard label="New" value={kpi.isNew.toLocaleString()} sub={`${kpi.newActive} already active`} dot="info" tone="muted" loading={isPending} pressed={status === "new"} onClick={() => toggleStatus("new")} />
+        <KpiCard label="Not set" value={kpi.unset.toLocaleString()} sub={kpi.unset ? "Status blank; backfill" : "All set"} dot={kpi.unset ? "warn" : "good"} tone={kpi.unset ? "warn" : "muted"} loading={isPending} pressed={status === "unset"} onClick={() => toggleStatus("unset")} />
       </div>
 
       <div role="group" aria-label="Filters" className="flex flex-wrap items-center gap-2">
         <Popover>
-          <PopoverTrigger render={<Button variant="outline" size="sm" className="h-9 gap-2 border-input" />}>
-            <SlidersHorizontal aria-hidden className="size-4" />Filters
-            {panelCount > 0 && <span className="rounded-full bg-primary px-1.5 text-xs font-bold tabular-nums text-primary-foreground">{panelCount}</span>}
+          <PopoverTrigger render={<Button variant="outline" size="default" className="h-9 gap-2" />}>
+            <SlidersHorizontal aria-hidden className="size-4 text-muted-foreground" />Filters
+            {panelCount > 0 && <span className="rounded-full bg-primary px-1.5 text-xs font-semibold tabular-nums text-primary-foreground">{panelCount}</span>}
           </PopoverTrigger>
           <PopoverContent align="start" className="max-h-[min(36rem,var(--available-height))] w-[min(26rem,calc(100vw-2rem))] gap-4 overflow-y-auto p-4">
             <FilterSelect label="Intercompany" value={f.ent} onChange={(v) => set({ ent: v || null, page: null })} options={any("Any intercompany", ENTITIES)} />
@@ -199,8 +199,8 @@ export function ClientsView() {
         </Popover>
         {chips.map((c) => (
           <button key={c.key} type="button" onClick={c.clear} aria-label={`Remove filter ${c.text}`}
-            className="group/chip inline-flex h-8 items-center gap-1.5 rounded-full bg-[color-mix(in_srgb,var(--primary)_16%,transparent)] px-3 text-xs font-semibold text-primary-text transition-transform outline-none hover:-translate-y-0.5 active:translate-y-0 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-            {c.text}<X aria-hidden className="size-3" />
+            className="group/chip inline-flex h-8 items-center gap-1.5 rounded-full bg-(--fp-blue-50) px-3 text-xs font-medium text-(--fp-blue-dark) transition-colors outline-none hover:bg-(--fp-blue-100) focus-visible:ring-2 focus-visible:ring-ring/30">
+            {c.text}<X aria-hidden className="size-3 opacity-70 group-hover/chip:opacity-100" />
           </button>
         ))}
         {filtering && <Button variant="ghost" size="sm" className="h-8" onClick={clearAll}><X />Clear all</Button>}
@@ -210,7 +210,7 @@ export function ClientsView() {
         loading={isPending} refetching={isPlaceholderData} error={error ? errorMessage(error) : null} onRetry={() => refetch()}
         paged={{ total: data?.total ?? 0, all: data?.all ?? 0, settled: !!data && !isPlaceholderData }}
         onRowClick={(c) => set({ id: c.id })} rowLabel={(c) => `Open ${c.name}`}
-        rowClassName={(c) => (c.id === openId ? "[&>td]:bg-[color-mix(in_srgb,var(--primary)_10%,var(--card))] [&>td:first-child]:shadow-[inset_2px_0_0_var(--primary)]" : undefined)}
+        rowClassName={(c) => (c.id === openId ? "[&>td]:bg-(--fp-blue-50)" : undefined)}
         sort={sort} onSortChange={(s) => set({ sort: s ? `${s.key}:${s.dir}` : null, page: null })}
         page={page} onPageChange={(p) => set({ page: p === 1 ? null : p })} size={size} onSizeChange={(s) => set({ size: s === 25 ? null : s, page: null })}
         search={<TableSearch slashFocus value={qInput} placeholder="Search name, alias, TIN, email" onChange={setQInput} />}
@@ -228,7 +228,7 @@ export function ClientsView() {
   );
 }
 
-const PILL_ON = "bg-[color-mix(in_srgb,var(--primary)_16%,transparent)] text-primary-text";
+const PILL_ON = "bg-(--fp-blue-50) text-(--fp-blue-dark) border-primary";
 
 function any(label: string, values: readonly string[]) {
   return [{ value: "", label }, ...values.map((v) => ({ value: v, label: v }))];

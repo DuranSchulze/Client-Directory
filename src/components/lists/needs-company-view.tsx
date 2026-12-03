@@ -93,10 +93,10 @@ export function NeedsCompanyView() {
     <PageShell>
       <PageHeader note={<LastUpdatedNote source="scraper" />} title="Needs company" description="Approved Gmail contacts whose email is on no client and no internal mailbox. Attach each to a client so its activity shows there."
         actions={<Button disabled={suggested === 0 || isPending} onClick={() => setConfirm(true)}><Link2 />Attach everything{suggested > 0 && ` (${suggested})`}</Button>} />
-      <section aria-label="Unlinked Gmail contacts" className="overflow-hidden rounded-2xl border border-edge bg-card">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 px-4 pt-4 pb-3">
-          <h2 className="text-[15px] font-semibold text-muted-foreground">Queue</h2>
-          <span className="text-sm font-bold text-primary-text tabular-nums">{isPending ? "…" : total}</span>
+      <section aria-label="Unlinked Gmail contacts" className="overflow-hidden rounded-xl border border-border bg-card shadow-(--fp-shadow-1)">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 px-5 pt-4 pb-3">
+          <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-foreground">Queue</h2>
+          <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground tabular-nums">{isPending ? "…" : total.toLocaleString()}</span>
           <div className="ml-auto w-full sm:w-72">
             <TableSearch value={input} placeholder="Search name, company or email" onChange={setInput} />
           </div>

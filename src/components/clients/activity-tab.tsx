@@ -49,7 +49,7 @@ export function ActivityTab({ activity: a }: { activity: Activity }) {
         ))}
       </div>
       {view === "conversations" && <>
-        <dl className="mb-4 grid grid-cols-2 gap-4 rounded-2xl border border-edge bg-card p-4 text-sm sm:grid-cols-4 sm:p-5">
+        <dl className="mb-4 grid grid-cols-2 gap-4 rounded-xl border border-border bg-card p-4 text-sm shadow-(--fp-shadow-1) sm:grid-cols-4 sm:p-5">
           <div><dt className="text-[13px] font-semibold text-muted-foreground">Stage</dt><dd className="mt-1">{a.summary.stage ? <Pill tone="brand">{STAGE_LABEL[a.summary.stage]}</Pill> : DASH}</dd></div>
           <div><dt className="text-[13px] font-semibold text-muted-foreground">Messages</dt><dd className="mt-1 font-semibold tabular-nums">{a.summary.messages.toLocaleString()}</dd></div>
           <div><dt className="text-[13px] font-semibold text-muted-foreground">First contact</dt><dd className="mt-1 tabular-nums">{day(a.summary.firstContact)}</dd></div>
@@ -58,7 +58,7 @@ export function ActivityTab({ activity: a }: { activity: Activity }) {
         <Conversations items={a.timeline.items} truncated={a.timeline.truncated} cardClassName="bg-card hover:bg-lift" />
       </>}
       {view === "payments" && <>
-      <dl className="mb-4 grid grid-cols-2 gap-4 rounded-2xl border border-edge bg-card p-4 text-sm sm:grid-cols-3 sm:p-5">
+      <dl className="mb-4 grid grid-cols-2 gap-4 rounded-xl border border-border bg-card p-4 text-sm shadow-(--fp-shadow-1) sm:grid-cols-3 sm:p-5">
         <div>
           <dt className="text-[13px] font-semibold text-muted-foreground">Confirmed paid</dt>
           <dd className="mt-1 flex flex-col font-bold text-success tabular-nums">
@@ -83,8 +83,8 @@ export function ActivityTab({ activity: a }: { activity: Activity }) {
               {a.payments.map((p, i) => {
                 const needsConfirm = !isConfirmedPayment(p);
                 return (
-                  <li key={i} className={cn("flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-sm",
-                    needsConfirm ? "bg-[color-mix(in_srgb,var(--fp-yellow)_14%,var(--card))]" : "bg-sunk")}>
+                  <li key={i} className={cn("flex items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-sm",
+                    needsConfirm ? "bg-(--fp-yellow-50)" : "bg-sunk")}>
                     <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">
                       <span className="text-muted-foreground tabular-nums whitespace-nowrap">{day(p.date)}</span>
                       <Pill tone={BASIS[p.basis].tone}>{BASIS[p.basis].label}</Pill>
@@ -156,7 +156,7 @@ function NeedsCheck({ list }: { list: string[] }) {
     <Section title="Needs check" action={<span className="text-xs font-semibold text-warning tabular-nums">{list.length} {list.length === 1 ? "item" : "items"}</span>}>
       <ul className="flex flex-col gap-1.5">
         {shown.map((g) => (
-          <li key={g.reason} className="flex items-start gap-3 rounded-xl bg-[color-mix(in_srgb,var(--fp-yellow)_14%,var(--card))] px-3.5 py-2.5 text-sm">
+          <li key={g.reason} className="flex items-start gap-3 rounded-lg bg-(--fp-yellow-50) px-3.5 py-2.5 text-sm">
             <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-warning" />
             <span className="min-w-0 flex-1">
               <span className="block">{g.reason}</span>

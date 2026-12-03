@@ -16,8 +16,8 @@ function EntityToggles({ id, value, onChange }: { id: string; value: Entity[]; o
         const on = value.includes(e);
         return (
           <button key={e} type="button" aria-pressed={on} onClick={() => onChange(on ? value.filter((x) => x !== e) : [...value, e])}
-            className={cn("inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-bold tracking-wide outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring active:translate-y-px",
-              on ? "bg-[color-mix(in_srgb,var(--primary)_18%,transparent)] text-primary-text" : "bg-sunk text-muted-foreground hover:bg-lift hover:text-foreground dark:bg-field")}>
+            className={cn("inline-flex h-8 items-center gap-1.5 rounded-lg border px-3 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/30 active:translate-y-px",
+              on ? "border-primary/50 bg-(--fp-blue-50) text-(--fp-blue-dark)" : "border-input bg-card text-muted-foreground hover:bg-lift hover:text-foreground")}>
             {on && <Check aria-hidden className="size-3.5" />}{e}
           </button>
         );

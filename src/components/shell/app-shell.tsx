@@ -52,10 +52,10 @@ function toggleCollapsed() {
 }
 
 // Every row keeps its icon in a fixed 3rem slot, so icons never move while the width animates and labels are only clipped.
-const ROW = "group/row relative flex h-9 w-full items-center rounded-md text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-sidebar-ring";
+const ROW = "group/row relative flex h-9 w-full items-center rounded-lg text-[13.5px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-sidebar-ring";
 const SLOT = "flex w-12 shrink-0 items-center justify-center";
 const ICON = "size-[1.125rem] shrink-0";
-const IDLE = "text-sidebar-foreground/80 hover:bg-sidebar-accent/70 hover:text-sidebar-accent-foreground";
+const IDLE = "text-white/85 hover:bg-sidebar-accent/70 hover:text-white";
 const ITEM = "flex h-8 cursor-pointer items-center gap-2 rounded-md px-2 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0";
 
 // Pages are grouped like the Scraper's sidebar; Import and Accounts sit under Admin.
@@ -68,24 +68,23 @@ function NavRow({ href, label, icon: Icon, active, badge, tip, onNavigate }: {
     <Tooltip disabled={!tip}>
       <TooltipTrigger render={
         <Link href={href} onClick={onNavigate} aria-label={label} aria-current={active ? "page" : undefined}
-          className={cn(ROW, active ? "bg-sidebar-accent font-semibold text-sidebar-accent-foreground" : IDLE)} />
+          className={cn(ROW, active ? "bg-sidebar-accent font-semibold text-white" : IDLE)} />
       }>
-        {active && <span aria-hidden className="absolute top-1/2 left-0 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-sidebar-primary" />}
         <span className={cn(SLOT, "relative")}>
-          <Icon className={ICON} />
-          {badge?.hot && <span aria-hidden className={cn("absolute top-0.5 right-2 size-2.5 rounded-full bg-(--fp-red) ring-2 not-in-data-[sidebar=collapsed]:hidden max-lg:hidden", active ? "ring-sidebar-accent" : "ring-sidebar")} />}
+          <Icon className={cn(ICON, active ? "text-white" : "text-(--fp-on-dark-muted) group-hover/row:text-white")} />
+          {badge?.hot && <span aria-hidden className={cn("absolute top-0.5 right-2 size-2.5 rounded-full bg-(--fp-yellow) ring-2 not-in-data-[sidebar=collapsed]:hidden max-lg:hidden", active ? "ring-sidebar-accent" : "ring-sidebar")} />}
         </span>
         <span className="sb-label flex min-w-0 flex-1 items-center gap-2 pr-2 whitespace-nowrap">
           <span className="truncate">{label}</span>
           {badge && (
             <span className={cn("ml-auto rounded-full px-1.5 py-px text-xs tabular-nums",
-              badge.hot ? "bg-(--fp-yellow) font-semibold text-sidebar-primary-foreground" : "font-semibold text-sidebar-foreground/75")}>
+              badge.hot ? "bg-(--fp-yellow) font-semibold text-(--fp-black)" : "font-medium text-(--fp-on-dark-muted)")}>
               <span className="sr-only">{badge.hot ? "needs attention: " : "count: "}</span>{badge.value > 9999 ? "9999+" : badge.value.toLocaleString()}
             </span>
           )}
         </span>
       </TooltipTrigger>
-      <TooltipContent side="right" sideOffset={10}>{label}{badge ? ` · ${badge.value}` : ""}</TooltipContent>
+      <TooltipContent side="right" sideOffset={10}>{label}{badge ? ` · ${badge.value.toLocaleString()}` : ""}</TooltipContent>
     </Tooltip>
   );
 }
@@ -107,14 +106,14 @@ function SidebarContent({ tip, collapsed, showCollapse, onNavigate, onLogout }: 
         <span className={SLOT}><Image src={domeImg} alt="" width={36} height={24} priority /></span>
         <span className="sb-label flex min-w-0 flex-1 flex-col gap-1.5 pr-2">
           <Image src={wordmarkImg} alt="FilePino" width={112} height={13} priority />
-          <span className="text-xs whitespace-nowrap text-sidebar-foreground/80">Client directory</span>
+          <span className="text-xs whitespace-nowrap text-(--fp-on-dark-muted)">Client directory</span>
         </span>
       </div>
       <nav aria-label="Main" className="flex flex-1 flex-col gap-4 overflow-x-hidden overflow-y-auto px-2 py-2">
         {groups.map((g) => (
           <div key={g.label} role="group" aria-label={g.label} className="flex flex-col gap-0.5">
             <div className="relative h-7">
-              <span aria-hidden className="sb-label absolute inset-y-0 left-3 flex items-center text-xs font-medium whitespace-nowrap text-sidebar-foreground/70">{g.label}</span>
+              <span aria-hidden className="sb-label absolute inset-y-0 left-3 flex items-center text-xs font-normal whitespace-nowrap text-(--fp-on-dark-muted)">{g.label}</span>
               <span aria-hidden className="sb-icon-collapsed absolute top-1/2 left-4 h-px w-4 bg-sidebar-border" />
             </div>
             {g.items.map(({ href, label, icon, badge }) => (
@@ -157,8 +156,8 @@ function SidebarContent({ tip, collapsed, showCollapse, onNavigate, onLogout }: 
                 </span>
                 <span className="sb-label flex min-w-0 flex-1 items-center gap-2 pr-2 whitespace-nowrap">
                   <span className="min-w-0 flex-1 leading-tight">
-                    <span className="block truncate text-sm font-medium">{name}</span>
-                    {me && <span className="block truncate text-xs text-sidebar-foreground/70">{me.role.name}</span>}
+                    <span className="block truncate text-sm font-medium text-white">{name}</span>
+                    {me && <span className="block truncate text-xs text-(--fp-on-dark-muted)">{me.role.name}</span>}
                   </span>
                 </span>
               </TooltipTrigger>

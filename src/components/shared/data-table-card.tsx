@@ -77,12 +77,12 @@ export function DataTableCard<T>({
   const cycle = (key: string) => setSort(!sort || sort.key !== key ? { key, dir: "asc" } : sort.dir === "asc" ? { key, dir: "desc" } : null);
 
   return (
-    <section aria-label={title} className="overflow-hidden rounded-2xl border border-edge bg-card">
-      <div className="flex flex-wrap items-center gap-3 px-4 pt-4 pb-3">
-        <h2 className="text-[15px] font-semibold text-muted-foreground">{title}</h2>
-        <span className="text-sm font-bold text-primary-text tabular-nums">
-          {loading ? "…" : paged ? (paged.total !== paged.all ? `${paged.total} of ${paged.all}` : paged.total)
-            : total !== undefined && total !== rows.length ? `${rows.length} of ${total}` : rows.length}
+    <section aria-label={title} className="overflow-hidden rounded-xl border border-border bg-card shadow-(--fp-shadow-1)">
+      <div className="flex flex-wrap items-center gap-2.5 px-5 pt-4 pb-3.5">
+        <h2 className="text-[15px] font-semibold tracking-[-0.01em] text-foreground">{title}</h2>
+        <span className="rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground tabular-nums">
+          {loading ? "…" : paged ? (paged.total !== paged.all ? `${paged.total.toLocaleString()} of ${paged.all.toLocaleString()}` : paged.total.toLocaleString())
+            : total !== undefined && total !== rows.length ? `${rows.length.toLocaleString()} of ${total.toLocaleString()}` : rows.length.toLocaleString()}
         </span>
         <div className="ml-auto flex w-full flex-wrap items-center gap-2 sm:w-auto">{search}{actions}</div>
       </div>
@@ -93,17 +93,17 @@ export function DataTableCard<T>({
             <table className="w-full border-separate border-spacing-0 text-sm">
               <thead>
                 <tr>
-                  {showRowNumbers && <th scope="col" className="hidden w-10 bg-head py-2.5 pr-1 pl-3 text-right text-xs font-bold md:table-cell"><span className="sr-only">Row</span>#</th>}
+                  {showRowNumbers && <th scope="col" className="hidden w-10 border-y border-border bg-head py-2.5 pr-1 pl-4 text-right text-xs font-medium text-muted-foreground md:table-cell"><span className="sr-only">Row</span>#</th>}
                   {columns.map((c) => {
                     const dir = sort?.key === c.key ? sort.dir : null;
                     const Icon = dir === "asc" ? ArrowUp : dir === "desc" ? ArrowDown : ArrowUpDown;
                     return (
                       <th key={c.key} scope="col" aria-sort={dir === "asc" ? "ascending" : dir === "desc" ? "descending" : c.sortValue ? "none" : undefined}
-                        className={cn("bg-head px-3 py-2.5 text-left text-xs font-bold tracking-wide whitespace-nowrap text-muted-foreground",
-                          dir && "bg-[color-mix(in_srgb,var(--primary)_14%,var(--head))] text-primary-text",
+                        className={cn("border-y border-border bg-head px-3 py-2.5 text-left text-xs font-medium whitespace-nowrap text-muted-foreground",
+                          dir && "text-primary-text",
                           c.wideOnly ? "hidden 2xl:table-cell" : c.desktopOnly && "hidden md:table-cell", c.className)}>
                         {c.sortValue ? (
-                          <button type="button" onClick={() => cycle(c.key)} className="inline-flex items-center gap-1.5 rounded outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                          <button type="button" onClick={() => cycle(c.key)} className="inline-flex items-center gap-1.5 rounded-md outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30">
                             {c.header}<Icon aria-hidden className={cn("size-3.5", !dir && "opacity-40")} />
                           </button>
                         ) : c.header}
@@ -119,16 +119,16 @@ export function DataTableCard<T>({
                   return [
                     showGroup && (
                       <tr key={`g-${group}-${i}`}>
-                        <th colSpan={columns.length + (showRowNumbers ? 1 : 0)} scope="rowgroup" className="bg-sunk px-3 py-2 text-left text-[13px] font-bold">{group}</th>
+                        <th colSpan={columns.length + (showRowNumbers ? 1 : 0)} scope="rowgroup" className="bg-sunk px-4 py-2 text-left text-xs font-semibold text-muted-foreground">{group}</th>
                       </tr>
                     ),
                     <tr key={getRowId(row)} tabIndex={onRowClick ? 0 : undefined} aria-label={onRowClick && rowLabel ? rowLabel(row) : undefined}
                       onClick={onRowClick ? () => onRowClick(row) : undefined}
                       onKeyDown={onRowClick ? (e) => { if (rowKeyActivates(e)) { e.preventDefault(); onRowClick(row); } } : undefined}
                       className={cn("group/row", onRowClick && "cursor-pointer outline-none focus-visible:[&>td]:bg-lift", rowClassName?.(row))}>
-                      {showRowNumbers && <td className="hidden border-t border-lift py-3 pr-1 pl-3 text-right text-muted-foreground tabular-nums transition-colors group-hover/row:bg-lift md:table-cell">{start + i + 1}</td>}
+                      {showRowNumbers && <td className="hidden border-t border-(--fp-line-soft) py-3.5 pr-1 pl-4 text-right text-xs text-muted-foreground tabular-nums transition-colors group-hover/row:bg-lift md:table-cell">{start + i + 1}</td>}
                       {columns.map((c) => (
-                        <td key={c.key} className={cn("border-t border-lift px-3 py-3 align-middle transition-colors group-hover/row:bg-lift",
+                        <td key={c.key} className={cn("border-t border-(--fp-line-soft) px-3 py-3.5 align-middle transition-colors group-hover/row:bg-lift",
                           c.wideOnly ? "hidden 2xl:table-cell" : c.desktopOnly && "hidden md:table-cell", c.className)}>
                           {c.render(row, start + i)}
                         </td>
@@ -140,8 +140,8 @@ export function DataTableCard<T>({
             </table>
             </div>
           </div>
-          <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-3 pb-4 text-xs text-muted-foreground">
-            <span className="hidden sm:inline">Showing {start + 1} to {start + visible.length} of {count} {itemLabel}</span>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-(--fp-line-soft) px-5 py-3 text-xs text-muted-foreground">
+            <span className="hidden sm:inline tabular-nums">Showing {start + 1} to {start + visible.length} of {count.toLocaleString()} {itemLabel}</span>
             <div className="flex items-center gap-2 max-sm:w-full max-sm:justify-between">
               <label className="flex items-center gap-2">Rows
                 <select value={size} onChange={(e) => setSize(Number(e.target.value))} className="field-select h-8 bg-sunk dark:bg-field">

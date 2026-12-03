@@ -1,8 +1,8 @@
 # FilePino Design System
 
-A single guide for everything FilePino builds: the public website, landing pages, client portals, and internal tools. Public and internal products share one foundation (tokens, type, voice) and differ only in density and tone.
+A single guide for everything FilePino builds: the public website, landing pages, client portals, and internal tools such as the client directory. Public and internal products share one foundation (tokens, type, voice) and differ only in density and tone.
 
-> **Status:** v1.0 draft. Colors were sampled from the brand-story graphic, not from official brand files. Before shipping, confirm every hex value, the wordmark typeface, and the service list against FilePino's master brand assets (see §15).
+> **Version 2.0.** The palette is now sampled directly from the official logo files (dome and wordmark), replacing the v1 values that were estimated from the brand-story graphic. The biggest change: **the navy and royal blue are gone.** See §3.1 for why and §16 for what to change in the current client directory.
 
 ---
 
@@ -12,31 +12,32 @@ A single guide for everything FilePino builds: the public website, landing pages
 
 > We are FilePino. We are your premier gateway to business success in the Philippines. We have served and continuously been serving thousands of foreign nationals, foreign business entities, and expats alike who share one goal — transform foreign visions into thriving local ventures.
 
+**Tagline:** Your Business. Our Corporate Infrastructure.
+
 ### 1.2 The name
 
 **FILE + PINO = Filing + Pinoy.** The work (filing, registration, compliance) done by people who know the country (Pinoy). Every design decision should carry both halves: the precision of paperwork done right, and the warmth of a local who has your back.
 
 ### 1.3 The mark
 
-The logo is a sum, and the brand graphic says so literally:
-
 | Ingredient | Meaning | Where it shows up in the system |
 |---|---|---|
 | Red, blue, yellow of the Philippine flag | National identity, local authority | The three brand colors (§3) |
-| The salakot (traditional woven headgear) | Shelter, protection, Filipino craft | The faceted dome shape and the facet motif (§5) |
-| Shards / facets inside the dome | Many separate filings assembled into one whole | Facet geometry used as the signature visual device |
-| Curly braces under FILE and PINO | Two parts that define one meaning | The "brace" device for definitions and explanations (§5.3) |
+| The salakot (traditional woven headgear) | Shelter, protection, Filipino craft | The faceted dome and the facet motif (§5) |
+| Shards inside the dome | Many separate filings assembled into one whole | Facet geometry as the signature device |
+| Black "FILE", charcoal "PINO" | The serious, structural half of the brand | Neutral ink and dark surfaces (§3.2) |
+| Curly braces under FILE and PINO | Two parts that define one meaning | The brace device for explanations (§5.3) |
 
 ### 1.4 Audience
 
 | Audience | What they need from us | Design implication |
 |---|---|---|
-| Foreign investors and business entities | Confidence that their company will be set up correctly and legally | Clear process, proof (credentials, numbers), no vague promises |
+| Foreign investors and business entities | Confidence that their company will be set up correctly and legally | Clear process, proof, no vague promises |
 | Expats and foreign nationals | A guide through an unfamiliar bureaucracy | Plain English, acronyms explained, step-by-step journeys |
-| Existing clients | Status of their filings, what's next, what we need from them | Portal clarity: one status, one next action |
+| Existing clients | Status of their filings, what's next, what we need from them | One status, one next action |
 | FilePino staff | Fast, accurate work on confidential client data | Dense, calm, keyboard-friendly internal tools |
 
-Most visitors are reading in their second or third language and are making a high-stakes, expensive decision in a country they don't know yet. Clarity beats cleverness every time.
+Most visitors read in their second or third language and are making an expensive decision in a country they don't know yet. Clarity beats cleverness.
 
 ### 1.5 Personality
 
@@ -51,80 +52,104 @@ Most visitors are reading in their second or third language and are making a hig
 
 ## 2. Design principles
 
-1. **Shelter first.** The salakot protects whoever wears it. Every screen should reduce the visitor's anxiety: say what happens next, what it costs, how long it takes, and who is responsible.
-2. **Assemble the pieces.** Like the faceted dome, complex processes are shown as distinct, named pieces that fit into one whole. Never dump a wall of requirements; break it into steps the visitor can see completing.
-3. **Flag colors are earned, not sprayed.** Red, blue, and yellow appear together only in the mark and in the one signature facet moment per page. Everywhere else, one brand color leads at a time against calm neutrals.
-4. **Explain the local.** Philippine terms (SEC, BIR, DTI, LGU, 9(g) visa, barangay clearance) are always defined on first use. We never make a foreigner feel stupid for not knowing.
-5. **One system, two densities.** Website and internal tools share every token. The website breathes; internal tools pack information tightly. Neither invents its own colors.
+1. **Shelter first.** Every screen should reduce anxiety: say what happens next, what it costs, how long it takes, and who is responsible.
+2. **Assemble the pieces.** Like the faceted dome, complex processes are shown as named pieces that fit into one whole.
+3. **The logo sets the colors, not the other way around.** Every color in the system either comes from the logo files or is a lighter or darker step of one. No outside blues, no navies.
+4. **Color sits on neutral ground.** The wordmark is black and charcoal; the color lives only in the dome. Interfaces follow the same split: neutral structure, color for meaning and action.
+5. **Explain the local.** Philippine terms (SEC, BIR, DTI, LGU, 9(g) visa, barangay clearance) are always defined on first use.
+6. **One system, two densities.** Website and internal tools share every token. The website breathes; internal tools pack information tightly.
 
 ---
 
 ## 3. Color
 
-### 3.1 Brand palette
+### 3.1 What changed and why
+
+The v1 system added two blues that are not in the logo: **Flag Navy `#14275E`** (sidebar, footer) and **Deep Blue `#0D5A9E`** (buttons, links). Both sit at a purple-leaning hue (about 215–225°), while the logo's blue is a bright cyan-leaning cerulean (about 198°). Side by side, the two blues fight: the dome looks washed out on the navy sidebar, and the interface reads as a generic corporate-blue product rather than FilePino.
+
+v2 fixes this with two rules:
+
+- **Every blue is the logo's blue (hue 198°),** only darker or lighter. Links, buttons, chips, and charts all belong to one family.
+- **Dark surfaces are the wordmark's charcoal, not navy.** The dome's red, blue, and yellow all stand out on neutral charcoal, the way they do next to the black wordmark.
+
+### 3.2 Brand palette (sampled from the logo files)
 
 | Token | Name | Hex | Role |
 |---|---|---|---|
-| `--fp-red` | Salakot Red | `#D22F36` | Brand accent, signature facets, primary CTA on light backgrounds (one per view) |
-| `--fp-blue` | Salakot Blue | `#1F8FD0` | Facets, illustrations, large display fills. **Not for body text** |
-| `--fp-blue-deep` | Deep Blue | `#0D5A9E` | Links, primary buttons, active states, headings accent |
-| `--fp-yellow` | Sun Yellow | `#F7C318` | Facets, highlights, focus rings on dark, badges. **Never for text on white** |
-| `--fp-navy` | Flag Navy | `#14275E` | Dark surfaces: footer, hero bands, internal app sidebar |
-| `--fp-straw` | Salakot Straw | `#C9A66B` | Rare warm accent from the woven hat: dividers on heritage content, illustration |
+| `--fp-red` | Dome Red | `#D6292D` | Website primary CTA, brand accent, facets |
+| `--fp-sky` | Dome Blue | `#188EC2` | The logo blue. Facets, illustrations, charts, progress bars, large display type. **Not for body text or small labels** (3.7:1) |
+| `--fp-yellow` | Dome Yellow | `#FBD431` | Facets, highlights, active-state markers on dark surfaces. **Never text on white** |
+| `--fp-black` | Wordmark Black | `#1F1E1E` | Primary text |
+| `--fp-charcoal` | Wordmark Charcoal | `#3D3C3C` | Headings on light surfaces, secondary brand neutral |
 
-### 3.2 Neutrals
+The logo's gradients run from about `#D32329` to `#E24235` (red) and `#F9C71F` to `#FEDA3E` (yellow). Use the flat token values above in UI; keep gradients only inside the logo itself.
 
-A cool-leaning neutral ramp, derived from Flag Navy so greys feel related to the brand rather than borrowed.
+### 3.3 Working blues (all hue ≈198°, derived from Dome Blue)
+
+| Token | Hex | Contrast on white | Use |
+|---|---|---|---|
+| `--fp-blue-50` | `#E6F3F9` | — | Selected rows, info chips, info alerts |
+| `--fp-blue-100` | `#CCE7F3` | — | Hover on selected rows, subtle fills |
+| `--fp-sky` | `#188EC2` | 3.7:1 | Graphics only (see above) |
+| `--fp-blue` | `#0E6A96` | 6.0:1 | **The one interactive blue:** links, app primary buttons, active tabs, focus rings, counts |
+| `--fp-blue-dark` | `#0A4A69` | 9.6:1 | Hover/pressed state of `--fp-blue`, text on blue tints |
+
+There is no other blue. If a design needs "a different blue", it's usually asking for emphasis that should come from weight, size, or a neutral instead.
+
+### 3.4 Neutrals
+
+A true neutral ramp (no blue tint) that matches the black and charcoal wordmark.
 
 | Token | Hex | Use |
 |---|---|---|
-| `--fp-ink` | `#1C2233` | Primary text |
-| `--fp-ink-muted` | `#5A6274` | Secondary text, captions, help text |
-| `--fp-ink-subtle` | `#8A92A3` | Placeholders, disabled text (never for meaningful text) |
-| `--fp-line` | `#D9DEE7` | Borders, table rules, input outlines |
-| `--fp-line-soft` | `#EBEEF3` | Dividers inside cards, zebra rows |
-| `--fp-surface-alt` | `#F4F6F9` | Alternate section background, internal app canvas |
-| `--fp-surface` | `#FFFFFF` | Default page and card surface |
-| `--fp-straw-wash` | `#FAF6EE` | Only behind heritage or "About" storytelling sections |
+| `--fp-ink` | `#1F1E1E` | Primary text |
+| `--fp-ink-muted` | `#5E5D5C` | Secondary text, captions, help text (6.6:1) |
+| `--fp-ink-subtle` | `#8C8B89` | Placeholders, disabled, decorative meta only (3.4:1) |
+| `--fp-line` | `#DEDDDB` | Borders, input outlines, table container |
+| `--fp-line-soft` | `#EEEDEB` | Row dividers, dividers inside panels |
+| `--fp-surface-alt` | `#F6F6F5` | App canvas, alternate website sections, table header |
+| `--fp-surface` | `#FFFFFF` | Default page, panels, cards |
+| `--fp-dark` | `#242323` | Dark surfaces: app sidebar, website footer, dark bands |
+| `--fp-dark-raised` | `#2E2D2D` | Hover/active items on dark surfaces |
+| `--fp-on-dark-muted` | `#A8A7A5` | Secondary text on `--fp-dark` (6.5:1) |
 
-### 3.3 Tints (for backgrounds of chips, alerts, selected rows)
+### 3.5 Tints
 
 | Token | Hex |
 |---|---|
-| `--fp-red-50` | `#FDECEC` |
-| `--fp-blue-50` | `#E8F3FB` |
-| `--fp-yellow-50` | `#FEF7DC` |
-| `--fp-green-50` | `#E7F5EC` |
+| `--fp-red-50` | `#FBEAEA` |
+| `--fp-yellow-50` | `#FDF6D8` |
+| `--fp-green-50` | `#E8F5EC` |
+| `--fp-blue-50` | `#E6F3F9` |
 
-### 3.4 Semantic colors
+### 3.6 Semantic colors
 
-| Meaning | Foreground | Background | Notes |
+| Meaning | Text / icon | Background | Notes |
 |---|---|---|---|
-| Info | `--fp-blue-deep` | `--fp-blue-50` | |
-| Success | `#1F7A45` | `--fp-green-50` | Green is semantic only; it is not a brand color |
-| Warning | `--fp-ink` text, `#B58600` icon | `--fp-yellow-50` | Text on yellow is always dark ink |
-| Error / danger | `#B3262C` | `--fp-red-50` | Darker than Salakot Red so errors read differently from brand accents. Always pair with an icon and a message |
+| Info | `--fp-blue` | `--fp-blue-50` | |
+| Success | `#1E7B48` | `--fp-green-50` | Green is semantic only, never a brand color |
+| Warning | `#8A6100` | `--fp-yellow-50` | Dark amber text, never yellow text |
+| Error / danger | `#B8262A` | `--fp-red-50` | A step darker than Dome Red so errors read differently from brand red. Always with an icon and a message |
 
-Because red is both a brand color and the error color, never use Salakot Red on form fields, validation, or destructive actions in a way that could be confused with branding. Errors always carry an icon and text.
-
-### 3.5 Contrast reference (WCAG 2.2)
+### 3.7 Contrast reference (WCAG 2.2)
 
 | Combination | Ratio | Allowed for |
 |---|---|---|
-| Ink `#1C2233` on white | ~16:1 | All text |
-| Ink muted `#5A6274` on white | ~6.1:1 | All text |
-| Deep Blue `#0D5A9E` on white | ~7.1:1 | All text, links |
-| White on Deep Blue | ~7.1:1 | Buttons, all text |
-| White on Salakot Red | ~5.0:1 | Buttons, all text |
-| Salakot Red on white | ~5.0:1 | Text OK, prefer for headings/accents |
-| Salakot Blue `#1F8FD0` on white | ~3.6:1 | Large text (24px+, or 19px+ bold) and graphics only |
-| Ink on Sun Yellow | ~9.7:1 | Badges, highlights |
-| White on Sun Yellow | ~1.6:1 | **Never** |
-| White on Flag Navy | ~14:1 | All text |
+| Ink on white | 16.6:1 | All text |
+| Ink muted on white | 6.6:1 | All text |
+| Blue `#0E6A96` on white | 6.0:1 | All text, links |
+| White on Blue `#0E6A96` | 6.0:1 | Buttons |
+| White on Dome Red | 5.0:1 | Buttons |
+| Dome Blue `#188EC2` on white | 3.7:1 | Large text (24px+, or 19px+ bold) and graphics only |
+| Ink on Dome Yellow | 11.5:1 | Badges, buttons on dark |
+| White on Dome Yellow | 1.5:1 | **Never** |
+| White on Dark `#242323` | 15.7:1 | All text |
+| Dome Blue on Dark | 4.3:1 | Icons and large text only |
+| Dome Yellow on Dark | 11.3:1 | Markers, badges, text |
 
-### 3.6 Proportions
+### 3.8 Proportions
 
-On any given page, roughly: **70% neutrals, 20% Flag Navy / Deep Blue, 10% red and yellow combined.** The full tricolor appears only inside the logo and in one facet composition per page (§5.1).
+Roughly **80% neutrals, 10% blue (one interactive blue + Dome Blue in data), 10% red and yellow combined.** The full tricolor appears only in the logo and in at most one facet composition per page.
 
 ---
 
@@ -134,51 +159,46 @@ On any given page, roughly: **70% neutrals, 20% Flag Navy / Deep Blue, 10% red a
 
 | Role | Typeface | Why |
 |---|---|---|
-| Display (H1, H2, hero, big figures) | **Josefin Sans** (300, 400, 600) | Its thin geometric forms and round O echo the FilePino wordmark, so headlines feel related to the logo without imitating it |
-| Text and UI (body, H3 and below, forms, tables) | **Source Sans 3** (400, 600, 700) | Highly legible for non-native English readers, wide language coverage including Filipino and East Asian names in Latin script, true tabular figures for internal data |
-| Code / IDs (internal only) | **Source Code Pro** (400) | Reference numbers, SEC registration numbers, TINs in internal tools only |
-
-Both are free (Google Fonts / Adobe open source). Fallback stack:
+| Display (H1, H2, hero, page titles) | **Josefin Sans** (300, 400, 600) | Geometric forms and round O echo the FILEPINO wordmark |
+| Text and UI (body, H3 and below, forms, tables, the tagline) | **Open Sans** (400, 600, 700) | The tagline in the official logo is set in a bold humanist sans of this kind; using it for UI ties the interface to the lockup. Highly legible for non-native English readers |
+| Code / IDs (internal only) | **Source Code Pro** (400) | SEC numbers, TINs, reference IDs |
 
 ```css
 --fp-font-display: "Josefin Sans", "Century Gothic", "Avenir Next", sans-serif;
---fp-font-text: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+--fp-font-text: "Open Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 --fp-font-mono: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
 ```
 
-> If FilePino's brand files specify the actual wordmark typeface, swap it in for Josefin Sans in display roles only.
+> The current client directory uses Source Sans 3, which is close enough to keep while migrating. Confirm the tagline font with the brand files; if it's confirmed as Open Sans, switch.
 
 ### 4.2 Rules
 
-- **Sentence case** for all headings, buttons, labels, and navigation. ("Register your company", not "Register Your Company".)
-- **Wide-tracked capitals belong to the wordmark.** Do not copy that treatment onto section labels or eyebrows. It dilutes the logo.
-- Josefin Sans is display-only. Never set paragraphs, form labels, or table data in it; its thin strokes and short x-height hurt readability at small sizes.
-- Body line length: 55–75 characters (`max-width: 68ch`).
-- Do not emphasize a single word in a headline with a different color or weight. Let the headline do its job whole.
-- Use tabular figures (`font-variant-numeric: tabular-nums`) in all tables, prices, and dates.
+- **Sentence case** for headings, buttons, labels, navigation, and table headers.
+- **Wide-tracked capitals belong to the wordmark.** Don't copy that treatment onto labels, eyebrows, or tags.
+- Josefin Sans is display-only, never for paragraphs, labels, or table data.
+- Body line length 55–75 characters (`max-width: 68ch`).
+- Don't recolor a single word in a headline. The tagline's two-color treatment ("Your Business." in black, "Our Corporate Infrastructure." in red) belongs to the logo lockup only.
+- Tabular figures in tables, prices, counts, and dates.
 
-### 4.3 Scale (website)
+### 4.3 Scale (website, 18px base)
 
-Major third (1.25) from a 18px body on the website.
+| Token | Size / line-height | Font | Weight |
+|---|---|---|---|
+| `display` | clamp(2.75rem, 6vw, 4.5rem) / 1.05 | Display | 300 |
+| `h1` | clamp(2.25rem, 4vw, 3.25rem) / 1.1 | Display | 400 |
+| `h2` | clamp(1.75rem, 3vw, 2.25rem) / 1.2 | Display | 400 |
+| `h3` | 1.375rem / 1.3 | Text | 600 |
+| `h4` | 1.125rem / 1.4 | Text | 700 |
+| `body-lg` | 1.25rem / 1.6 | Text | 400 |
+| `body` | 1.125rem / 1.6 | Text | 400 |
+| `small` | 0.9375rem / 1.5 | Text | 400 |
 
-| Token | Size / line-height | Font | Weight | Use |
-|---|---|---|---|---|
-| `display` | clamp(2.75rem, 6vw, 4.5rem) / 1.05 | Display | 300 | Home hero only |
-| `h1` | clamp(2.25rem, 4vw, 3.25rem) / 1.1 | Display | 400 | Page titles |
-| `h2` | clamp(1.75rem, 3vw, 2.25rem) / 1.2 | Display | 400 | Section titles |
-| `h3` | 1.375rem / 1.3 | Text | 600 | Subsections, card titles |
-| `h4` | 1.125rem / 1.4 | Text | 700 | Small headings |
-| `body-lg` | 1.25rem / 1.6 | Text | 400 | Lead paragraphs |
-| `body` | 1.125rem / 1.6 | Text | 400 | Default website text |
-| `small` | 0.9375rem / 1.5 | Text | 400 | Captions, legal |
-
-### 4.4 Scale (internal systems)
-
-Same families, tighter base of 14px.
+### 4.4 Scale (internal, 14px base)
 
 | Token | Size / line-height | Weight |
 |---|---|---|
-| `app-title` | 1.5rem / 1.25 (Display 400) | Page title |
+| `app-title` | 1.75rem / 1.2 (Display 400) | Page title |
+| `app-stat` | 2rem / 1.1 (Text 700, tabular) | Stat figures |
 | `app-h2` | 1.125rem / 1.35 | 600 |
 | `app-body` | 0.875rem / 1.45 | 400 |
 | `app-label` | 0.8125rem / 1.35 | 600 |
@@ -188,18 +208,18 @@ Same families, tighter base of 14px.
 
 ## 5. Signature devices
 
-These are what make a FilePino page recognizably FilePino. Spend the visual boldness here and keep everything else quiet.
+Spend the visual boldness here; keep everything else quiet.
 
-### 5.1 Facets (from the salakot dome)
+### 5.1 Facets
 
-The logo dome is built from irregular triangular shards. Use that geometry as the one memorable element on a page:
+The dome is built from irregular shards separated by white gaps.
 
-- **Website hero:** a large faceted dome or facet field, cropped off the edge of the viewport, in the three flag colors plus Salakot Blue and white gaps. Only one per page.
-- **Section transitions:** a single shallow faceted ridge (2–3 triangles) at the top edge of a navy band, rather than a straight line or a wave.
-- **Feature panels:** one corner clipped at a facet angle (`clip-path` polygon) instead of rounded corners, reserved for the most important panel on a page.
-- **Progress:** in multi-step journeys (company registration, visa application), each completed step fills one facet of a small dome. A finished dome means a finished engagement. This ties the "assemble the pieces" principle directly to the logo.
+- **Website hero:** one large faceted dome or facet field, cropped off the viewport edge, in Dome Red, Dome Blue, and Dome Yellow with white gaps. One per page.
+- **Section transitions:** a shallow faceted ridge (2–3 triangles) at the top edge of a dark band.
+- **Feature panel:** one corner clipped at a facet angle, reserved for the most important panel on a page.
+- **Progress:** in multi-step journeys, each completed step fills one facet of a small dome.
 
-Rules: facets are flat color, no gradients, no drop shadows, no 3D. Gaps between facets are white (or the background) at a consistent 2–4px. Angles are irregular, never a tidy repeating triangle pattern.
+Facets are flat color with consistent 2–4px gaps. No added gradients, shadows, or 3D. Angles are irregular, never a tidy repeating pattern.
 
 ```css
 .fp-facet-corner { clip-path: polygon(0 0, calc(100% - 48px) 0, 100% 48px, 100% 100%, 0 100%); }
@@ -207,24 +227,11 @@ Rules: facets are flat color, no gradients, no drop shadows, no 3D. Gaps between
 
 ### 5.2 The salakot character
 
-The illustrated girl in the salakot is a friendly guide, not a mascot to plaster everywhere.
-
-- Use in: empty states, 404 pages, onboarding, "how it works" illustrations, social media.
-- Do not use in: legal pages, pricing tables, error messages about money or deadlines, anything a client might read during a stressful moment.
-- Keep her expression consistent with the original: calm, smiling, eyes closed or soft. No new poses without the illustrator.
+A friendly guide for empty states, 404s, onboarding, and "how it works". Not for legal, pricing, money or deadline errors, or stressful moments. Keep the original calm, smiling expression.
 
 ### 5.3 The brace
 
-The logo explains itself with curly braces: `FILE` over "Filing", `PINO` over "Pinoy". Reuse that idea for definitions and explanations of local terms.
-
-```
-   SEC registration
-  ⏟‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾⏟
-  Registering your company with the Securities and
-  Exchange Commission, the national company registry.
-```
-
-Use for: glossary terms, "what this means" callouts on service pages, plan comparisons. Draw the brace as a thin (1.5px) stroke in Deep Blue or Straw. Max one or two per page.
+Reuse the logo's curly-brace explanation for glossary terms and "what this means" callouts. Thin 1.5px stroke in `--fp-blue` or `--fp-charcoal`. One or two per page at most.
 
 ---
 
@@ -234,75 +241,60 @@ Use for: glossary terms, "what this means" callouts on service pages, plan compa
 
 | Version | Use |
 |---|---|
-| Full lockup (dome above wordmark) | Footer, About page, documents, email signatures |
-| Horizontal (dome left of wordmark) | Website header, app headers |
-| Dome only | Favicon, app icon, avatar, loading indicator |
-| Wordmark only | Narrow spaces where the dome would be under minimum size |
+| Stacked with tagline | About page, documents, presentations |
+| Horizontal with tagline | Website footer, email signatures |
+| Horizontal without tagline | Website header, app sidebar (expanded) |
+| Dome only | Favicon, app icon, collapsed sidebar, loading indicator |
+| White-wordmark version | Any dark surface (`--fp-dark`) |
 
 ### 6.2 Rules
 
-- **Clear space:** at least the height of the "F" in the wordmark on all sides.
-- **Minimum size:** dome 24px tall on screen; horizontal lockup 120px wide.
-- **Backgrounds:** full-color logo on white, Straw Wash, or very light neutrals. On Flag Navy, use the full-color dome with a white wordmark.
-- **Don't:** recolor facets, add shadows or gradients, outline the wordmark, rearrange "FILE" and "PINO", place on busy photos, add taglines inside the clear space, or set the wordmark in a live font.
-- The "Filing + Pinoy" braced explanation belongs to brand storytelling (About page, presentations), not to the everyday logo.
+- **Clear space:** at least the height of the "F" on all sides.
+- **Minimum size:** dome 24px tall; horizontal lockup 120px wide. Drop the tagline below 240px wide.
+- **Backgrounds:** full-color logo on white or light neutrals. On `--fp-dark`, use the white-wordmark version. Don't place the logo on any blue background, including Dome Blue.
+- **Don't:** recolor facets, add shadows, outline the wordmark, rearrange FILE and PINO, set the wordmark in a live font, or place it on busy photos.
 
 ---
 
 ## 7. Layout
 
-### 7.1 Grid and widths
+### 7.1 Grid
 
 | Token | Value |
 |---|---|
-| Columns | 12 (desktop), 8 (tablet), 4 (mobile) |
+| Columns | 12 desktop, 8 tablet, 4 mobile |
 | Gutter | 24px desktop, 16px mobile |
-| `--fp-container` | 1200px max content width |
-| `--fp-container-wide` | 1440px for full-bleed bands |
-| `--fp-measure` | 68ch for running text |
+| `--fp-container` | 1200px |
+| `--fp-container-wide` | 1440px |
+| `--fp-measure` | 68ch |
 
-Website content is **left-aligned**. Center alignment is reserved for the hero headline (optional) and short closing CTAs. Long text is never centered or justified.
+Content is left-aligned. Center only a hero headline (optional) and short closing CTAs.
 
 ### 7.2 Breakpoints
 
-| Name | Min width |
-|---|---|
-| `sm` | 480px |
-| `md` | 768px |
-| `lg` | 1024px |
-| `xl` | 1280px |
+`sm` 480px, `md` 768px, `lg` 1024px, `xl` 1280px. Mobile first.
 
-Design mobile first. Many foreign clients first find FilePino on a phone, often from abroad on slower connections.
-
-### 7.3 Spacing scale (4px base)
+### 7.3 Spacing (4px base)
 
 | Token | px |
 |---|---|
-| `--fp-space-1` | 4 |
-| `--fp-space-2` | 8 |
-| `--fp-space-3` | 12 |
-| `--fp-space-4` | 16 |
-| `--fp-space-5` | 24 |
-| `--fp-space-6` | 32 |
-| `--fp-space-7` | 48 |
-| `--fp-space-8` | 64 |
-| `--fp-space-9` | 96 |
-| `--fp-space-10` | 128 |
+| `--fp-space-1` … `--fp-space-10` | 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 |
 
-Website sections: 96–128px vertical padding on desktop, 64px on mobile. Internal tools: 16–24px panel padding.
+Website sections: 96–128px vertical padding desktop, 64px mobile. Internal panels: 16–24px.
 
 ### 7.4 Shape and depth
 
 | Token | Value | Use |
 |---|---|---|
-| `--fp-radius-sm` | 4px | Inputs, chips, buttons, table containers |
-| `--fp-radius-md` | 8px | Cards, dialogs, menus |
+| `--fp-radius-sm` | 4px | Inputs, buttons, chips |
+| `--fp-radius-md` | 8px | Panels, dialogs, menus |
 | `--fp-radius-pill` | 999px | Status chips only |
-| Facet corner | 48px clip | One hero panel per page (§5.1) |
-| `--fp-shadow-1` | `0 1px 2px rgba(20,39,94,.08)` | Resting cards that need separation |
-| `--fp-shadow-2` | `0 8px 24px rgba(20,39,94,.14)` | Menus, dialogs, popovers |
+| `--fp-shadow-1` | `0 1px 2px rgba(31,30,30,.06)` | Resting panels that need separation |
+| `--fp-shadow-2` | `0 8px 24px rgba(31,30,30,.12)` | Menus, dialogs, popovers |
 
-Prefer borders and background shifts over shadows. Shadows are tinted with Flag Navy, never neutral grey.
+Prefer borders and background shifts over shadows. Shadows are neutral, never blue-tinted.
+
+**No accent stripes.** Don't mark active, selected, or emphasized elements with a thick colored bar on one edge (left-border highlights on nav items, rows, cards, alerts, or quotes; top stripes on cards). It's a templated pattern that reads as generic. Show state with a background change, font weight, a full 1px border in the state color, or an icon instead.
 
 ---
 
@@ -310,16 +302,7 @@ Prefer borders and background shifts over shadows. Shadows are tinted with Flag 
 
 ### 8.1 Header
 
-```
-┌────────────────────────────────────────────────────────────────┐
-│ [dome] FILEPINO   Services ▾  How it works  About  Resources   │
-│                                         Client login [Book a consultation] │
-└────────────────────────────────────────────────────────────────┘
-```
-
-- White background, 1px `--fp-line` bottom border once scrolled. Sticky on scroll.
-- One primary button (Salakot Red) per header. "Client login" is a text link.
-- Services menu groups by visitor goal, not by government agency (e.g. "Start a company", "Live and work here", "Stay compliant").
+White background, 1px `--fp-line` bottom border once scrolled, sticky. Horizontal logo without tagline on the left. One Dome Red primary button ("Book a consultation"); "Client login" as a text link. Services grouped by visitor goal ("Start a company", "Live and work here", "Stay compliant").
 
 ### 8.2 Home hero
 
@@ -327,63 +310,38 @@ Prefer borders and background shifts over shadows. Shadows are tinted with Flag 
 ┌────────────────────────────────────────────────────────────────┐
 │                                              ╱╲  ╱▔▔╲          │
 │  Your company in the Philippines,          ╱▓▓╲╱░░░░╲         │
-│  set up right.                            ╱▒▒▒▒╲▓▓▓▓▓▓╲  ← large│
-│                                          ╱░░░░░░╲▒▒▒▒▒▒╲  facet │
-│  We handle registration, visas and       ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔  dome,│
-│  compliance for foreign investors,                       cropped│
+│  set up right.                            ╱▒▒▒▒╲▓▓▓▓▓▓╲  large  │
+│                                          ╱░░░░░░╲▒▒▒▒▒▒╲ facet  │
+│  We handle registration, visas and       ▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔ dome, │
+│  compliance for foreign investors,                      cropped │
 │  so you can focus on the business.                              │
 │                                                                 │
 │  [Book a consultation]   See how it works                       │
-│                                                                 │
-│  Thousands of foreign clients served  ·  Licensed local team    │
 └────────────────────────────────────────────────────────────────┘
 ```
 
-- Left: headline (Display 300), one-sentence promise, one primary and one secondary action.
-- Right: the faceted dome, large and cropped. This is the page's single tricolor moment.
-- Trust line: real, verifiable figures only. Never invent client counts or years.
+White or `--fp-surface-alt` background. The faceted dome is the page's single tricolor moment. Trust figures must be real and verifiable.
 
-### 8.3 Services
+### 8.3 Service page skeleton
 
-Service pages follow the same skeleton so visitors learn to read them once:
+1. What it is (one sentence, local terms braced)
+2. Who it's for
+3. What you get
+4. How it works (numbered steps with typical durations)
+5. What we need from you
+6. Pricing or quote request
+7. FAQ
+8. Closing CTA
 
-1. **What it is** in one plain sentence, with local terms braced (§5.3).
-2. **Who it's for** (e.g. 100% foreign-owned corporation, sole proprietor, branch office).
-3. **What you get** (deliverables: certificates, permits, IDs).
-4. **How it works** as numbered steps (a real sequence, so numbers are appropriate), with typical duration per step.
-5. **What we need from you** (document checklist).
-6. **Pricing or "request a quote"**, with what's included and excluded.
-7. **FAQ.**
-8. **Closing CTA.**
+No grids of identical icon cards; use grouped lists with clear titles.
 
-Avoid grids of identical icon cards for services. Use a list with clear titles and a one-line description, grouped by visitor goal.
+### 8.4 Footer
 
-### 8.4 Process / "How it works"
+`--fp-dark` background, white text, white-wordmark lockup with tagline, faceted ridge on the top edge in the three dome colors.
 
-Horizontal on desktop, vertical on mobile. Each step: number, title, one sentence, typical duration. The completed-facet dome (§5.1) can sit at the end to represent the finished result.
+### 8.5 Imagery and icons
 
-### 8.5 Proof and trust
-
-- Client stories: name, nationality/industry, what we set up, a short quote. Real photos with consent; no stock "handshake" images.
-- Credentials: accreditations and memberships as small monochrome logos in a single row.
-- Office presence: a real map and address. Foreigners want to know you physically exist.
-
-### 8.6 Forms (consultation, inquiry)
-
-- Ask only what's needed to respond: name, email, country, what they want to do, timeline. Everything else later.
-- Country of residence and phone fields default to international formats (E.164 placeholder, country selector).
-- After submission, say exactly what happens next and when: "We'll email you within one business day."
-
-### 8.7 Footer
-
-Flag Navy background, white text, full lockup with white wordmark, faceted ridge on the top edge. Contains: services by goal, company links, office address, contact, social, legal, data privacy notice (Data Privacy Act of 2012).
-
-### 8.8 Imagery
-
-- Real Philippine business contexts: Makati and BGC offices, government offices, the FilePino team, clients at work.
-- Avoid: beaches, jeepneys, and tourist imagery as decoration on service pages. They frame the Philippines as a holiday, not a place to do business. Heritage imagery belongs in the About story.
-- Photo treatment: natural color, no color overlays. If an overlay is needed for legibility, use a Flag Navy gradient at the bottom only.
-- Icons: 1.5px stroke, rounded joins, 24px grid (e.g. Lucide or Phosphor Regular). One icon set across website and internal tools.
+Real Philippine business contexts (Makati, BGC, government offices, the team). No beaches or tourist imagery on service pages. Natural color, no blue overlays; if a photo needs a scrim, use a neutral dark gradient. Icons: 1.5px stroke, 24px grid, one set (e.g. Lucide) across website and tools.
 
 ---
 
@@ -393,132 +351,151 @@ Flag Navy background, white text, full lockup with white wordmark, faceted ridge
 
 | Variant | Fill | Text | Use |
 |---|---|---|---|
-| Primary | Salakot Red | White | The one main action per view on the website ("Book a consultation") |
-| Primary (app) | Deep Blue | White | Main action in internal tools and client portal |
-| Secondary | White, 1.5px Deep Blue border | Deep Blue | Alternative action |
-| Tertiary / text | None | Deep Blue, underline on hover | Low-emphasis actions |
-| Danger | `#B3262C` | White | Destructive actions, always with confirmation |
-| On dark | Sun Yellow | Ink | Primary action on Flag Navy bands |
+| Primary (website) | Dome Red `#D6292D` | White | One main action per view |
+| Primary (app) | Blue `#0E6A96` | White | Main action in tools and portal |
+| Secondary | White, 1px `--fp-line` border | Ink | Alternative actions ("Export CSV") |
+| Tertiary | None | Blue | Low-emphasis actions |
+| Danger | `#B8262A` | White | Destructive, always confirmed |
+| On dark | Dome Yellow | Ink | Primary action on `--fp-dark` |
 
-- Heights: 48px website, 36px internal (32px compact tables).
-- Labels say what happens: "Book a consultation", "Upload documents", "Save client". Never "Submit", "Click here", or "Learn more" alone.
-- No arrows appended to labels.
+Heights: 48px website, 36px app, 32px compact. Hover: darken one step (`--fp-blue-dark`, `#B8262A` for red). Labels say what happens ("Add client", "Export CSV"); no "Submit", no trailing arrows.
 
-Why red on the website but blue in apps: on marketing pages the CTA must stand out; in tools used all day, a field of red buttons would read as alarm and collide with error styling.
+Secondary buttons are neutral, not blue-outlined. That keeps the screen to one blue element per action group.
 
 ### 9.2 Links
 
-Deep Blue, underlined in body text (underline offset 0.2em). Visited links keep the same color on marketing pages.
+`--fp-blue`, underlined in running text. In tables and navigation, no underline until hover.
 
 ### 9.3 Form fields
 
-- 1px `--fp-line` border, radius-sm, 48px tall (website) / 36px (internal).
-- Label above field, always visible. Never placeholder-as-label.
-- Help text below in Ink Muted. Error text below in error red with an icon, replacing the help text.
-- Focus: 2px Deep Blue outline with 2px offset. On dark surfaces, Sun Yellow.
-- Mark optional fields "(optional)" rather than marking required ones with asterisks.
+1px `--fp-line` border, radius-sm, 48px (website) / 36px (app). Label above, always visible. Help text in Ink Muted; error text in `#B8262A` with an icon. Focus: 2px `--fp-blue` outline, 2px offset (Dome Yellow on dark). Mark optional fields "(optional)".
 
 ### 9.4 Status chips
 
-Pill shape, tint background, dark foreground, optional leading dot.
+Pill, tint background, dark text, sentence case.
 
 | Status | Background | Text |
 |---|---|---|
-| In progress | `--fp-blue-50` | Deep Blue |
-| Needs your action | `--fp-yellow-50` | Ink |
-| Completed | `--fp-green-50` | `#1F7A45` |
-| On hold / blocked | `--fp-red-50` | `#B3262C` |
-| Archived / inactive | `--fp-surface-alt` | Ink Muted |
+| In progress / info | `--fp-blue-50` | `--fp-blue-dark` |
+| Needs action / not set | `--fp-yellow-50` | `#8A6100` |
+| Active / completed | `--fp-green-50` | `#1E7B48` |
+| Blocked / error | `--fp-red-50` | `#B8262A` |
+| Inactive / archived | `--fp-surface-alt` | `--fp-ink-muted` |
 
-### 9.5 Alerts and banners
+### 9.5 Tags (non-status labels)
 
-Left border 4px in the semantic color, tint background, icon, title, one-line message, optional action. Never stack more than one banner per page.
+For categories such as source or intercompany entity: 1px `--fp-line` border, white background, `--fp-ink-muted` text, radius-sm, sentence case or the entity's own name. Tags are neutral so they never compete with status chips. Don't make them blue.
 
-### 9.6 Cards
+### 9.6 Alerts
 
-Cards are for things that are actually separate objects (a client, a filing, an article). Do not wrap every section in a card. Within a page, vary emphasis: one featured element, the rest as lists or plain text.
+Tint background, radius-md, semantic-colored icon, title, one-line message, optional action. No colored side border. One banner per page at most.
 
 ---
 
 ## 10. Internal systems
 
-Internal tools (client directory, case management, document tracking, admin dashboards) use the same tokens as the website. What changes:
+Same tokens as the website. What changes:
 
 | Aspect | Website | Internal |
 |---|---|---|
-| Base text size | 18px | 14px |
-| Display font | Hero and section titles | Page titles only |
-| Primary button | Salakot Red | Deep Blue |
-| Facet motif | One composition per page | Only the dome logo and step-progress domes |
+| Base size | 18px | 14px |
+| Primary button | Dome Red | Blue `#0E6A96` |
+| Dark surface | Footer | Sidebar |
+| Facet motif | One composition per page | Logo dome and progress domes only |
 | Salakot character | Sparingly | Empty states only |
-| Layout | Generous whitespace | Dense tables, side panels |
 
 ### 10.1 App shell
 
 ```
-┌──────────┬───────────────────────────────────────────────────┐
-│ [dome]   │ Clients                          [Search ⌘K] [JD] │
-│          ├───────────────────────────────────────────────────┤
-│ Clients  │ [All 1,240] [Inquiry] [Prospective] [Current] [Past]│
-│ Filings  │ ┌───────────────────────────────────────────────┐ │
-│ Documents│ │ Name           Country  Status      Owner  Upd │ │
-│ Reports  │ │ ──────────────────────────────────────────────│ │
-│          │ │ Acme Pte Ltd   SG       ● Current   MR    2d  │ │
-│          │ │ J. Tanaka      JP       ● Inquiry   —     5h  │ │
-│ Settings │ └───────────────────────────────────────────────┘ │
-└──────────┴───────────────────────────────────────────────────┘
-  navy sidebar          surface-alt canvas, white panels
+┌──────────────┬────────────────────────────────────────────────┐
+│ ▲ FILEPINO   │ Clients                                    (N) │
+│ Client dir.  │ The accounting master list…                    │
+│              │                       [Export CSV] [+ Add client]│
+│ Directory    │ ┌────────┐┌────────┐┌────────┐┌────────┐       │
+│▌Clients 1,470│ │Active  ││Inactive││New     ││Not set │       │
+│ Probity    ② │ │382     ││340     ││157     ││748     │       │
+│ Needs co.  ⑤ │ └────────┘└────────┘└────────┘└────────┘       │
+│ Inquiries    │ ┌─────────────────────────────────────────┐    │
+│              │ │ table                                    │    │
+│ Admin        │ └─────────────────────────────────────────┘    │
+│ Import       │                                                │
+└──────────────┴────────────────────────────────────────────────┘
+ --fp-dark sidebar        --fp-surface-alt canvas, white panels
 ```
 
-- Sidebar: Flag Navy, white text, active item with a 3px Sun Yellow left bar.
-- Canvas: `--fp-surface-alt`; panels and tables on white.
-- Header shows the current page title, global search, and the signed-in user.
+**Sidebar**
+- Background `--fp-dark` `#242323`. White-wordmark logo; the dome keeps full color.
+- Section labels ("Directory", "Admin"): `app-meta`, `--fp-on-dark-muted`, sentence case.
+- Items: white text at 90% opacity, icons `--fp-on-dark-muted`.
+- Active item: `--fp-dark-raised` background, full-white text at 600 weight, icon in white. No colored bar or stripe, no blue fill.
+- Counts: `--fp-on-dark-muted`, tabular. Attention counts (items needing action): Dome Yellow pill with ink text.
 
-### 10.2 Client directory statuses
+**Canvas and header**
+- Canvas `--fp-surface-alt`; panels white with 1px `--fp-line` border, no shadow.
+- Page title in Josefin Sans; description in Ink Muted.
+- Freshness note ("Last updated … 13 days ago by …") as plain `app-meta` text with an icon, no pill background.
+- Actions right-aligned: neutral secondary, then one blue primary.
 
-For the client directory, client lifecycle uses neutral-to-positive colors so no client category reads as an error:
+### 10.2 Stat cards
 
-| Lifecycle | Chip |
+- White panel, 1px border, 20px padding.
+- Label in `app-label` Ink Muted with a 8px status dot in the matching chip text color.
+- Figure in `app-stat`, Ink. Don't color the figure.
+- Supporting line in `app-meta` Ink Muted. Color it only when it signals action (e.g. `#8A6100` for "Status blank; backfill").
+- A card that filters the table on click shows its active state with a `--fp-blue-50` background and its full 1px border in `--fp-blue`, not a top stripe.
+
+### 10.3 Client lifecycle and engagement statuses
+
+| Status | Chip |
 |---|---|
-| Inquiry | Blue tint |
-| Prospective | Yellow tint |
-| Current | Green tint |
-| Past | Neutral grey |
+| Active | Green |
+| New | Blue |
+| Inquiry | Blue |
+| Prospective | Yellow |
+| Not set | Yellow (needs action) |
+| Inactive | Neutral |
+| Past | Neutral |
 
-Red is never used for a client category, only for problems (failed sync, missing required data).
+Red is never a client category. It's reserved for problems such as failed syncs, missing required data, or a probity flag. The warning triangle beside a name uses `#8A6100`, not red, unless it marks a real blocker.
 
-### 10.3 Data tables
+### 10.4 Data tables
 
-- Row height 40px (default), 32px (compact toggle).
-- Left-align text, right-align numbers and amounts, tabular figures.
-- Header row: `app-label`, Ink Muted, sticky.
-- Hover: `--fp-surface-alt`. Selected: `--fp-blue-50` with a 2px Deep Blue left edge.
-- Zebra striping off by default; use 1px `--fp-line-soft` row dividers.
-- IDs and registration numbers in Source Code Pro with a copy button.
-- Dates: `12 Nov 2026` in tables (unambiguous across US and EU readers); relative time ("2d ago") allowed with the exact date on hover.
+- Row height 48px default (two-line rows), 36px compact.
+- Header: `--fp-surface-alt` background, `app-label`, Ink Muted, sentence case, sticky.
+- Primary column (registered name): Ink, 600 weight. Secondary line in `app-meta` Ink Muted.
+- Left-align text, right-align numbers, tabular figures.
+- Hover `--fp-surface-alt`; selected `--fp-blue-50` fill with a checked checkbox. No edge stripe.
+- Row dividers 1px `--fp-line-soft`; no zebra striping.
+- Table title count ("Clients 1,470"): Ink Muted, not blue.
+- Empty cells: an en dash in `--fp-ink-subtle`.
+- Dates `13 Nov 2026`; relative time allowed with the exact date on hover.
+- Staleness ("15 mo ago", "Never"): Ink by default; `#8A6100` only past a defined threshold, so the color means something.
 
-### 10.4 Confidential data
+### 10.5 Progress bars (e.g. Gmail stage)
 
-Internal tools handle client identity documents, TINs, passports, and financial details.
+Segmented bar, 4 segments, 4px tall, 2px gaps (a nod to the facet gaps). Completed segments in Dome Blue `#188EC2`, remaining in `--fp-line`. The text label beside it carries the meaning ("Paid", "No Gmail") so color isn't the only signal.
 
-- Mask sensitive identifiers by default (`•••• 4417`), reveal on explicit click, and log the reveal.
-- A slim Flag Navy banner reading "Confidential client data" at the top of screens that display personal documents.
-- Never put personal data in URLs, page titles, or browser tab names.
+### 10.6 Charts
+
+Categorical order: Dome Blue `#188EC2`, Dome Red `#D6292D`, Dome Yellow `#F9C71F` (with dark labels), Charcoal `#3D3C3C`, then neutral greys. Single-series charts use Dome Blue only. Gridlines `--fp-line-soft`.
+
+### 10.7 Confidential data
+
+- Mask sensitive identifiers by default (`•••• 4417`), reveal on click, log the reveal.
+- No personal data in URLs, page titles, or tab names.
 - Exports show what will be included before downloading.
 
-### 10.5 Desktop and Python tools
+### 10.8 Non-web tools
 
-Non-web tools (e.g. Python GUIs built with Qt or Tkinter) should load the same tokens from `tokens.json` (§13.2) rather than hard-coding colors, so a change to the brand palette updates every tool at once. Use the system font if Source Sans 3 can't be bundled, but keep the color, spacing, and status-chip rules.
+Python or desktop tools load colors from `tokens.json` (§13.2) rather than hard-coding them. If the brand fonts can't be bundled, use the system font but keep the color and chip rules.
 
-### 10.6 Client portal
+### 10.9 Client portal
 
-The portal sits between website and internal: website typography at a 16px base, Deep Blue primary buttons. Each engagement shows the faceted step-progress dome, one current status, and one "what we need from you" action at the top.
+Website typography at a 16px base, app buttons (blue primary). Each engagement shows the faceted progress dome, one current status, and one "what we need from you" action at the top.
 
 ---
 
 ## 11. Voice and content
-
-### 11.1 Tone
 
 Assured, warm, plain. Write like a senior consultant explaining things to a smart person who is new to the country.
 
@@ -528,50 +505,31 @@ Assured, warm, plain. Write like a senior consultant explaining things to a smar
 | "Submit" | "Send inquiry" |
 | "Your request has been processed successfully!" | "Inquiry sent. We'll reply within one business day." |
 | "Invalid input" | "Enter a passport number with 8 or 9 characters" |
-| "Oops! Something went wrong 😢" | "We couldn't upload this file. It's larger than 10 MB; compress it or upload pages separately." |
-
-### 11.2 Rules
 
 - Sentence case everywhere.
 - Spell out acronyms on first use: "Bureau of Internal Revenue (BIR)".
-- Give durations and costs as ranges with conditions, not promises: "Usually 3 to 4 weeks once we have your documents."
-- Filipino words are welcome as warmth, always with meaning nearby: "Mabuhay! Welcome to FilePino." Use sparingly; the audience is international.
-- Use "you" and "we". Avoid "the client" in client-facing copy.
-- Errors explain what happened and how to fix it. They don't apologize and they're never vague.
-- Empty states invite an action: "No clients match these filters. Clear filters to see all 1,240."
-- An action keeps its name through a flow: "Upload documents" leads to "Documents uploaded".
-
-### 11.3 Formats
+- Give durations and costs as ranges with conditions.
+- Errors say what happened and how to fix it. They don't apologize.
+- Empty states invite an action: "No clients match these filters. Clear filters to see all 1,470."
+- An action keeps its name through a flow: "Add client" leads to "Client added".
 
 | Thing | Format |
 |---|---|
-| Currency | `₱25,000` for peso; `USD 450` when showing foreign currency side by side |
-| Dates (prose) | 12 November 2026 |
-| Dates (tables) | 12 Nov 2026 |
-| Time | 2:30 PM PHT (always state the timezone to foreign clients) |
+| Currency | `₱25,000`; `USD 450` when shown side by side |
+| Dates (prose / tables) | 13 November 2026 / 13 Nov 2026 |
+| Time | 2:30 PM PHT |
 | Phone | +63 2 8123 4567 |
 
 ---
 
 ## 12. Motion and accessibility
 
-### 12.1 Motion
-
-- One orchestrated moment per page at most: on the home page, facets of the hero dome settle into place on load (under 800ms total).
-- Motion otherwise responds to actions: menus opening, a step facet filling when a step completes, a row highlighting after save.
-- Durations: 120ms (hover/press), 200ms (menus, panels), 320ms (dialogs). Easing: `cubic-bezier(.2,.7,.2,1)`.
-- Respect `prefers-reduced-motion`: disable the facet animation and all non-essential transitions.
-- No scroll-triggered fade-ins on every section.
-
-### 12.2 Accessibility (minimum bar)
-
-- WCAG 2.2 AA throughout; see contrast table §3.5.
-- Visible keyboard focus on every interactive element.
-- Touch targets at least 44×44px on website and portal.
-- Never convey status by color alone; chips have text, errors have icons.
-- All facet illustrations are decorative (`aria-hidden="true"`) unless they convey progress, in which case provide text ("Step 3 of 5 complete").
-- `lang` attributes on any Filipino-language text.
-- Pages usable at 200% zoom and 320px width.
+- At most one orchestrated moment per page (hero facets settling in, under 800ms).
+- Otherwise motion only answers actions. Durations 120 / 200 / 320ms, easing `cubic-bezier(.2,.7,.2,1)`.
+- Respect `prefers-reduced-motion`.
+- WCAG 2.2 AA (§3.7). Visible focus everywhere. Targets at least 44×44px on website and portal.
+- Never color alone for status: chips have text, errors have icons, progress bars have labels.
+- Works at 320px width and 200% zoom.
 
 ---
 
@@ -581,39 +539,45 @@ Assured, warm, plain. Write like a senior consultant explaining things to a smar
 
 ```css
 :root {
-  /* Brand */
-  --fp-red: #D22F36;
-  --fp-blue: #1F8FD0;
-  --fp-blue-deep: #0D5A9E;
-  --fp-yellow: #F7C318;
-  --fp-navy: #14275E;
-  --fp-straw: #C9A66B;
+  /* Brand (sampled from logo) */
+  --fp-red: #D6292D;
+  --fp-sky: #188EC2;
+  --fp-yellow: #FBD431;
+  --fp-black: #1F1E1E;
+  --fp-charcoal: #3D3C3C;
+
+  /* Working blues (hue 198) */
+  --fp-blue-50: #E6F3F9;
+  --fp-blue-100: #CCE7F3;
+  --fp-blue: #0E6A96;
+  --fp-blue-dark: #0A4A69;
 
   /* Neutrals */
-  --fp-ink: #1C2233;
-  --fp-ink-muted: #5A6274;
-  --fp-ink-subtle: #8A92A3;
-  --fp-line: #D9DEE7;
-  --fp-line-soft: #EBEEF3;
+  --fp-ink: #1F1E1E;
+  --fp-ink-muted: #5E5D5C;
+  --fp-ink-subtle: #8C8B89;
+  --fp-line: #DEDDDB;
+  --fp-line-soft: #EEEDEB;
   --fp-surface: #FFFFFF;
-  --fp-surface-alt: #F4F6F9;
-  --fp-straw-wash: #FAF6EE;
+  --fp-surface-alt: #F6F6F5;
+  --fp-dark: #242323;
+  --fp-dark-raised: #2E2D2D;
+  --fp-on-dark-muted: #A8A7A5;
 
   /* Tints */
-  --fp-red-50: #FDECEC;
-  --fp-blue-50: #E8F3FB;
-  --fp-yellow-50: #FEF7DC;
-  --fp-green-50: #E7F5EC;
+  --fp-red-50: #FBEAEA;
+  --fp-yellow-50: #FDF6D8;
+  --fp-green-50: #E8F5EC;
 
   /* Semantic */
-  --fp-success: #1F7A45;
-  --fp-warning-icon: #B58600;
-  --fp-danger: #B3262C;
-  --fp-info: var(--fp-blue-deep);
+  --fp-success: #1E7B48;
+  --fp-warning: #8A6100;
+  --fp-danger: #B8262A;
+  --fp-info: var(--fp-blue);
 
   /* Type */
   --fp-font-display: "Josefin Sans", "Century Gothic", "Avenir Next", sans-serif;
-  --fp-font-text: "Source Sans 3", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fp-font-text: "Open Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --fp-font-mono: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
 
   /* Space */
@@ -626,8 +590,8 @@ Assured, warm, plain. Write like a senior consultant explaining things to a smar
   --fp-radius-sm: 4px;
   --fp-radius-md: 8px;
   --fp-radius-pill: 999px;
-  --fp-shadow-1: 0 1px 2px rgba(20, 39, 94, .08);
-  --fp-shadow-2: 0 8px 24px rgba(20, 39, 94, .14);
+  --fp-shadow-1: 0 1px 2px rgba(31, 30, 30, .06);
+  --fp-shadow-2: 0 8px 24px rgba(31, 30, 30, .12);
 
   /* Layout */
   --fp-container: 1200px;
@@ -641,88 +605,99 @@ Assured, warm, plain. Write like a senior consultant explaining things to a smar
   --fp-dur-slow: 320ms;
 }
 
-/* Dark mode (internal tools and portal only; website stays light) */
+/* Dark mode: internal tools and portal only; the website stays light */
 @media (prefers-color-scheme: dark) {
-  :root.fp-app {
-    --fp-ink: #E8ECF3;
-    --fp-ink-muted: #A9B1C2;
-    --fp-ink-subtle: #7A8396;
-    --fp-line: #2C3A63;
-    --fp-line-soft: #23305A;
-    --fp-surface: #172449;
-    --fp-surface-alt: #0F1A3A;
-    --fp-blue-deep: #6DB6EA;
-    --fp-blue-50: #16345E;
-    --fp-yellow-50: #3D3410;
-    --fp-green-50: #143A2A;
-    --fp-red-50: #43191E;
-    --fp-danger: #F2777B;
+  :root.fp-app:not([data-theme="light"]) {
+    --fp-ink: #E9E8E6;
+    --fp-ink-muted: #ABA9A6;
+    --fp-ink-subtle: #7C7A78;
+    --fp-line: #3A3938;
+    --fp-line-soft: #2E2D2D;
+    --fp-surface: #242323;
+    --fp-surface-alt: #1A1919;
+    --fp-dark: #141313;
+    --fp-dark-raised: #2A2929;
+    --fp-blue: #5AB3E0;
+    --fp-blue-dark: #8CCBEB;
+    --fp-blue-50: #14303D;
+    --fp-yellow-50: #3A3210;
+    --fp-green-50: #15301F;
+    --fp-red-50: #3D1A1B;
+    --fp-danger: #F2797C;
     --fp-success: #6FCF97;
+    --fp-warning: #E9C15A;
   }
 }
+:root.fp-app[data-theme="dark"] { /* same values as above */ }
 
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
 ```
 
-Dark mode is derived from Flag Navy rather than neutral black, so it still feels like FilePino. Validate dark-mode contrast before shipping.
+In dark mode, primary buttons use `--fp-blue` with `--fp-ink`-dark text (`#141313`), since light text on the lighter blue fails contrast.
 
-### 13.2 JSON (for non-web tools and design software)
+### 13.2 JSON
 
 ```json
 {
   "color": {
     "brand": {
-      "red": "#D22F36", "blue": "#1F8FD0", "blueDeep": "#0D5A9E",
-      "yellow": "#F7C318", "navy": "#14275E", "straw": "#C9A66B"
+      "red": "#D6292D", "sky": "#188EC2", "yellow": "#FBD431",
+      "black": "#1F1E1E", "charcoal": "#3D3C3C"
+    },
+    "blue": {
+      "50": "#E6F3F9", "100": "#CCE7F3", "base": "#0E6A96", "dark": "#0A4A69"
     },
     "neutral": {
-      "ink": "#1C2233", "inkMuted": "#5A6274", "inkSubtle": "#8A92A3",
-      "line": "#D9DEE7", "lineSoft": "#EBEEF3",
-      "surface": "#FFFFFF", "surfaceAlt": "#F4F6F9", "strawWash": "#FAF6EE"
+      "ink": "#1F1E1E", "inkMuted": "#5E5D5C", "inkSubtle": "#8C8B89",
+      "line": "#DEDDDB", "lineSoft": "#EEEDEB",
+      "surface": "#FFFFFF", "surfaceAlt": "#F6F6F5",
+      "dark": "#242323", "darkRaised": "#2E2D2D", "onDarkMuted": "#A8A7A5"
     },
     "tint": {
-      "red50": "#FDECEC", "blue50": "#E8F3FB", "yellow50": "#FEF7DC", "green50": "#E7F5EC"
+      "red50": "#FBEAEA", "yellow50": "#FDF6D8", "green50": "#E8F5EC", "blue50": "#E6F3F9"
     },
     "semantic": {
-      "success": "#1F7A45", "warningIcon": "#B58600", "danger": "#B3262C", "info": "#0D5A9E"
+      "success": "#1E7B48", "warning": "#8A6100", "danger": "#B8262A", "info": "#0E6A96"
     }
   },
-  "font": {
-    "display": "Josefin Sans", "text": "Source Sans 3", "mono": "Source Code Pro"
-  },
+  "font": { "display": "Josefin Sans", "text": "Open Sans", "mono": "Source Code Pro" },
   "space": [0, 4, 8, 12, 16, 24, 32, 48, 64, 96, 128],
   "radius": { "sm": 4, "md": 8, "pill": 999 },
   "status": {
-    "inquiry":     { "bg": "#E8F3FB", "fg": "#0D5A9E" },
-    "prospective": { "bg": "#FEF7DC", "fg": "#1C2233" },
-    "current":     { "bg": "#E7F5EC", "fg": "#1F7A45" },
-    "past":        { "bg": "#F4F6F9", "fg": "#5A6274" }
-  }
+    "active":      { "bg": "#E8F5EC", "fg": "#1E7B48" },
+    "new":         { "bg": "#E6F3F9", "fg": "#0A4A69" },
+    "inquiry":     { "bg": "#E6F3F9", "fg": "#0A4A69" },
+    "prospective": { "bg": "#FDF6D8", "fg": "#8A6100" },
+    "notSet":      { "bg": "#FDF6D8", "fg": "#8A6100" },
+    "inactive":    { "bg": "#F6F6F5", "fg": "#5E5D5C" },
+    "past":        { "bg": "#F6F6F5", "fg": "#5E5D5C" }
+  },
+  "chart": ["#188EC2", "#D6292D", "#F9C71F", "#3D3C3C", "#8C8B89"]
 }
 ```
-
-Keep this file as the single source of truth in a shared repo; generate CSS, Tailwind config, and Python constants from it.
 
 ### 13.3 Tailwind (optional)
 
 ```js
-// tailwind.config.js
 module.exports = {
   theme: {
     extend: {
       colors: {
         fp: {
-          red: '#D22F36', blue: '#1F8FD0', 'blue-deep': '#0D5A9E',
-          yellow: '#F7C318', navy: '#14275E', straw: '#C9A66B',
-          ink: '#1C2233', muted: '#5A6274', line: '#D9DEE7',
-          'surface-alt': '#F4F6F9',
+          red: '#D6292D', sky: '#188EC2', yellow: '#FBD431',
+          black: '#1F1E1E', charcoal: '#3D3C3C',
+          blue: { 50: '#E6F3F9', 100: '#CCE7F3', DEFAULT: '#0E6A96', dark: '#0A4A69' },
+          ink: '#1F1E1E', muted: '#5E5D5C', subtle: '#8C8B89',
+          line: '#DEDDDB', 'line-soft': '#EEEDEB',
+          'surface-alt': '#F6F6F5', dark: '#242323', 'dark-raised': '#2E2D2D',
+          success: '#1E7B48', warning: '#8A6100', danger: '#B8262A',
         },
       },
       fontFamily: {
         display: ['"Josefin Sans"', '"Century Gothic"', 'sans-serif'],
-        sans: ['"Source Sans 3"', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif'],
+        sans: ['"Open Sans"', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif'],
         mono: ['"Source Code Pro"', 'ui-monospace', 'monospace'],
       },
       borderRadius: { sm: '4px', md: '8px' },
@@ -735,42 +710,75 @@ module.exports = {
 
 ## 14. Review checklist
 
-Before shipping any page or screen:
-
 **Brand**
+- [ ] Every blue on screen is from the hue-198 family (§3.3). No navy, no royal blue.
+- [ ] Dark surfaces use `--fp-dark`, not a blue.
 - [ ] The full tricolor appears only in the logo and at most one facet composition.
-- [ ] Logo has clear space and is above minimum size.
 - [ ] No tracked all-caps outside the wordmark.
 
 **Clarity**
-- [ ] A first-time foreign visitor can tell what this page offers within five seconds.
-- [ ] Every local acronym is spelled out on first use.
-- [ ] There is one obvious primary action.
-- [ ] Durations, costs, and next steps are stated where relevant.
+- [ ] A first-time foreign visitor can tell what the page offers within five seconds.
+- [ ] Local acronyms spelled out on first use.
+- [ ] One obvious primary action.
 
 **Craft**
-- [ ] Only tokens used; no one-off hex values.
-- [ ] Display font used only at heading sizes.
-- [ ] Numbers in tables use tabular figures and right alignment.
+- [ ] Only tokens; no one-off hex values.
+- [ ] One blue interactive element per action group; secondary buttons and tags are neutral.
+- [ ] No one-sided accent stripes on nav items, rows, cards, or alerts (§7.4).
+- [ ] Numbers tabular and right-aligned.
 
 **Accessibility**
-- [ ] Contrast passes AA (check yellow and Salakot Blue especially).
-- [ ] Keyboard focus is visible everywhere.
-- [ ] Works at 320px width and 200% zoom.
-- [ ] Reduced motion respected.
+- [ ] AA contrast (watch Dome Blue and Dome Yellow especially).
+- [ ] Visible keyboard focus.
+- [ ] Works at 320px and 200% zoom; reduced motion respected.
 
 **Internal tools**
 - [ ] Sensitive identifiers masked by default.
-- [ ] No personal data in URLs or tab titles.
-- [ ] Red appears only for problems, never for a normal status.
+- [ ] Red only for problems, never for a normal status.
 
 ---
 
-## 15. Open items to confirm
+## 15. Open items
 
-1. Official hex values for the logo's red, blue, and yellow (replace the sampled values in §3 and §13).
-2. The wordmark's actual typeface, and whether a licensed brand font exists.
-3. Logo source files (SVG) in all four versions, plus a white-wordmark version for navy backgrounds.
-4. Final service list and grouping for navigation (§8.1, §8.3).
+1. Confirm the sampled hex values against the designer's master files (§3.2).
+2. Confirm the wordmark typeface and the tagline typeface (§4.1).
+3. SVG logo files in all versions, including a white-wordmark version for dark surfaces.
+4. Final service list and navigation grouping.
 5. Verified trust figures (clients served, years operating, accreditations).
-6. Usage rights and additional poses for the salakot character illustration.
+6. Rights and additional poses for the salakot character.
+
+---
+
+## 16. Migration: client directory (current build)
+
+Changes to bring the existing client directory in line with v2, in order of visual impact:
+
+| Element | Now | Change to |
+|---|---|---|
+| Sidebar background | Royal/navy blue | `--fp-dark` `#242323` |
+| Sidebar active item | Lighter blue fill + yellow left bar | `--fp-dark-raised` fill and 600-weight text only; remove the bar |
+| Sidebar logo | Dome on blue | Dome on charcoal, white wordmark |
+| "Add client" button | Purple-leaning blue | `--fp-blue` `#0E6A96`, hover `#0A4A69` |
+| "Export CSV" button | Grey fill | White with 1px `--fp-line` border (keep neutral) |
+| "Clients 1470" count | Blue | `--fp-ink-muted`, formatted "1,470" |
+| Gmail stage bars | Dark blue | Dome Blue `#188EC2` completed, `--fp-line` remaining |
+| "Master list" source tag | Blue tint + blue text | Neutral tag (§9.5) |
+| Intercompany tags | Grey caps | Neutral tag, entity name as written |
+| "New" chip | Blue | Keep blue, use `--fp-blue-50` / `--fp-blue-dark` |
+| "Last checked" values | Amber on every row | Ink by default; `--fp-warning` only past a threshold |
+| Warning triangles | Amber | Keep `--fp-warning`; make sure each has a tooltip explaining the issue |
+| Stat card figures | Black | Keep Ink; status dots use chip text colors |
+| Freshness note | Grey pill | Plain `app-meta` text with icon |
+| Search field focus | Blue | `--fp-blue` 2px outline |
+
+Find-and-replace starting points for the codebase:
+
+```
+#14275E / navy sidebar   →  var(--fp-dark)
+#0D5A9E / royal blue     →  var(--fp-blue)
+#1F8FD0                  →  var(--fp-sky)
+#F4F6F9 (blue-grey)      →  var(--fp-surface-alt)
+#D9DEE7 (blue-grey line) →  var(--fp-line)
+#5A6274 (blue-grey text) →  var(--fp-ink-muted)
+#1C2233 (blue-black)     →  var(--fp-ink)
+```

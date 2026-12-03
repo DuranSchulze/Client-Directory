@@ -35,7 +35,7 @@ export function ImportView() {
       <PageHeader title="Import"
         description="Reads the four tabs of the clients workbook: All Clients Database, Probity Clients, OPS Supplier and All Dept. Emails. You see a preview before anything is saved; re-importing only fills empty fields, so edits made here win." />
       <MasterUploadNote upload={upload} />
-      <section aria-label="Workbook import" className="flex flex-col rounded-2xl bg-card pt-5">
+      <section aria-label="Workbook import" className="flex flex-col rounded-xl border border-border bg-card pt-5 shadow-(--fp-shadow-1)">
         <ImportBody step={step} setStep={setStep} />
       </section>
     </PageShell>
