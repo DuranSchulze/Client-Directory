@@ -2,7 +2,7 @@
 
 A single guide for everything FilePino builds: the public website, landing pages, client portals, and internal tools such as the client directory. Public and internal products share one foundation (tokens, type, voice) and differ only in density and tone.
 
-> **Version 2.0.** The palette is now sampled directly from the official logo files (dome and wordmark), replacing the v1 values that were estimated from the brand-story graphic. The biggest change: **the navy and royal blue are gone.** See §3.1 for why and §16 for what to change in the current client directory.
+> **Version 2.1.** Built on the v2.0 logo-sampled palette (no navy or royal blue), refined for modern CRM clarity: **Poppins** typography across the Client Directory, hairline alpha borders with subtle resting elevation, soft tonal non-status tags, and an atmospheric Dome-Blue sign-in screen. See §3.1 for the color shift and §16 for the current Client Directory implementation.
 
 ---
 
@@ -105,9 +105,9 @@ A true neutral ramp (no blue tint) that matches the black and charcoal wordmark.
 | `--fp-ink` | `#1F1E1E` | Primary text |
 | `--fp-ink-muted` | `#5E5D5C` | Secondary text, captions, help text (6.6:1) |
 | `--fp-ink-subtle` | `#8C8B89` | Placeholders, disabled, decorative meta only (3.4:1) |
-| `--fp-line` | `#DEDDDB` | Borders, input outlines, table container |
-| `--fp-line-soft` | `#EEEDEB` | Row dividers, dividers inside panels |
-| `--fp-surface-alt` | `#F6F6F5` | App canvas, alternate website sections, table header |
+| `--fp-line` | `rgba(31, 30, 30, 0.09)` | Hairline borders, card & table containers |
+| `--fp-line-soft` | `rgba(31, 30, 30, 0.055)` | Row dividers, dividers inside panels |
+| `--fp-surface-alt` | `#F7F7F6` | App canvas, alternate website sections |
 | `--fp-surface` | `#FFFFFF` | Default page, panels, cards |
 | `--fp-dark` | `#242323` | Dark surfaces: app sidebar, website footer, dark bands |
 | `--fp-dark-raised` | `#2E2D2D` | Hover/active items on dark surfaces |
@@ -159,17 +159,15 @@ Roughly **80% neutrals, 10% blue (one interactive blue + Dome Blue in data), 10%
 
 | Role | Typeface | Why |
 |---|---|---|
-| Display (H1, H2, hero, page titles) | **Josefin Sans** (300, 400, 600) | Geometric forms and round O echo the FILEPINO wordmark |
-| Text and UI (body, H3 and below, forms, tables, the tagline) | **Open Sans** (400, 600, 700) | The tagline in the official logo is set in a bold humanist sans of this kind; using it for UI ties the interface to the lockup. Highly legible for non-native English readers |
-| Code / IDs (internal only) | **Source Code Pro** (400) | SEC numbers, TINs, reference IDs |
+| Display (H1, H2, hero, page titles) | **Poppins** (500, 600, 700) — or **Josefin Sans** (300, 400, 600) on marketing pages | Clean, high-legibility geometric sans; tight negative tracking (`-0.02em`) gives headings and KPI figures crisp authority |
+| Text and UI (body, H3 and below, forms, tables, the tagline) | **Poppins** (400, 500, 600, 700) | Clear proportions at small CRM table/label sizes (12–14px), strong legibility for non-native English readers |
+| Code / IDs (internal only) | **Source Code Pro** (400, 500) | SEC numbers, TINs, reference IDs |
 
 ```css
---fp-font-display: "Josefin Sans", "Century Gothic", "Avenir Next", sans-serif;
---fp-font-text: "Open Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+--fp-font-display: "Poppins", "Segoe UI", Roboto, sans-serif;
+--fp-font-text: "Poppins", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 --fp-font-mono: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
 ```
-
-> The current client directory uses Source Sans 3, which is close enough to keep while migrating. Confirm the tagline font with the brand files; if it's confirmed as Open Sans, switch.
 
 ### 4.2 Rules
 
@@ -286,13 +284,15 @@ Website sections: 96–128px vertical padding desktop, 64px mobile. Internal pan
 
 | Token | Value | Use |
 |---|---|---|
-| `--fp-radius-sm` | 4px | Inputs, buttons, chips |
-| `--fp-radius-md` | 8px | Panels, dialogs, menus |
+| `--fp-radius-sm` | 6px | Small tags, badges (`rounded-md`) |
+| `--fp-radius-md` | 8px | Buttons, inputs, list items (`rounded-lg`) |
+| `--fp-radius-lg` | 12px | Cards, KPIs, data tables, dialogs (`rounded-xl`) |
+| `--fp-radius-2xl` | 24px | Auth / feature cards (`rounded-3xl`) |
 | `--fp-radius-pill` | 999px | Status chips only |
-| `--fp-shadow-1` | `0 1px 2px rgba(31,30,30,.06)` | Resting panels that need separation |
-| `--fp-shadow-2` | `0 8px 24px rgba(31,30,30,.12)` | Menus, dialogs, popovers |
+| `--fp-shadow-1` | `0 1px 2px rgba(31,30,30,.04), 0 1px 1px rgba(31,30,30,.02)` | Resting panels and tactile controls |
+| `--fp-shadow-2` | `0 8px 24px rgba(31,30,30,.10)` | Menus, dialogs, popovers |
 
-Prefer borders and background shifts over shadows. Shadows are neutral, never blue-tinted.
+Prefer hairline alpha borders and subtle resting elevation over heavy solid outlines. Shadows are neutral, never blue-tinted.
 
 **No accent stripes.** Don't mark active, selected, or emphasized elements with a thick colored bar on one edge (left-border highlights on nav items, rows, cards, alerts, or quotes; top stripes on cards). It's a templated pattern that reads as generic. Show state with a background change, font weight, a full 1px border in the state color, or an icon instead.
 
@@ -368,7 +368,7 @@ Secondary buttons are neutral, not blue-outlined. That keeps the screen to one b
 
 ### 9.3 Form fields
 
-1px `--fp-line` border, radius-sm, 48px (website) / 36px (app). Label above, always visible. Help text in Ink Muted; error text in `#B8262A` with an icon. Focus: 2px `--fp-blue` outline, 2px offset (Dome Yellow on dark). Mark optional fields "(optional)".
+Hairline `rgba(31, 30, 30, 0.14)` border (`--input`), `rounded-lg` (8px), `h-9` (36px app) / `h-12` (48px website), subtle resting shadow. Label above, always visible (or `sr-only` with leading icon on compact auth cards). Help text in Ink Muted; error text in `#B8262A` with an icon. Focus: `border-ring` + `ring-2 ring-ring/25` (Dome Yellow on dark). Mark optional fields "(optional)".
 
 ### 9.4 Status chips
 
@@ -384,7 +384,7 @@ Pill, tint background, dark text, sentence case.
 
 ### 9.5 Tags (non-status labels)
 
-For categories such as source or intercompany entity: 1px `--fp-line` border, white background, `--fp-ink-muted` text, radius-sm, sentence case or the entity's own name. Tags are neutral so they never compete with status chips. Don't make them blue.
+For categories such as source or intercompany entity: soft tonal neutral fill (`rgba(31, 30, 30, 0.045)` in light mode, `rgba(255, 255, 255, 0.08)` in dark mode), no heavy border, `rounded-md` (6px), `text-foreground/75`, `font-medium`, sentence case or the entity's own name. Tonal tags stay calm inside dense tables and never compete with status chips. Don't make them blue.
 
 ### 9.6 Alerts
 
@@ -431,18 +431,18 @@ Same tokens as the website. What changes:
 - Counts: `--fp-on-dark-muted`, tabular. Attention counts (items needing action): Dome Yellow pill with ink text.
 
 **Canvas and header**
-- Canvas `--fp-surface-alt`; panels white with 1px `--fp-line` border, no shadow.
-- Page title in Josefin Sans; description in Ink Muted.
+- Canvas `--fp-surface-alt`; panels white (`rounded-xl`) with 1px hairline `--fp-line` border and `--fp-shadow-1`.
+- Page title in `Poppins` (`font-semibold`, `tracking-[-0.02em]`); description in Ink Muted.
 - Freshness note ("Last updated … 13 days ago by …") as plain `app-meta` text with an icon, no pill background.
-- Actions right-aligned: neutral secondary, then one blue primary.
+- Actions right-aligned: neutral secondary (white with hairline border and subtle shadow), then one `--fp-blue` primary.
 
 ### 10.2 Stat cards
 
-- White panel, 1px border, 20px padding.
-- Label in `app-label` Ink Muted with a 8px status dot in the matching chip text color.
-- Figure in `app-stat`, Ink. Don't color the figure.
+- White panel (`rounded-xl`), 1px hairline border, `--fp-shadow-1`, 20px padding (`p-5`).
+- Label in `app-label` Ink Muted (`font-medium`) with an 8px status dot in the matching chip text color.
+- Figure in `app-stat` (`font-semibold`, `tracking-[-0.025em]`, tabular), Ink. Don't color the figure.
 - Supporting line in `app-meta` Ink Muted. Color it only when it signals action (e.g. `#8A6100` for "Status blank; backfill").
-- A card that filters the table on click shows its active state with a `--fp-blue-50` background and its full 1px border in `--fp-blue`, not a top stripe.
+- A card that filters the table on click lifts gently on hover and shows its active state with a `--fp-blue-50` background, `border-primary/60`, and `ring-1 ring-primary/20`, not a top stripe.
 
 ### 10.3 Client lifecycle and engagement statuses
 
@@ -460,13 +460,13 @@ Red is never a client category. It's reserved for problems such as failed syncs,
 
 ### 10.4 Data tables
 
-- Row height 48px default (two-line rows), 36px compact.
-- Header: `--fp-surface-alt` background, `app-label`, Ink Muted, sentence case, sticky.
+- Row height 48px+ default (`py-3.5` two-line rows), 36px compact.
+- Header: `#FAFAFA` (`--head`) background, `border-y` hairline `--fp-line`, `font-medium` `12px`, Ink Muted, sentence case.
 - Primary column (registered name): Ink, 600 weight. Secondary line in `app-meta` Ink Muted.
 - Left-align text, right-align numbers, tabular figures.
-- Hover `--fp-surface-alt`; selected `--fp-blue-50` fill with a checked checkbox. No edge stripe.
+- Hover `--lift` (`#F3F3F1`); selected `--fp-blue-50` fill. No edge stripe.
 - Row dividers 1px `--fp-line-soft`; no zebra striping.
-- Table title count ("Clients 1,470"): Ink Muted, not blue.
+- Table title count ("Clients" + muted pill `1,470`): Ink Muted on `--muted`, formatted with locale separators.
 - Empty cells: an en dash in `--fp-ink-subtle`.
 - Dates `13 Nov 2026`; relative time allowed with the exact date on hover.
 - Staleness ("15 mo ago", "Never"): Ink by default; `#8A6100` only past a defined threshold, so the color means something.
@@ -492,6 +492,16 @@ Python or desktop tools load colors from `tokens.json` (§13.2) rather than hard
 ### 10.9 Client portal
 
 Website typography at a 16px base, app buttons (blue primary). Each engagement shows the faceted progress dome, one current status, and one "what we need from you" action at the top.
+
+### 10.10 Auth / Sign-in
+
+Internal sign-in uses a centered single-card layout over an atmospheric Dome-Blue sky gradient (`#8CCCE8` → `#CBE9F6` → `#FFFFFF`; dark mode `#14303D` → `#141313`) with soft radial blooms and subtle concentric orbital rings behind the card.
+- Top-left brand lockup: FilePino dome icon badge + `FilePino`.
+- Center card: `rounded-3xl`, frosted top-to-bottom `--fp-blue-50` → white gradient, translucent white border, soft layered shadow, and a floating `size-12` dome icon badge at the top.
+- Copy: `Sign in` and `Client Directory` only — no marketing bullets or extra filler text.
+- Inputs: soft tonal fill (`rgba(31, 30, 30, 0.045)`), leading `Mail` / `Lock` icons, smooth transition to white with `--fp-blue` focus ring.
+- Primary CTA: Wordmark Charcoal gradient (`#2E2D2D` → `#1F1E1E`) with subtle inner highlight (or `--fp-blue` gradient in dark mode).
+- Motion: minimal staggered entrance (`.fp-enter`, `.fp-enter-delay`, `.fp-orbit`, `.fp-fade-in`) under 450ms, disabled when `prefers-reduced-motion` is active.
 
 ---
 
@@ -556,10 +566,10 @@ Assured, warm, plain. Write like a senior consultant explaining things to a smar
   --fp-ink: #1F1E1E;
   --fp-ink-muted: #5E5D5C;
   --fp-ink-subtle: #8C8B89;
-  --fp-line: #DEDDDB;
-  --fp-line-soft: #EEEDEB;
+  --fp-line: rgba(31, 30, 30, 0.09);
+  --fp-line-soft: rgba(31, 30, 30, 0.055);
   --fp-surface: #FFFFFF;
-  --fp-surface-alt: #F6F6F5;
+  --fp-surface-alt: #F7F7F6;
   --fp-dark: #242323;
   --fp-dark-raised: #2E2D2D;
   --fp-on-dark-muted: #A8A7A5;
@@ -576,8 +586,8 @@ Assured, warm, plain. Write like a senior consultant explaining things to a smar
   --fp-info: var(--fp-blue);
 
   /* Type */
-  --fp-font-display: "Josefin Sans", "Century Gothic", "Avenir Next", sans-serif;
-  --fp-font-text: "Open Sans", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --fp-font-display: "Poppins", "Segoe UI", Roboto, sans-serif;
+  --fp-font-text: "Poppins", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --fp-font-mono: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
 
   /* Space */
@@ -587,11 +597,12 @@ Assured, warm, plain. Write like a senior consultant explaining things to a smar
   --fp-space-10: 128px;
 
   /* Shape */
-  --fp-radius-sm: 4px;
+  --fp-radius-sm: 6px;
   --fp-radius-md: 8px;
+  --fp-radius-lg: 12px;
   --fp-radius-pill: 999px;
-  --fp-shadow-1: 0 1px 2px rgba(31, 30, 30, .06);
-  --fp-shadow-2: 0 8px 24px rgba(31, 30, 30, .12);
+  --fp-shadow-1: 0 1px 2px rgba(31, 30, 30, .04), 0 1px 1px rgba(31, 30, 30, .02);
+  --fp-shadow-2: 0 8px 24px rgba(31, 30, 30, .10);
 
   /* Layout */
   --fp-container: 1200px;
@@ -749,27 +760,28 @@ module.exports = {
 
 ---
 
-## 16. Migration: client directory (current build)
+## 16. Client Directory (v2.1 implemented state)
 
-Changes to bring the existing client directory in line with v2, in order of visual impact:
+Summary of the v2.0/v2.1 migration applied to the Client Directory:
 
-| Element | Now | Change to |
+| Element | Previous (v1) | Current (v2.1) |
 |---|---|---|
 | Sidebar background | Royal/navy blue | `--fp-dark` `#242323` |
-| Sidebar active item | Lighter blue fill + yellow left bar | `--fp-dark-raised` fill and 600-weight text only; remove the bar |
+| Sidebar active item | Lighter blue fill + yellow left bar | `--fp-dark-raised` fill and 600-weight white text; bar removed |
 | Sidebar logo | Dome on blue | Dome on charcoal, white wordmark |
-| "Add client" button | Purple-leaning blue | `--fp-blue` `#0E6A96`, hover `#0A4A69` |
-| "Export CSV" button | Grey fill | White with 1px `--fp-line` border (keep neutral) |
-| "Clients 1470" count | Blue | `--fp-ink-muted`, formatted "1,470" |
-| Gmail stage bars | Dark blue | Dome Blue `#188EC2` completed, `--fp-line` remaining |
-| "Master list" source tag | Blue tint + blue text | Neutral tag (§9.5) |
-| Intercompany tags | Grey caps | Neutral tag, entity name as written |
-| "New" chip | Blue | Keep blue, use `--fp-blue-50` / `--fp-blue-dark` |
-| "Last checked" values | Amber on every row | Ink by default; `--fp-warning` only past a threshold |
-| Warning triangles | Amber | Keep `--fp-warning`; make sure each has a tooltip explaining the issue |
-| Stat card figures | Black | Keep Ink; status dots use chip text colors |
+| Typography | Source Sans 3 / Josefin Sans | `Poppins` across headings and UI; `Source Code Pro` for IDs |
+| Borders & cards | Solid `#DEDDDB` outlines | Hairline alpha `--fp-line` (`rgba(31,30,30,0.09)`), `rounded-xl`, `--fp-shadow-1` |
+| "Add client" button | Purple-leaning blue | `--fp-blue` `#0E6A96`, hover `--fp-blue-dark` `#0A4A69`, `rounded-lg` |
+| "Export CSV" button | Grey fill | White with hairline border and subtle shadow, `rounded-lg` |
+| "Clients 1470" count | Blue | Muted pill badge (`--muted` / `--fp-ink-muted`), formatted "1,470" |
+| Gmail stage bars | Dark blue | Dome Blue `#188EC2` completed, `--fp-line` remaining (4px tall, 2px gaps) |
+| Source & Intercompany tags | Blue tint / grey caps | Soft tonal neutral fill (`rgba(31,30,30,0.045)`), `rounded-md`, no border |
+| "New" chip | Blue | `--fp-blue-50` / `--fp-blue-dark` |
+| "Last checked" values | Amber on every row | Neutral by default; `--fp-warning` only past 90-day threshold |
+| Warning triangles | Amber | `--fp-warning` with explanatory tooltip |
+| Stat card figures | Black | Ink `font-semibold tracking-[-0.025em]`; status dots match chip colors |
 | Freshness note | Grey pill | Plain `app-meta` text with icon |
-| Search field focus | Blue | `--fp-blue` 2px outline |
+| Login page | Split charcoal marketing layout | Centered frosted card over atmospheric Dome-Blue sky backdrop with orbital arcs and minimal entrance motion |
 
 Find-and-replace starting points for the codebase:
 

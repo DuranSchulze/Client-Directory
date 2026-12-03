@@ -284,7 +284,7 @@ html[data-sidebar-ready] .sb-label { transition: opacity 0.15s ease 0.05s; }
   .scrape-sweep { background-image: none; background-color: var(--primary); }
 }
 
-/* Minimal entrance animations for auth views; disabled under prefers-reduced-motion below. */
+/* Minimal entrance & ambient animations for auth views; disabled under prefers-reduced-motion below. */
 .fp-enter {
   animation: fp-enter 380ms var(--fp-ease) both;
 }
@@ -297,9 +297,19 @@ html[data-sidebar-ready] .sb-label { transition: opacity 0.15s ease 0.05s; }
 .fp-orbit {
   animation: fp-orbit 900ms var(--fp-ease) both;
 }
+.fp-orbit-spin {
+  transform-origin: 400px 400px;
+  animation: fp-spin 120s linear infinite;
+}
+.fp-bg-breathe {
+  animation: fp-breathe 14s ease-in-out infinite alternate;
+}
+.fp-bg-breathe-slow {
+  animation: fp-breathe-alt 18s ease-in-out infinite alternate;
+}
 @keyframes fp-enter {
-  from { opacity: 0; transform: translateY(10px) scale(0.985); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @keyframes fp-fade-in {
   from { opacity: 0; transform: translateY(-4px); }
@@ -308,6 +318,18 @@ html[data-sidebar-ready] .sb-label { transition: opacity 0.15s ease 0.05s; }
 @keyframes fp-orbit {
   from { opacity: 0; transform: scale(0.96); }
   to { opacity: 1; transform: scale(1); }
+}
+@keyframes fp-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes fp-breathe {
+  from { opacity: 0.78; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 1; transform: translate3d(14px, -10px, 0) scale(1.045); }
+}
+@keyframes fp-breathe-alt {
+  from { opacity: 0.7; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0.95; transform: translate3d(-16px, 8px, 0) scale(1.05); }
 }
 
 @media (prefers-reduced-motion: reduce) {

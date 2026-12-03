@@ -50,21 +50,21 @@ export function LoginForm() {
 
   return (
     <form onSubmit={submit} className="flex flex-col gap-3.5" noValidate>
-      <div className="relative">
+      <div className="group/field relative transition-transform duration-200 focus-within:-translate-y-px">
         <label htmlFor="email" className="sr-only">Email</label>
-        <Mail aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-(--fp-ink-subtle)" />
         <input id="email" type="email" autoComplete="username" autoFocus required value={email} placeholder="Email"
-          className="h-11 w-full rounded-xl border border-transparent bg-black/[0.045] pr-3.5 pl-10 text-sm text-foreground transition-all outline-none placeholder:text-(--fp-ink-subtle) hover:bg-black/[0.06] focus:border-primary/40 focus:bg-white focus:ring-3 focus:ring-primary/15 aria-invalid:border-destructive/60 aria-invalid:bg-(--fp-red-50)/40 aria-invalid:ring-3 aria-invalid:ring-destructive/15 dark:bg-white/[0.07] dark:hover:bg-white/[0.09] dark:focus:bg-[#1A1919]"
+          className="peer h-11 w-full rounded-xl border border-transparent bg-black/[0.045] pr-3.5 pl-10 text-sm text-foreground transition-all duration-200 outline-none placeholder:text-(--fp-ink-subtle) hover:bg-black/[0.06] focus:border-primary/40 focus:bg-white focus:shadow-[0_4px_14px_rgba(14,106,150,0.08)] focus:ring-3 focus:ring-primary/15 aria-invalid:border-destructive/60 aria-invalid:bg-(--fp-red-50)/40 aria-invalid:ring-3 aria-invalid:ring-destructive/15 dark:bg-white/[0.07] dark:hover:bg-white/[0.09] dark:focus:bg-[#1A1919]"
           onChange={(e) => setEmail(e.target.value)} aria-invalid={!!error || undefined} />
+        <Mail aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-(--fp-ink-subtle) transition-all duration-200 peer-focus:scale-110 peer-focus:text-primary" />
       </div>
-      <div className="relative">
+      <div className="group/field relative transition-transform duration-200 focus-within:-translate-y-px">
         <label htmlFor="password" className="sr-only">Password</label>
-        <Lock aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-(--fp-ink-subtle)" />
         <input id="password" type={show ? "text" : "password"} autoComplete="current-password" required value={password} placeholder="Password"
-          className="h-11 w-full rounded-xl border border-transparent bg-black/[0.045] pr-11 pl-10 text-sm text-foreground transition-all outline-none placeholder:text-(--fp-ink-subtle) hover:bg-black/[0.06] focus:border-primary/40 focus:bg-white focus:ring-3 focus:ring-primary/15 aria-invalid:border-destructive/60 aria-invalid:bg-(--fp-red-50)/40 aria-invalid:ring-3 aria-invalid:ring-destructive/15 dark:bg-white/[0.07] dark:hover:bg-white/[0.09] dark:focus:bg-[#1A1919]"
+          className="peer h-11 w-full rounded-xl border border-transparent bg-black/[0.045] pr-11 pl-10 text-sm text-foreground transition-all duration-200 outline-none placeholder:text-(--fp-ink-subtle) hover:bg-black/[0.06] focus:border-primary/40 focus:bg-white focus:shadow-[0_4px_14px_rgba(14,106,150,0.08)] focus:ring-3 focus:ring-primary/15 aria-invalid:border-destructive/60 aria-invalid:bg-(--fp-red-50)/40 aria-invalid:ring-3 aria-invalid:ring-destructive/15 dark:bg-white/[0.07] dark:hover:bg-white/[0.09] dark:focus:bg-[#1A1919]"
           onChange={(e) => setPassword(e.target.value)} aria-invalid={!!error || undefined} />
+        <Lock aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-(--fp-ink-subtle) transition-all duration-200 peer-focus:scale-110 peer-focus:text-primary" />
         <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide password" : "Show password"} aria-pressed={show}
-          className="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-black/[0.05] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30 dark:hover:bg-white/[0.08]">
+          className="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground outline-none transition-all duration-150 hover:bg-black/[0.05] hover:text-foreground active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/30 dark:hover:bg-white/[0.08]">
           {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
         </button>
       </div>
@@ -74,7 +74,7 @@ export function LoginForm() {
         </p>
       )}
       <Button type="submit" size="lg"
-        className="mt-2 h-11 w-full rounded-xl bg-gradient-to-b from-[#2E2D2D] to-[#1F1E1E] font-medium text-white shadow-[0_6px_16px_rgba(31,30,30,0.22),inset_0_1px_0_rgba(255,255,255,0.12)] hover:from-[#3D3C3C] hover:to-[#242323] dark:from-[#5AB3E0] dark:to-[#188EC2] dark:text-[#141313] dark:hover:from-[#8CCBEB] dark:hover:to-[#5AB3E0]"
+        className="mt-2 h-11 w-full rounded-xl bg-gradient-to-b from-[#2E2D2D] to-[#1F1E1E] font-medium text-white shadow-[0_6px_16px_rgba(31,30,30,0.22),inset_0_1px_0_rgba(255,255,255,0.12)] transition-all duration-200 hover:-translate-y-px hover:from-[#3D3C3C] hover:to-[#242323] hover:shadow-[0_8px_20px_rgba(31,30,30,0.26),inset_0_1px_0_rgba(255,255,255,0.14)] active:translate-y-0 dark:from-[#5AB3E0] dark:to-[#188EC2] dark:text-[#141313] dark:hover:from-[#8CCBEB] dark:hover:to-[#5AB3E0]"
         disabled={pending || !email || !password}>
         {pending && <Loader2 aria-hidden className="size-4 animate-spin" />}
         {pending ? "Signing in…" : "Sign in"}
