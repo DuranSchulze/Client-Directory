@@ -45,8 +45,8 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
           <div className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-black/[0.05] bg-white shadow-[0_6px_20px_rgba(14,106,150,0.12),0_1px_3px_rgba(31,30,30,0.06)] dark:border-white/10 dark:bg-[#2E2D2D]">
             <Image src={domeImg} alt="FilePino" width={36} height={24} unoptimized priority />
           </div>
-          <h1 className="font-heading text-[1.375rem] font-semibold tracking-[-0.02em] text-foreground">Sign in</h1>
-          <p className="mt-1 text-xs font-medium text-muted-foreground">Client Directory</p>
+          <h1 className="font-heading text-2xl font-semibold tracking-[-0.025em] text-foreground">Client Directory</h1>
+          <p className="mt-1 text-xs font-medium text-muted-foreground">Sign in to continue</p>
         </div>
         <Suspense fallback={null}><LoginForm /></Suspense>
       </section>

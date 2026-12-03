@@ -7,6 +7,8 @@ import {
   ArrowDownUp,
   ArrowRight,
   ArrowUpRight,
+  Calendar,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Layers,
@@ -57,6 +59,10 @@ export const split = (t: Pick<TimelineItem, "snippet">) => {
 
 // Stored email text keeps CRLF, trailing spaces and long blank runs from signatures; tidy for reading.
 export const tidy = (s: string) => s.replace(/\r\n?/g, "\n").replace(/[ \t\u00a0]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+
+// Strip inline cid image placeholders and raw angle-bracket URLs from compact previews.
+const cleanPreview = (s: string) =>
+  s.replace(/\[cid:[^\]]+\](?:<[^>]+>)?/gi, "").replace(/<https?:\/\/[^>]+>/gi, "").replace(/\s{2,}/g, " ").trim();
 
 // Quoted history or a legal footer starts at one of these lines; everything from there folds away.
 const QUOTE = /^(?:From: .+|On .+wrote:|-{2,} ?Original Message ?-{2,}|_{8,}|This (?:e-?mail|message)\b.{0,120}\b(?:confidential|intended)\b.*|CONFIDENTIAL\w*\b.*)$/im;
@@ -218,9 +224,32 @@ function OriginLine({ item }: { item: TimelineItem }) {
   );
 }
 
+function DateBadge({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <span className={cn("inline-flex shrink-0 items-center gap-1 rounded-md bg-(--fp-blue-50) px-2 py-0.5 text-xs font-semibold text-(--fp-blue-dark) tabular-nums", className)}>
+      <Calendar aria-hidden className="size-3 opacity-75" />
+      {children}
+    </span>
+  );
+}
+
+function DateSectionHeader({ label, countText }: { label: string; countText: string }) {
+  return (
+    <div className="mb-2.5 flex items-center gap-2.5 px-0.5">
+      <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[-0.01em] text-foreground">
+        <Calendar aria-hidden className="size-3.5 text-primary" />
+        {label}
+      </span>
+      <span aria-hidden className="h-px flex-1 bg-border" />
+      <span className="text-[11px] font-medium text-muted-foreground tabular-nums">{countText}</span>
+    </div>
+  );
+}
+
 function MailboxFooter({ item }: { item: TimelineItem }) {
   const ev = EVENT[item.stage] ?? { label: item.stage, tone: "neutral" as PillTone };
   const boxes = mailboxesOf(item);
+  const mailboxLabel = boxes.length > 1 ? `${boxes[0]} +${boxes.length - 1}` : boxes[0];
   return (
     <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground">
       <Pill tone={ev.tone}>{ev.label}</Pill>
@@ -228,11 +257,10 @@ function MailboxFooter({ item }: { item: TimelineItem }) {
         <span key={j} className="font-semibold text-foreground tabular-nums">{money(m)}</span>
       ))}
       {item.department && <span className="font-medium text-foreground/80">{item.department}</span>}
-      {boxes.length > 0 && (
-        <span className="min-w-0 [overflow-wrap:anywhere]">
+      {mailboxLabel && (
+        <span className="min-w-0 truncate" title={boxes.join(", ")}>
           {item.department ? "· " : ""}
-          <span className="text-muted-foreground/80">{boxes.length > 1 ? "Mailboxes:" : "Mailbox:"}</span>{" "}
-          {boxes.join(", ")}
+          {mailboxLabel}
         </span>
       )}
     </div>
@@ -522,6 +550,7 @@ function SingleMessageCard({
 }) {
   const { subject, body } = split(t);
   const displaySubj = t.subject || subject;
+  const preview = cleanPreview(body);
   const dir = resolveDirection(t);
   return (
     <button
@@ -529,29 +558,27 @@ function SingleMessageCard({
       onClick={onOpen}
       aria-haspopup="dialog"
       className={cn(
-        cardClassName && "border border-edge",
-        "block w-full rounded-2xl px-4 py-3 text-left outline-none transition-[background-color,transform] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+        cardClassName && "border border-border shadow-(--fp-shadow-1)",
+        "block w-full rounded-xl px-4 py-3 text-left outline-none transition-all hover:border-foreground/15 hover:bg-lift focus-visible:ring-2 focus-visible:ring-ring/30",
         dir === "out"
-          ? "bg-[color-mix(in_srgb,var(--primary)_7%,var(--card))] hover:bg-[color-mix(in_srgb,var(--primary)_12%,var(--card))]"
+          ? "bg-[color-mix(in_srgb,var(--primary)_4%,var(--card))]"
           : (cardClassName ?? "bg-sunk hover:bg-lift dark:bg-accent/60 dark:hover:bg-accent"),
       )}
     >
-      <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0 flex-1">
           <OriginLine item={t} />
         </div>
-        <span className="shrink-0 text-xs font-medium text-muted-foreground tabular-nums">
-          {shortDateTime(t.date)}
-        </span>
+        <DateBadge>{shortDateTime(t.date)}</DateBadge>
       </div>
       {displaySubj && (
-        <p className={cn("text-[13px] font-semibold break-words", (dir || t.from || t.to) && "mt-1.5")}>
+        <p className={cn("text-[13.5px] font-semibold break-words text-foreground", (dir || t.from || t.to) && "mt-2")}>
           {displaySubj}
         </p>
       )}
-      {body && (
-        <p className={cn("line-clamp-2 text-[13px] break-words", displaySubj ? "mt-0.5 text-muted-foreground" : "mt-1 text-foreground")}>
-          {body}
+      {preview && (
+        <p className={cn("line-clamp-1 text-xs break-words", displaySubj ? "mt-0.5 text-muted-foreground" : "mt-1.5 text-foreground")}>
+          {preview}
         </p>
       )}
       <MailboxFooter item={t} />
@@ -568,6 +595,7 @@ function ThreadGroupCard({
   cardClassName?: string;
   onOpenMessage: (t: TimelineItem) => void;
 }) {
+  const [expanded, setExpanded] = useState(false);
   const [showAllTurns, setShowAllTurns] = useState(false);
   if (thread.items.length === 1) {
     return (
@@ -582,67 +610,91 @@ function ThreadGroupCard({
   const firstDay = shortDay(thread.items[0]?.date ?? null);
   const lastDay = shortDay(thread.latest.date);
   const spanLabel = firstDay === lastDay ? firstDay : `${firstDay} – ${lastDay}`;
-  const hiddenCount = thread.items.length > 3 && !showAllTurns ? thread.items.length - 3 : 0;
+  const latestEv = EVENT[thread.latest.stage] ?? { label: thread.latest.stage, tone: "neutral" as PillTone };
+  const latestPreview = cleanPreview(split(thread.latest).body);
+  const latestSender = summarizeSender(thread.latest.from);
+  const hiddenCount = thread.items.length > 4 && !showAllTurns ? thread.items.length - 4 : 0;
   const visibleTurns = hiddenCount > 0
-    ? [thread.items[0], ...thread.items.slice(-2)]
+    ? [thread.items[0], ...thread.items.slice(-3)]
     : thread.items;
 
   return (
-    <div className={cn("rounded-2xl p-3.5 sm:p-4", cardClassName ? "border border-edge bg-card" : "bg-sunk dark:bg-accent/40")}>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-1 px-0.5">
-        <h4 className="min-w-0 text-[13.5px] font-semibold leading-snug break-words text-foreground">
-          {thread.subject}
-        </h4>
-        <span className="shrink-0 text-xs font-medium text-muted-foreground tabular-nums">
-          {thread.items.length} messages · {spanLabel}
-        </span>
-      </div>
-      <ol className="mt-2.5 flex flex-col gap-1.5">
-        {visibleTurns.map((msg, idx) => {
-          const { body } = split(msg);
-          const dir = resolveDirection(msg);
-          const showHiddenBannerAfterFirst = hiddenCount > 0 && idx === 0;
-          return (
-            <li key={`${msg.raw_item_id}-${idx}`} className="flex flex-col gap-1.5">
-              <button
-                type="button"
-                onClick={() => onOpenMessage(msg)}
-                aria-haspopup="dialog"
-                className={cn(
-                  "block w-full rounded-xl px-3 py-2.5 text-left outline-none transition-[background-color,transform] hover:-translate-y-px active:translate-y-0 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none motion-reduce:hover:translate-y-0",
-                  dir === "out"
-                    ? (cardClassName
-                      ? "bg-[color-mix(in_srgb,var(--primary)_8%,var(--sunk))] hover:bg-[color-mix(in_srgb,var(--primary)_14%,var(--sunk))]"
-                      : "bg-[color-mix(in_srgb,var(--primary)_8%,var(--card))] hover:bg-[color-mix(in_srgb,var(--primary)_14%,var(--card))]")
-                    : (cardClassName ? "bg-sunk hover:bg-lift" : "bg-card hover:bg-lift"),
-                )}
-              >
-                <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
-                  <div className="min-w-0 flex-1">
-                    <OriginLine item={msg} />
-                  </div>
-                  <span className="shrink-0 text-[11px] font-medium text-muted-foreground tabular-nums">
-                    {shortDateTime(msg.date)}
-                  </span>
-                </div>
-                {body && <p className="mt-1 line-clamp-2 text-[12.5px] text-muted-foreground break-words">{body}</p>}
-                <MailboxFooter item={msg} />
-              </button>
-              {showHiddenBannerAfterFirst && (
-                <Button
+    <div className={cn("overflow-hidden rounded-xl transition-colors", cardClassName ? "border border-border bg-card shadow-(--fp-shadow-1)" : "bg-sunk dark:bg-accent/40")}>
+      <button
+        type="button"
+        aria-expanded={expanded}
+        onClick={() => setExpanded((v) => !v)}
+        className="flex w-full items-start gap-3 px-4 py-3 text-left outline-none transition-colors hover:bg-lift focus-visible:ring-2 focus-visible:ring-ring/30"
+      >
+        <div className="min-w-0 flex-1">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <DateBadge>{spanLabel}</DateBadge>
+            <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground tabular-nums">
+              <Pill tone={latestEv.tone} className="px-2 py-0 text-[11px]">{latestEv.label}</Pill>
+              <span className="rounded-md bg-muted px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+                {thread.items.length} msgs
+              </span>
+            </span>
+          </div>
+          <h4 className="mt-2 min-w-0 text-[13.5px] font-semibold leading-snug break-words text-foreground">
+            {thread.subject}
+          </h4>
+          {!expanded && latestPreview && (
+            <p className="mt-1 line-clamp-1 text-xs text-muted-foreground">
+              {latestSender ? <span className="font-medium text-foreground/80">{latestSender.label}: </span> : null}
+              {latestPreview}
+            </p>
+          )}
+        </div>
+        <ChevronDown aria-hidden className={cn("mt-1 size-4 shrink-0 text-muted-foreground transition-transform duration-200", expanded && "rotate-180")} />
+      </button>
+
+      {expanded && (
+        <ol className="flex flex-col gap-1.5 border-t border-(--fp-line-soft) bg-sunk/60 p-2.5 sm:p-3">
+          {visibleTurns.map((msg, idx) => {
+            const preview = cleanPreview(split(msg).body);
+            const dir = resolveDirection(msg);
+            const showHiddenBannerAfterFirst = hiddenCount > 0 && idx === 0;
+            return (
+              <li key={`${msg.raw_item_id}-${idx}`} className="flex flex-col gap-1.5">
+                <button
                   type="button"
-                  variant="ghost"
-                  size="xs"
-                  onClick={() => setShowAllTurns(true)}
-                  className="self-start text-xs text-muted-foreground hover:text-foreground"
+                  onClick={() => onOpenMessage(msg)}
+                  aria-haspopup="dialog"
+                  className={cn(
+                    "block w-full rounded-lg border border-border/70 px-3 py-2.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/30",
+                    dir === "out"
+                      ? "bg-[color-mix(in_srgb,var(--primary)_6%,var(--card))] hover:bg-[color-mix(in_srgb,var(--primary)_11%,var(--card))]"
+                      : "bg-card hover:bg-lift",
+                  )}
                 >
-                  Show {hiddenCount} earlier {hiddenCount === 1 ? "message" : "messages"} in thread
-                </Button>
-              )}
-            </li>
-          );
-        })}
-      </ol>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <OriginLine item={msg} />
+                    </div>
+                    <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 text-[11px] font-semibold text-foreground tabular-nums">
+                      {shortDateTime(msg.date)}
+                    </span>
+                  </div>
+                  {preview && <p className="mt-1 line-clamp-2 text-xs text-muted-foreground break-words">{preview}</p>}
+                  <MailboxFooter item={msg} />
+                </button>
+                {showHiddenBannerAfterFirst && (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="xs"
+                    onClick={() => setShowAllTurns(true)}
+                    className="self-start text-xs text-muted-foreground hover:text-foreground"
+                  >
+                    Show {hiddenCount} earlier {hiddenCount === 1 ? "message" : "messages"} in thread
+                  </Button>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      )}
     </div>
   );
 }
@@ -722,6 +774,14 @@ export function Conversations({
     const g = monthGroups[monthGroups.length - 1];
     if (g?.label === label) g.rows.push(t);
     else monthGroups.push({ label, rows: [t] });
+  }
+
+  const threadMonthGroups: { label: string; threads: ConversationThread[] }[] = [];
+  for (const th of pagedThreads) {
+    const label = month(th.latest.date);
+    const g = threadMonthGroups[threadMonthGroups.length - 1];
+    if (g?.label === label) g.threads.push(th);
+    else threadMonthGroups.push({ label, threads: [th] });
   }
 
   const openMessage = (t: TimelineItem) => {
@@ -872,14 +932,21 @@ export function Conversations({
         </div>
       ) : mode === "threads" ? (
         <>
-          <div className="flex flex-col gap-2.5">
-            {pagedThreads.map((th) => (
-              <ThreadGroupCard
-                key={th.key}
-                thread={th}
-                cardClassName={cardClassName}
-                onOpenMessage={openMessage}
-              />
+          <div className="flex flex-col gap-5">
+            {threadMonthGroups.map((g) => (
+              <section key={g.label}>
+                <DateSectionHeader label={g.label} countText={`${g.threads.length} ${g.threads.length === 1 ? "thread" : "threads"}`} />
+                <div className="flex flex-col gap-2">
+                  {g.threads.map((th) => (
+                    <ThreadGroupCard
+                      key={th.key}
+                      thread={th}
+                      cardClassName={cardClassName}
+                      onOpenMessage={openMessage}
+                    />
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
           {shown < visibleThreads.length && (
@@ -890,26 +957,26 @@ export function Conversations({
         </>
       ) : (
         <>
-          {monthGroups.map((g) => (
-            <section key={g.label} className="mb-4">
-              <h4 className="mb-1.5 px-1 text-[13px] font-semibold text-muted-foreground">
-                {g.label}
-              </h4>
-              <ol className="flex flex-col gap-2">
-                {g.rows.map((t, i) => (
-                  <li key={`${t.raw_item_id}-${i}`}>
-                    <SingleMessageCard
-                      t={t}
-                      cardClassName={cardClassName}
-                      onOpen={() => openMessage(t)}
-                    />
-                  </li>
-                ))}
-              </ol>
-            </section>
-          ))}
+          <div className="flex flex-col gap-5">
+            {monthGroups.map((g) => (
+              <section key={g.label}>
+                <DateSectionHeader label={g.label} countText={`${g.rows.length} ${g.rows.length === 1 ? "message" : "messages"}`} />
+                <ol className="flex flex-col gap-2">
+                  {g.rows.map((t, i) => (
+                    <li key={`${t.raw_item_id}-${i}`}>
+                      <SingleMessageCard
+                        t={t}
+                        cardClassName={cardClassName}
+                        onOpen={() => openMessage(t)}
+                      />
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            ))}
+          </div>
           {shown < orderedMessages.length && (
-            <Button variant="secondary" size="sm" onClick={() => setShown((n) => n + PAGE)}>
+            <Button variant="secondary" size="sm" className="mt-3" onClick={() => setShown((n) => n + PAGE)}>
               Show older ({orderedMessages.length - shown})
             </Button>
           )}

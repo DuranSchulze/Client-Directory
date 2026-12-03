@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Inbox, Lock, TriangleAlert } from "lucide-react";
+import { Calendar, Inbox, Lock, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Pill, STAGE_LABEL, type PillTone } from "@/components/shared/pills";
@@ -25,6 +25,7 @@ const VIEWS = [
   { id: "conversations", label: "Conversations" },
   { id: "payments", label: "Payments" },
   { id: "stages", label: "Stages" },
+  { id: "checks", label: "Needs check" },
 ] as const;
 type View = (typeof VIEWS)[number]["id"];
 
@@ -38,22 +39,36 @@ export function ActivityTab({ activity: a }: { activity: Activity }) {
   const confirmedTotals = paymentTotals(a.payments.filter(isConfirmedPayment));
   const invoicedTotals = currencyTotals(a.amounts.filter((x) => x.stage === "invoiced"));
   const hasUnconfirmed = a.payments.some((p) => !isConfirmedPayment(p));
+  const checkCount = a.needsCheck.length;
+  const visibleViews = checkCount > 0 ? VIEWS : VIEWS.filter((v) => v.id !== "checks");
   return (
     <div>
-      <NeedsCheck list={a.needsCheck} />
-      <div role="tablist" aria-label="Activity views" className="mb-4 flex gap-1 rounded-full border border-edge bg-card p-1">
-        {VIEWS.map((v) => (
+      <div role="tablist" aria-label="Activity views" className="mb-4 flex gap-1 rounded-xl border border-border bg-card p-1 shadow-(--fp-shadow-1)">
+        {visibleViews.map((v) => (
           <button key={v.id} role="tab" type="button" aria-selected={view === v.id} onClick={() => setView(v.id)}
-            className={cn("flex-1 rounded-full px-3 py-1.5 text-[13px] font-semibold whitespace-nowrap outline-none transition-[background-color,transform] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring",
-              view === v.id ? "bg-accent text-foreground" : "text-muted-foreground hover:bg-lift/60 hover:text-foreground")}>{v.label}</button>
+            className={cn("inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/30",
+              view === v.id ? "bg-accent font-semibold text-foreground" : "text-muted-foreground hover:bg-lift/60 hover:text-foreground")}>
+            <span>{v.label}</span>
+            {v.id === "checks" && checkCount > 0 && (
+              <span className="rounded-full bg-(--fp-yellow-50) px-1.5 py-px text-[11px] font-semibold text-(--fp-warning) tabular-nums">
+                {checkCount}
+              </span>
+            )}
+          </button>
         ))}
       </div>
       {view === "conversations" && <>
         <dl className="mb-4 grid grid-cols-2 gap-4 rounded-xl border border-border bg-card p-4 text-sm shadow-(--fp-shadow-1) sm:grid-cols-4 sm:p-5">
-          <div><dt className="text-[13px] font-semibold text-muted-foreground">Stage</dt><dd className="mt-1">{a.summary.stage ? <Pill tone="brand">{STAGE_LABEL[a.summary.stage]}</Pill> : DASH}</dd></div>
-          <div><dt className="text-[13px] font-semibold text-muted-foreground">Messages</dt><dd className="mt-1 font-semibold tabular-nums">{a.summary.messages.toLocaleString()}</dd></div>
-          <div><dt className="text-[13px] font-semibold text-muted-foreground">First contact</dt><dd className="mt-1 tabular-nums">{day(a.summary.firstContact)}</dd></div>
-          <div><dt className="text-[13px] font-semibold text-muted-foreground">Last contact</dt><dd className="mt-1 tabular-nums">{day(a.summary.lastContact)}</dd></div>
+          <div><dt className="text-xs font-medium text-muted-foreground">Stage</dt><dd className="mt-1.5">{a.summary.stage ? <Pill tone="brand">{STAGE_LABEL[a.summary.stage]}</Pill> : DASH}</dd></div>
+          <div><dt className="text-xs font-medium text-muted-foreground">Messages</dt><dd className="mt-1.5 font-semibold tabular-nums">{a.summary.messages.toLocaleString()}</dd></div>
+          <div>
+            <dt className="flex items-center gap-1 text-xs font-medium text-muted-foreground"><Calendar aria-hidden className="size-3 text-primary" />First contact</dt>
+            <dd className="mt-1.5 inline-flex items-center rounded-md bg-(--fp-blue-50) px-2 py-0.5 text-xs font-semibold text-(--fp-blue-dark) tabular-nums">{day(a.summary.firstContact)}</dd>
+          </div>
+          <div>
+            <dt className="flex items-center gap-1 text-xs font-medium text-muted-foreground"><Calendar aria-hidden className="size-3 text-primary" />Last contact</dt>
+            <dd className="mt-1.5 inline-flex items-center rounded-md bg-(--fp-blue-50) px-2 py-0.5 text-xs font-semibold text-(--fp-blue-dark) tabular-nums">{day(a.summary.lastContact)}</dd>
+          </div>
         </dl>
         <Conversations items={a.timeline.items} truncated={a.timeline.truncated} cardClassName="bg-card hover:bg-lift" />
       </>}
@@ -142,16 +157,17 @@ export function ActivityTab({ activity: a }: { activity: Activity }) {
       </Section>
       </>}
       {view === "stages" && <StageTally items={a.timeline.items} current={a.stage} />}
+      {view === "checks" && <NeedsCheck list={a.needsCheck} />}
       <p className="mt-3 mb-0 flex items-center gap-2 px-1 text-xs text-muted-foreground"><Lock aria-hidden className="size-3.5 shrink-0" />Read-only. Includes conversations not yet reviewed in the Scraper.</p>
     </div>
   );
 }
 
 function NeedsCheck({ list }: { list: string[] }) {
-  const [all, setAll] = useState(false);
-  if (list.length === 0) return null;
+  const [all, setAll] = useState(true);
+  if (list.length === 0) return <p className="rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">No items need checking.</p>;
   const groups = groupChecks(list);
-  const shown = all ? groups : groups.slice(0, 4);
+  const shown = all ? groups : groups.slice(0, 6);
   return (
     <Section title="Needs check" action={<span className="text-xs font-semibold text-warning tabular-nums">{list.length} {list.length === 1 ? "item" : "items"}</span>}>
       <ul className="flex flex-col gap-1.5">

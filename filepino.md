@@ -498,7 +498,7 @@ Website typography at a 16px base, app buttons (blue primary). Each engagement s
 Internal sign-in uses a centered single-card layout over an atmospheric Dome-Blue sky gradient (`#8CCCE8` → `#CBE9F6` → `#FFFFFF`; dark mode `#14303D` → `#141313`) with soft radial blooms and subtle concentric orbital rings behind the card.
 - Top-left brand lockup: FilePino dome icon badge + `FilePino`.
 - Center card: `rounded-3xl`, frosted top-to-bottom `--fp-blue-50` → white gradient, translucent white border, soft layered shadow, and a floating `size-12` dome icon badge at the top.
-- Copy: `Sign in` and `Client Directory` only — no marketing bullets or extra filler text.
+- Copy: `Client Directory` heading and `Sign in to continue` subtitle — no marketing bullets or extra filler text.
 - Inputs: soft tonal fill (`rgba(31, 30, 30, 0.045)`), leading `Mail` / `Lock` icons, smooth transition to white with `--fp-blue` focus ring.
 - Primary CTA: Wordmark Charcoal gradient (`#2E2D2D` → `#1F1E1E`) with subtle inner highlight (or `--fp-blue` gradient in dark mode).
 - Motion: minimal staggered entrance (`.fp-enter`, `.fp-enter-delay`, `.fp-orbit`, `.fp-fade-in`) under 450ms, disabled when `prefers-reduced-motion` is active.
