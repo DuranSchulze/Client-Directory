@@ -16,8 +16,10 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
   }
   return (
     <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-background p-6">
-      {/* Subtle breathing Dome-Blue ambient glow */}
-      <div aria-hidden className="fp-bg-breathe pointer-events-none absolute top-1/2 left-1/2 h-[480px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(24,142,194,0.12)_0%,transparent_68%)] blur-3xl dark:bg-[radial-gradient(circle,rgba(24,142,194,0.18)_0%,transparent_68%)]" />
+      {/* Soft pulsing FilePino tricolor light blooms (Dome Blue, Dome Red, Dome Yellow) */}
+      <div aria-hidden className="fp-bg-breathe pointer-events-none absolute top-[18%] left-[38%] h-[420px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(24,142,194,0.34)_0%,transparent_66%)] blur-3xl dark:bg-[radial-gradient(circle,rgba(24,142,194,0.38)_0%,transparent_66%)]" />
+      <div aria-hidden className="fp-bg-breathe-slow pointer-events-none absolute top-[62%] left-[32%] h-[380px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(214,41,45,0.22)_0%,transparent_68%)] blur-3xl dark:bg-[radial-gradient(circle,rgba(214,41,45,0.28)_0%,transparent_68%)]" />
+      <div aria-hidden className="fp-bg-breathe-warm pointer-events-none absolute top-[54%] left-[66%] h-[400px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(251,212,49,0.28)_0%,transparent_68%)] blur-3xl dark:bg-[radial-gradient(circle,rgba(251,212,49,0.22)_0%,transparent_68%)]" />
 
       {/* Architectural structural guide lines */}
       <div aria-hidden className="pointer-events-none absolute inset-y-0 left-1/2 w-[min(100%-3rem,420px)] -translate-x-1/2 border-x border-border/80" />
@@ -51,9 +53,9 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
               </span>
               {/* Subtle FilePino tricolor facet bar */}
               <span aria-hidden className="flex items-center gap-[2px]">
-                <i className="h-1 w-2.5 rounded-[1px] bg-(--fp-red)" />
-                <i className="h-1 w-2.5 rounded-[1px] bg-(--fp-sky)" />
-                <i className="h-1 w-2.5 rounded-[1px] bg-(--fp-yellow)" />
+                <i className="fp-shard-1 h-1 w-2.5 rounded-[1px] bg-(--fp-red)" />
+                <i className="fp-shard-2 h-1 w-2.5 rounded-[1px] bg-(--fp-sky)" />
+                <i className="fp-shard-3 h-1 w-2.5 rounded-[1px] bg-(--fp-yellow)" />
               </span>
             </div>
             <h1 className="mt-2 font-heading text-[1.625rem] leading-tight font-semibold tracking-[-0.03em] text-foreground">
