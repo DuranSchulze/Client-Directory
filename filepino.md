@@ -495,13 +495,12 @@ Website typography at a 16px base, app buttons (blue primary). Each engagement s
 
 ### 10.10 Auth / Sign-in
 
-Internal sign-in uses a centered single-card layout over an atmospheric Dome-Blue sky gradient (`#8CCCE8` → `#CBE9F6` → `#FFFFFF`; dark mode `#14303D` → `#141313`) with soft radial blooms and subtle concentric orbital rings behind the card.
-- Top-left brand lockup: FilePino dome icon badge + `FilePino`.
-- Center card: `rounded-3xl`, frosted top-to-bottom `--fp-blue-50` → white gradient, translucent white border, soft layered shadow, and a floating `size-12` dome icon badge at the top.
-- Copy: `Client Directory` heading and `Sign in to continue` subtitle — no marketing bullets or extra filler text.
-- Inputs: soft tonal fill (`rgba(31, 30, 30, 0.045)`), leading `Mail` / `Lock` icons, smooth transition to white with `--fp-blue` focus ring.
-- Primary CTA: Wordmark Charcoal gradient (`#2E2D2D` → `#1F1E1E`) with subtle inner highlight (or `--fp-blue` gradient in dark mode).
-- Motion: minimal staggered entrance (`.fp-enter`, `.fp-enter-delay`, `.fp-orbit`, `.fp-fade-in`) under 450ms, disabled when `prefers-reduced-motion` is active.
+Internal sign-in uses an architectural CRM dossier gate over the neutral workspace canvas with structural guide hairlines and a subtle breathing Dome-Blue ambient glow:
+- Top bar: FilePino dome mark + `FilePino` on the left, minimal theme toggle on the right.
+- Centerpiece: crisp `rounded-xl` CRM workspace panel framed by corner registration ticks (`+`), left-aligned header (`FilePino` label, 3-shard tricolor FilePino bar, `Client Directory` `<h1>` heading, and warm welcome text) separated from the form by a hairline divider.
+- Form fields: clean `Email` and `Password` rows whose label highlights in `--fp-blue` on focus with a subtle lift and focus halo.
+- Primary CTA: full-width `--fp-blue` console button (`Sign in` left, gliding `ArrowRight` right).
+- Motion: minimal staggered entrance (`.fp-enter`, `.fp-enter-delay`, `.fp-bg-breathe`, `.fp-fade-in`), disabled when `prefers-reduced-motion` is active.
 
 ---
 
@@ -781,7 +780,7 @@ Summary of the v2.0/v2.1 migration applied to the Client Directory:
 | Warning triangles | Amber | `--fp-warning` with explanatory tooltip |
 | Stat card figures | Black | Ink `font-semibold tracking-[-0.025em]`; status dots match chip colors |
 | Freshness note | Grey pill | Plain `app-meta` text with icon |
-| Login page | Split charcoal marketing layout | Centered frosted card over atmospheric Dome-Blue sky backdrop with orbital arcs and minimal entrance motion |
+| Login page | Split charcoal marketing layout | Architectural CRM gate (`rounded-xl`, corner ticks, `FilePino` header + welcome text, clean `Email`/`Password` fields, structural guide lines, subtle breathing Dome-Blue glow) |
 
 Find-and-replace starting points for the codebase:
 

@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { CircleAlert, Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
+import { ArrowRight, CircleAlert, Eye, EyeOff, Loader2, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ApiError, request } from "@/lib/api/http";
 import type { AuthResponse } from "@/lib/api-types";
 import type { RouteKey } from "@/lib/routes";
 import { homeFor, routeFor } from "@/lib/access";
+import { toggleTheme, useTheme } from "@/lib/theme";
 
 // The pages under src/app/(app); anything else (auth pages, API paths, typos) falls back to home instead of a 404.
 const APP_PAGES = /^\/(?:clients|probity|needs-company|inquiries|suppliers|dept-emails|import|accounts)\/?$/;
@@ -22,6 +23,21 @@ export function safeNext(v: string | null, routes: RouteKey[]) {
     const need = routeFor(url.pathname);
     return need && routes.includes(need) ? url.href : home;
   } catch { return home; }
+}
+
+export function LoginThemeToggle() {
+  const theme = useTheme();
+  return (
+    <button
+      type="button"
+      onClick={toggleTheme}
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      className="flex size-8 items-center justify-center rounded-lg border border-border bg-card text-muted-foreground shadow-(--fp-shadow-1) outline-none transition-colors hover:bg-lift hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/30"
+    >
+      {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
+    </button>
+  );
 }
 
 export function LoginForm() {
@@ -49,35 +65,41 @@ export function LoginForm() {
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-3.5" noValidate>
-      <div className="group/field relative transition-transform duration-200 focus-within:-translate-y-px">
-        <label htmlFor="email" className="sr-only">Email</label>
-        <input id="email" type="email" autoComplete="username" autoFocus required value={email} placeholder="Email"
-          className="peer h-11 w-full rounded-xl border border-transparent bg-black/[0.045] pr-3.5 pl-10 text-sm text-foreground transition-all duration-200 outline-none placeholder:text-(--fp-ink-subtle) hover:bg-black/[0.06] focus:border-primary/40 focus:bg-white focus:shadow-[0_4px_14px_rgba(14,106,150,0.08)] focus:ring-3 focus:ring-primary/15 aria-invalid:border-destructive/60 aria-invalid:bg-(--fp-red-50)/40 aria-invalid:ring-3 aria-invalid:ring-destructive/15 dark:bg-white/[0.07] dark:hover:bg-white/[0.09] dark:focus:bg-[#1A1919]"
+    <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
+      <div className="group/field flex flex-col gap-1.5 transition-transform duration-200 focus-within:-translate-y-px">
+        <label htmlFor="email" className="text-xs font-medium text-foreground transition-colors duration-200 group-focus-within/field:text-primary">
+          Email
+        </label>
+        <input id="email" type="email" autoComplete="username" autoFocus required value={email} placeholder="name@filepino.com"
+          className="h-10 w-full rounded-lg border border-input bg-field px-3 text-sm text-foreground shadow-(--fp-shadow-1) transition-all duration-200 outline-none placeholder:text-(--fp-ink-subtle) hover:border-foreground/25 focus:border-primary focus:bg-card focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--primary)_14%,transparent)] aria-invalid:border-destructive aria-invalid:shadow-[0_0_0_3px_color-mix(in_srgb,var(--destructive)_14%,transparent)]"
           onChange={(e) => setEmail(e.target.value)} aria-invalid={!!error || undefined} />
-        <Mail aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-(--fp-ink-subtle) transition-all duration-200 peer-focus:scale-110 peer-focus:text-primary" />
       </div>
-      <div className="group/field relative transition-transform duration-200 focus-within:-translate-y-px">
-        <label htmlFor="password" className="sr-only">Password</label>
-        <input id="password" type={show ? "text" : "password"} autoComplete="current-password" required value={password} placeholder="Password"
-          className="peer h-11 w-full rounded-xl border border-transparent bg-black/[0.045] pr-11 pl-10 text-sm text-foreground transition-all duration-200 outline-none placeholder:text-(--fp-ink-subtle) hover:bg-black/[0.06] focus:border-primary/40 focus:bg-white focus:shadow-[0_4px_14px_rgba(14,106,150,0.08)] focus:ring-3 focus:ring-primary/15 aria-invalid:border-destructive/60 aria-invalid:bg-(--fp-red-50)/40 aria-invalid:ring-3 aria-invalid:ring-destructive/15 dark:bg-white/[0.07] dark:hover:bg-white/[0.09] dark:focus:bg-[#1A1919]"
-          onChange={(e) => setPassword(e.target.value)} aria-invalid={!!error || undefined} />
-        <Lock aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-(--fp-ink-subtle) transition-all duration-200 peer-focus:scale-110 peer-focus:text-primary" />
-        <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide password" : "Show password"} aria-pressed={show}
-          className="absolute top-1/2 right-1.5 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground outline-none transition-all duration-150 hover:bg-black/[0.05] hover:text-foreground active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/30 dark:hover:bg-white/[0.08]">
-          {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
-        </button>
+      <div className="group/field flex flex-col gap-1.5 transition-transform duration-200 focus-within:-translate-y-px">
+        <label htmlFor="password" className="text-xs font-medium text-foreground transition-colors duration-200 group-focus-within/field:text-primary">
+          Password
+        </label>
+        <div className="relative">
+          <input id="password" type={show ? "text" : "password"} autoComplete="current-password" required value={password} placeholder="Enter password"
+            className="h-10 w-full rounded-lg border border-input bg-field pr-10 pl-3 text-sm text-foreground shadow-(--fp-shadow-1) transition-all duration-200 outline-none placeholder:text-(--fp-ink-subtle) hover:border-foreground/25 focus:border-primary focus:bg-card focus:shadow-[0_0_0_3px_color-mix(in_srgb,var(--primary)_14%,transparent)] aria-invalid:border-destructive aria-invalid:shadow-[0_0_0_3px_color-mix(in_srgb,var(--destructive)_14%,transparent)]"
+            onChange={(e) => setPassword(e.target.value)} aria-invalid={!!error || undefined} />
+          <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide password" : "Show password"} aria-pressed={show}
+            className="absolute top-1/2 right-1 flex size-8 -translate-y-1/2 items-center justify-center rounded-md text-muted-foreground outline-none transition-all duration-150 hover:bg-lift hover:text-foreground active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/30">
+            {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+          </button>
+        </div>
       </div>
       {error && (
-        <p role="alert" className="fp-fade-in flex items-start gap-2 rounded-xl bg-(--fp-red-50) px-3.5 py-2.5 text-xs font-medium text-destructive">
+        <p role="alert" className="fp-fade-in flex items-start gap-2 rounded-lg bg-(--fp-red-50) px-3 py-2.5 text-xs font-medium text-destructive">
           <CircleAlert className="mt-px size-3.5 shrink-0" />{error}
         </p>
       )}
       <Button type="submit" size="lg"
-        className="mt-2 h-11 w-full rounded-xl bg-gradient-to-b from-[#2E2D2D] to-[#1F1E1E] font-medium text-white shadow-[0_6px_16px_rgba(31,30,30,0.22),inset_0_1px_0_rgba(255,255,255,0.12)] transition-all duration-200 hover:-translate-y-px hover:from-[#3D3C3C] hover:to-[#242323] hover:shadow-[0_8px_20px_rgba(31,30,30,0.26),inset_0_1px_0_rgba(255,255,255,0.14)] active:translate-y-0 dark:from-[#5AB3E0] dark:to-[#188EC2] dark:text-[#141313] dark:hover:from-[#8CCBEB] dark:hover:to-[#5AB3E0]"
+        className="group/btn mt-2 h-10 w-full justify-between rounded-lg px-4 font-medium"
         disabled={pending || !email || !password}>
-        {pending && <Loader2 aria-hidden className="size-4 animate-spin" />}
-        {pending ? "Signing in…" : "Sign in"}
+        <span>{pending ? "Signing in…" : "Sign in"}</span>
+        {pending
+          ? <Loader2 aria-hidden className="size-4 animate-spin" />
+          : <ArrowRight aria-hidden className="size-4 transition-transform duration-200 group-hover/btn:translate-x-0.5" />}
       </Button>
     </form>
   );

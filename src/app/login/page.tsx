@@ -3,7 +3,7 @@ import Image from "next/image";
 import domeImg from "@/assets/brand/dome.png";
 import { redirect } from "next/navigation";
 import { requireVerifiedUser } from "@/lib/auth/guard";
-import { LoginForm } from "./login-form";
+import { LoginForm, LoginThemeToggle } from "./login-form";
 
 export const metadata = { title: "Sign in · Client Directory · FilePino" };
 
@@ -15,41 +15,60 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ n
     redirect(next ? `/change-password?next=${encodeURIComponent(next)}` : "/change-password");
   }
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#DFF0F8] p-6 dark:bg-[#141313]">
-      {/* Atmospheric Dome-Blue sky & subtle breathing cloud blooms */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,#8CCCE8_0%,#CBE9F6_42%,#F2F8FC_78%,#FFFFFF_100%)] dark:bg-[linear-gradient(180deg,#14303D_0%,#192228_55%,#141313_100%)]" />
-      <div aria-hidden className="fp-bg-breathe pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(24,142,194,0.28)_0%,transparent_70%)] blur-2xl dark:bg-[radial-gradient(circle,rgba(24,142,194,0.22)_0%,transparent_70%)]" />
-      <div aria-hidden className="fp-bg-breathe-slow pointer-events-none absolute -bottom-32 -left-24 h-[420px] w-[620px] rounded-full bg-white/80 blur-3xl dark:bg-[#188EC2]/10" />
-      <div aria-hidden className="fp-bg-breathe pointer-events-none absolute -right-24 -bottom-24 h-[420px] w-[620px] rounded-full bg-white/85 blur-3xl dark:bg-[#188EC2]/10" />
+    <main className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-background p-6">
+      {/* Subtle breathing Dome-Blue ambient glow */}
+      <div aria-hidden className="fp-bg-breathe pointer-events-none absolute top-1/2 left-1/2 h-[480px] w-[720px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(24,142,194,0.12)_0%,transparent_68%)] blur-3xl dark:bg-[radial-gradient(circle,rgba(24,142,194,0.18)_0%,transparent_68%)]" />
 
-      {/* Subtle concentric orbital arc + slowly rotating outer ring behind the card */}
-      <svg aria-hidden viewBox="0 0 800 800" fill="none" className="fp-orbit pointer-events-none absolute top-1/2 left-1/2 size-[680px] -translate-x-1/2 -translate-y-1/2 text-white/55 sm:size-[820px] dark:text-white/[0.06]">
-        <circle cx="400" cy="400" r="290" stroke="currentColor" strokeWidth="1" />
-        <g className="fp-orbit-spin">
-          <circle cx="400" cy="400" r="375" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" />
-          <polygon points="400,62 414,88 386,88" fill="currentColor" opacity="0.55" />
-        </g>
-      </svg>
+      {/* Architectural structural guide lines */}
+      <div aria-hidden className="pointer-events-none absolute inset-y-0 left-1/2 w-[min(100%-3rem,420px)] -translate-x-1/2 border-x border-border/80" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-px -translate-y-[170px] bg-border/60" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 h-px translate-y-[170px] bg-border/60" />
 
-      {/* Top-left brand lockup */}
-      <header className="fp-enter absolute top-6 left-6 z-10 flex items-center gap-2.5 sm:top-8 sm:left-8">
-        <span className="flex size-8 items-center justify-center rounded-lg bg-white shadow-xs ring-1 ring-black/[0.06] dark:bg-[#242323] dark:ring-white/10">
-          <Image src={domeImg} alt="" width={24} height={16} unoptimized priority />
-        </span>
-        <span className="text-sm font-semibold tracking-[-0.01em] text-(--fp-ink) dark:text-white">FilePino</span>
+      {/* Top minimal bar */}
+      <header className="fp-enter absolute inset-x-0 top-0 z-10 flex items-center justify-between px-6 py-5 sm:px-8 sm:py-6">
+        <div className="flex items-center gap-2.5">
+          <span className="flex size-8 items-center justify-center rounded-lg border border-border bg-card shadow-(--fp-shadow-1)">
+            <Image src={domeImg} alt="" width={24} height={16} unoptimized priority />
+          </span>
+          <span className="text-sm font-semibold tracking-[-0.01em] text-foreground">FilePino</span>
+        </div>
+        <LoginThemeToggle />
       </header>
 
-      {/* Centered luminous card */}
-      <section className="fp-enter-delay relative z-10 w-full max-w-[410px] rounded-3xl border border-white/85 bg-gradient-to-b from-[#E7F5FB] via-white to-white p-7 shadow-[0_24px_64px_-16px_rgba(14,106,150,0.22),0_4px_16px_rgba(31,30,30,0.06)] sm:p-9 dark:border-white/10 dark:from-[#1B303B] dark:via-[#242323] dark:to-[#242323] dark:shadow-[0_24px_64px_-16px_rgba(0,0,0,0.6)]">
-        <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-4 flex size-12 items-center justify-center rounded-2xl border border-black/[0.05] bg-white shadow-[0_6px_20px_rgba(14,106,150,0.12),0_1px_3px_rgba(31,30,30,0.06)] dark:border-white/10 dark:bg-[#2E2D2D]">
-            <Image src={domeImg} alt="FilePino" width={36} height={24} unoptimized priority />
+      {/* Architectural CRM gate */}
+      <div className="fp-enter-delay relative z-10 w-full max-w-[420px]">
+        {/* Corner registration ticks */}
+        <span aria-hidden className="pointer-events-none absolute -top-2.5 -left-2.5 font-mono text-[11px] leading-none text-(--fp-ink-subtle)/70 select-none">+</span>
+        <span aria-hidden className="pointer-events-none absolute -top-2.5 -right-2.5 font-mono text-[11px] leading-none text-(--fp-ink-subtle)/70 select-none">+</span>
+        <span aria-hidden className="pointer-events-none absolute -bottom-2.5 -left-2.5 font-mono text-[11px] leading-none text-(--fp-ink-subtle)/70 select-none">+</span>
+        <span aria-hidden className="pointer-events-none absolute -right-2.5 -bottom-2.5 font-mono text-[11px] leading-none text-(--fp-ink-subtle)/70 select-none">+</span>
+
+        <section className="overflow-hidden rounded-xl border border-border bg-card shadow-[0_1px_2px_rgba(31,30,30,0.04),0_20px_48px_-20px_rgba(31,30,30,0.14)] dark:shadow-[0_24px_56px_-18px_rgba(0,0,0,0.65)]">
+          <div className="border-b border-(--fp-line-soft) px-6 pt-5 pb-4 sm:px-7">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-xs font-semibold text-primary">
+                FilePino
+              </span>
+              {/* Subtle FilePino tricolor facet bar */}
+              <span aria-hidden className="flex items-center gap-[2px]">
+                <i className="h-1 w-2.5 rounded-[1px] bg-(--fp-red)" />
+                <i className="h-1 w-2.5 rounded-[1px] bg-(--fp-sky)" />
+                <i className="h-1 w-2.5 rounded-[1px] bg-(--fp-yellow)" />
+              </span>
+            </div>
+            <h1 className="mt-2 font-heading text-[1.625rem] leading-tight font-semibold tracking-[-0.03em] text-foreground">
+              Client Directory
+            </h1>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
+              Welcome back. Sign in to access your client workspace.
+            </p>
           </div>
-          <h1 className="font-heading text-2xl font-semibold tracking-[-0.025em] text-foreground">Client Directory</h1>
-          <p className="mt-1 text-xs font-medium text-muted-foreground">Sign in to continue</p>
-        </div>
-        <Suspense fallback={null}><LoginForm /></Suspense>
-      </section>
+
+          <div className="p-6 sm:p-7">
+            <Suspense fallback={null}><LoginForm /></Suspense>
+          </div>
+        </section>
+      </div>
     </main>
   );
 }
